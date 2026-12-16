@@ -8,9 +8,11 @@ All shell examples here run from the skill folder, the directory containing `SKI
 | --- | --- | --- |
 | Web page or small UI | `assets/examples/component-starter.html` | Local fonts, both themes and accessible component markup |
 | Loader, notice or pagination | Components tab in `assets/examples/design-system.html` | CSS plus the relevant example's state handling |
-| Cover or slide | `assets/examples/preview.html?variant=dark` | A black-default composition to adapt at delivery size |
-| Occasional white variation | `assets/examples/preview.html?variant=light` | Same typography and grid on white, for deliberate contrast |
-| Data graphic | `assets/examples/preview.html?variant=data` | A chart composition; replace the illustrative values |
+| Black cover | `assets/examples/preview.html?variant=dark` | The default title cover with a dotted sphere |
+| White cover | `assets/examples/preview.html?variant=light` | The white variation: the title above the mountain photograph, drawn in dots along the foot of the frame |
+| Data slide | `assets/examples/preview.html?variant=data` | A title and chart; replace the illustrative values |
+| Link preview card | `assets/examples/preview.html?variant=social` | A 1200 × 630 card for a shared link, with the corner texture |
+| Not-found page | `assets/examples/not-found.html` | A 404 page: the number drawn in dots above the ground. The demo build publishes it as `404.html` |
 | Decorative vector or background | Assets tab in `assets/examples/design-system.html` | Transparent SVG or PNG from the playground |
 | Motion study | Motion tab in `assets/examples/design-system.html` | Pause, pace, palette and still-frame controls |
 | Treated photograph | `scripts/preprocess_shader.py` | A baked PNG or WebP for a cleared source image |
@@ -42,11 +44,83 @@ Copy the `assets/` folder into the destination project. Preserve relative paths 
 </main>
 ```
 
-The square chase uses eight pixels. Add `mcc-loader--small` or `mcc-loader--large` to change its size. The `mcc-loader--steps` variant uses four pixels. The `mcc-style` container starts black. Use `mcc-light` on the same container for an occasional white variation; remove it to return to black. `mcc-dark` is an explicit dark alias. The styles include still alternatives for reduced motion.
+The loader is one orange square that steps round a ring, with five smaller squares fading behind it. Inside a button it takes the button's text colour. Add `mcc-loader--small` or `mcc-loader--large` to change its size. The `mcc-loader--steps` variant uses four pixels. The `mcc-style` container starts black. Use `mcc-light` on the same container for an occasional white variation; remove it to return to black. `mcc-dark` is an explicit dark alias. The styles include still alternatives for reduced motion.
 
 `mcc-progress` styles a native labelled `<progress>` element. Set its value from real work completed. `mcc-badge`, `mcc-notice`, `mcc-empty` and `mcc-pagination` provide styling; the application owns their state, labels and interactions. The full showcase demonstrates dismiss and restore, add and reset, page selection and loading completion. For the optional native motion helper, API and exact recipes, read [ui-motion.md](ui-motion.md). Transfer the relevant behavior with the markup.
 
+### Base elements
+
+These classes come from `personal-style.css` and `components.css`.
+
+| Need | Markup |
+| --- | --- |
+| Button | `<button class="mcc-button">`, plus `mcc-button--outline`, `mcc-button--marked` (orange bottom edge) or `mcc-button--small`. `mcc-text-button` for an underlined text action |
+| Link | A link without a class is styled automatically. Use `mcc-link mcc-link--arrow` for a standalone link with an arrow |
+| Field | `<label class="mcc-field-label">`, then `<input class="mcc-input">` (also `select` and `textarea`), then `<p class="mcc-field-help">`. For an error set `aria-invalid="true"` on the field and use `mcc-field-help mcc-field-help--error` with a `mcc-mark mcc-mark--error` before the message |
+| Checkbox and radio | `<label class="mcc-choice"><input type="checkbox" class="mcc-checkbox">Label</label>`; `mcc-radio` for radios |
+| Switch | `<label class="mcc-switch"><input type="checkbox" aria-label="…"><span class="mcc-switch-track"></span></label>` |
+| Running text | Put `mcc-prose` on the container to style paragraphs, lists, quotes, `code`, `kbd`, tables and rules inside it. Use `mcc-num` on numeric table cells |
+| States | `mcc-mark` (information), `mcc-mark--done`, `mcc-mark--warning`, `mcc-mark--error`; matching `mcc-notice--…` and `mcc-badge--…` modifiers |
+
+Selected text is black on orange and scrollbars are thin and grey inside `.mcc-style`. Put `mcc-style` on `<html>` if the page scrollbar should follow.
+
+### Components
+
+These classes come from `components.css`. Fill means "press me"; the orange bar means "this one is on".
+
+| Need | Markup |
+| --- | --- |
+| Tabs | `<div class="mcc-tabs" role="tablist">` with `<button class="mcc-tab" role="tab" aria-selected="true">`. The selected tab gets the orange bar. Add `<span class="mcc-tab-number">01</span>` only when the order is real |
+| Page navigation | `<nav class="mcc-nav">` with plain links; mark the current page with `aria-current="page"` |
+| Filters | `<div class="mcc-filters">` with `<button class="mcc-filter" aria-pressed="true">`. Put a count in `<span class="mcc-filter-count">` |
+| Collection rows | `<div class="mcc-rows">` with `<a class="mcc-row">` holding `mcc-row-index`, `mcc-row-title`, `mcc-row-meta` and `mcc-row-arrow`. Mark the current row with `aria-current="true"` |
+| Kicker | `<p class="mcc-kicker">Label</p>` above a headline. The orange square is drawn for you |
+| Panels and cards | `mcc-panel` for one ruled box; `mcc-panel-grid` around several so they share rules. Inside: `mcc-panel-head` (title left, index right), `mcc-card-title` and `mcc-card-foot` |
+| Dialog | `<dialog class="mcc-dialog">` with `mcc-dialog-title` and `mcc-dialog-text`; open it with `showModal()` |
+| Popover | `<div class="mcc-popover" popover>` with `mcc-popover-title` and `mcc-popover-text` |
+| Toast | `<div class="mcc-toast" role="status">`. It is inverted (ink background) with an orange bar and no shadow; an empty toast is hidden |
+| Disclosure | `<details class="mcc-disclosure"><summary>Question</summary><p>Answer</p></details>`. The plus and minus are drawn for you |
+| Chart | `<svg class="mcc-chart">` with `mcc-chart-grid`, `mcc-chart-axis`, and one `mcc-chart-series` per line. The subject takes `mcc-chart-series--focus` (orange), the second line is solid ink, the third takes `mcc-chart-series--third` (dashed grey). Label each line at its end with `mcc-chart-label`; never add a fourth series |
+
+### Page furniture
+
+| Need | Markup |
+| --- | --- |
+| Masthead | `<header class="mcc-masthead">` holding `<a class="mcc-wordmark" href="/"><img class="mcc-logo" src="mark.svg" alt=""><strong>Miguel Cordero Collar</strong><span class="mcc-wordmark-note">/ design system</span></a>` and, at the right, `<div class="mcc-masthead-meta">` for a short label and a small button. The logo is `assets/mark.svg`: the orange square with the black "m". The note after the name is optional |
+| Section head | `<div class="mcc-section-head"><div><p class="mcc-kicker">Typography</p><h2 class="mcc-section-title">One family. Enough range.</h2></div><p class="mcc-section-note">A short aside.</p></div>`. The note sits at the right and drops under the headline on a narrow screen |
+| Numbered label | Number first, then a slash, then the name: `01 / Dot study`, `07 / Motion`. Use `mcc-text-label mcc-text-muted`. Do not write "Fig." |
+| Hero | `<section class="mcc-hero">` holding a `<div>` (kicker, `<h1 class="mcc-text-display">`, `<p class="mcc-text-lead mcc-text-muted">`) and `<figure class="mcc-hero-art"><span class="mcc-text-label mcc-text-muted">01 / Dot study</span><canvas data-mcc-dots="sphere" data-light="pointer" data-accent="scan" data-pointer=".mcc-hero"></canvas><figcaption>A short caption.</figcaption></figure>`. The figure hides on a phone |
+| Command to copy | `<div class="mcc-command"><code>npx skills add …</code><button class="mcc-button mcc-button--outline mcc-button--small" type="button">Copy</button></div>`. The `$` is added for you; a long command is cut with an ellipsis, so copy from the full text |
+| Footer | `<footer class="mcc-footer"><p>One or two sentences.</p><div class="mcc-footer-links"><a href="…">GitHub</a></div></footer>` |
+
 Do not announce individual pixels or every animation frame. Keep a single status message for the operation. A skeleton is decorative; expose loading through the containing region or nearby status text. Remove busy states when the operation completes or fails.
+
+## Draw with dots
+
+`assets/dots.js` draws shapes, textures and live pictures as round dots on a fixed grid. Read the rules in [style-guide.md](style-guide.md#dot-graphics) first. It needs no build step and reads the paper, ink and accent from the kit variables, so the same canvas works on black and on white.
+
+```html
+<canvas data-mcc-dots="sphere" data-light="pointer" data-accent="scan" style="width:264px;height:264px"></canvas>
+<canvas data-mcc-dots="photo" data-src="portrait.jpg" style="width:100%;height:300px"></canvas>
+<canvas data-mcc-dots="corner" data-drift style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<script type="module">import {mount} from './dots.js'; mount();</script>
+```
+
+| Attribute | Meaning |
+| --- | --- |
+| `data-mcc-dots` | `sphere`, `cube`, `cone`, `ring`, `diamond` or `cylinder` (a solid form); `ground` (moving waves in perspective); `corner`, `fade`, `ripple`, `tide`, `cloud` or `magnet` (a texture); `mark` with `data-glyph`; or `photo` with `data-src` |
+| `data-glyph` | For a mark: `arrow`, `arrow-out`, `plus` or `check`. Each is 7 by 7 dots with one orange dot; add your own to `glyphs` in `dots.js` |
+| `data-cell` | Dot pitch in px. 6 beside text (the default for forms), 11 for video and covers |
+| `data-light` | `orbit` (circles slowly), `pointer` (follows the pointer), `fixed` |
+| `data-pointer` | A selector for an ancestor whose pointer the light follows. Use `body` to follow the pointer anywhere on the page, as the showcase hero does |
+| `data-accent` | `scan` gives a form its orange: one slice that travels through it, slowly (about eight seconds each way). On the ground it is one orange row that sweeps toward you (off in the default preset). Leave it out on a form for ink only |
+| `data-preset` | For the ground: `calm` (the default), `dense`, `crests` or `haze`. Any of `data-step`, `data-dot`, `data-height`, `data-scale`, `data-speed`, `data-wander`, `data-camera`, `data-horizon`, `data-shade` and `data-solid` overrides one setting |
+| `data-drift` | Lets a texture breathe slowly. Leave it out beside body text |
+| `data-still` | Draws one frame and stops. Use it for stills and screenshots |
+
+Textures belong on the side of a frame where there is nothing to read. `corner` and `fade` suit a page; `ripple`, `tide` and `cloud` need `data-drift` to move and suit a holding screen or the end of a video; `magnet` answers the pointer and reads best with `data-cell="11"`. A mark wants a coarse grid: a canvas about eleven cells wide, for example 220px with the default cell of 20.
+
+Give every canvas a size in CSS. In script, the same things are `form(canvas, options)`, `picture(canvas, src, options)`, `field(canvas, options)`, `mark(canvas, options)` and `ground(canvas, options)`; each returns a handle. Call `pause()` and `play()` to hold and resume it, `refresh()` after a theme change, `replay()` to run the entrance again, `svg()` to get the current frame as an SVG string, and `stop()` when the canvas leaves the page. Motion stops by itself for people who ask their system for less motion, and while the canvas is off screen. A canvas is a picture: give it `aria-hidden="true"` when it is decoration, or describe it on the surrounding `<figure>`.
 
 ## Treat a photograph
 
@@ -59,7 +133,7 @@ python3 scripts/preprocess_shader.py /path/to/cleared-photo.jpg work/photo-halft
 
 Crop square portraits deliberately before processing. The script keeps the input aspect ratio. Use the same dot pitch for a series and inspect the result at delivery size. The CPU helper is related to the browser shader but does not promise identical pixels.
 
-For browser treatment, inspect the helper's exported `drawHalftone(canvas, image, settings, pixelRatio)` API in `assets/halftone.js` and its use in `assets/examples/preview.html`. Pass a decoded, same-origin image and an explicitly sized canvas. Handle WebGL failure with a baked image or a clear fallback.
+For browser treatment, inspect the helper's exported `drawHalftone(canvas, image, settings, pixelRatio)` API in `assets/halftone.js`. Pass a decoded, same-origin image and an explicitly sized canvas. Handle WebGL failure with a baked image or a clear fallback.
 
 ## Filter a halftone for display
 

@@ -1,7 +1,78 @@
+/* Miguel personal style: fonts, tokens and base. Load this first.
+   Add .mcc-style to a container for the black default; add .mcc-light for the occasional white variation.
+   The same values are recorded in tokens.json. */
+
 @font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Medium.ttf") format("truetype");font-weight:500;font-display:block}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-SemiBold.ttf") format("truetype");font-weight:600;font-display:block}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-ExtraBold.ttf") format("truetype");font-weight:800;font-display:block}
-.mcc-style{--mcc-paper:#000;--mcc-ink:#d3d3d3;--mcc-muted:#aaa;--mcc-surface:#111;--mcc-accent:#ff8561;--mcc-rule:#2e2e2e;color-scheme:dark;background:var(--mcc-paper);color:var(--mcc-ink);font-family:"JetBrains Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums lining-nums}
-.mcc-style.mcc-light{--mcc-paper:#fff;--mcc-ink:#000;--mcc-muted:#666;--mcc-surface:#eee;--mcc-accent:#e8512a;--mcc-rule:#d1d1d1;color-scheme:light}
-.mcc-style.mcc-dark{--mcc-paper:#000;--mcc-ink:#d3d3d3;--mcc-muted:#aaa;--mcc-surface:#111;--mcc-accent:#ff8561;--mcc-rule:#2e2e2e;color-scheme:dark}
-.mcc-title{font-weight:800;letter-spacing:-.035em;line-height:1.08}.mcc-label{font-weight:600;letter-spacing:.025em}.mcc-rule{border:0;border-top:2px solid var(--mcc-rule)}.mcc-accent{color:var(--mcc-accent)}
+
+.mcc-style{
+  /* Colour. rule is for dividers and static edges; rule-strong is the edge of anything you can click or type in. */
+  --mcc-paper:#000;--mcc-ink:#d3d3d3;--mcc-muted:#aaa;--mcc-surface:#111;--mcc-accent:#ff8561;
+  --mcc-rule:#2e2e2e;--mcc-rule-strong:#666;
+
+  /* Type: eight sizes. 11px is for uppercase labels and supporting text inside components. */
+  --mcc-size-label:11px;--mcc-size-small:12px;--mcc-size-body:13px;--mcc-size-lead:14px;
+  --mcc-size-h3:17px;--mcc-size-h2:24px;--mcc-size-h1:40px;--mcc-size-display:clamp(40px,4.6vw,64px);
+  --mcc-leading-tight:1.05;--mcc-leading-snug:1.25;--mcc-leading-small:1.5;--mcc-leading-body:1.65;--mcc-leading-lead:1.7;
+  --mcc-tracking-tight:-.05em;--mcc-tracking-snug:-.03em;--mcc-tracking-label:.07em;
+
+  /* Space: nine steps on a 4px base. Paddings, gaps and margins use these and nothing else. */
+  --mcc-space-1:4px;--mcc-space-2:8px;--mcc-space-3:12px;--mcc-space-4:16px;--mcc-space-5:24px;
+  --mcc-space-6:32px;--mcc-space-7:48px;--mcc-space-8:64px;--mcc-space-9:96px;
+
+  /* Focus: one ring for everything focusable. */
+  --mcc-focus:2px solid var(--mcc-accent);--mcc-focus-offset:2px;
+
+  color-scheme:dark;background:var(--mcc-paper);color:var(--mcc-ink);
+  font-family:"JetBrains Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums lining-nums;
+}
+.mcc-style.mcc-light{--mcc-paper:#fff;--mcc-ink:#000;--mcc-muted:#666;--mcc-surface:#eee;--mcc-accent:#e8512a;--mcc-rule:#d1d1d1;--mcc-rule-strong:#858585;color-scheme:light}
+/* Explicit alias of the default, for a dark island inside a light page. */
+.mcc-style.mcc-dark{--mcc-paper:#000;--mcc-ink:#d3d3d3;--mcc-muted:#aaa;--mcc-surface:#111;--mcc-accent:#ff8561;--mcc-rule:#2e2e2e;--mcc-rule-strong:#666;color-scheme:dark}
+
+/* Focus ring. :where keeps the specificity low so a component can adjust the offset. */
+:where(.mcc-style) :focus-visible,:where(.mcc-style):focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
+
+/* Type roles. */
+.mcc-text-display{font-size:var(--mcc-size-display);line-height:var(--mcc-leading-tight);font-weight:800;letter-spacing:var(--mcc-tracking-tight)}
+.mcc-text-h1{font-size:var(--mcc-size-h1);line-height:var(--mcc-leading-tight);font-weight:800;letter-spacing:var(--mcc-tracking-tight)}
+.mcc-text-h2{font-size:var(--mcc-size-h2);line-height:var(--mcc-leading-snug);font-weight:800;letter-spacing:var(--mcc-tracking-tight)}
+.mcc-text-h3{font-size:var(--mcc-size-h3);line-height:var(--mcc-leading-snug);font-weight:800;letter-spacing:var(--mcc-tracking-snug)}
+.mcc-text-lead{font-size:var(--mcc-size-lead);line-height:var(--mcc-leading-lead)}
+.mcc-text-body{font-size:var(--mcc-size-body);line-height:var(--mcc-leading-body)}
+.mcc-text-small{font-size:var(--mcc-size-small);line-height:var(--mcc-leading-small)}
+.mcc-text-label{font-size:var(--mcc-size-label);line-height:var(--mcc-leading-small);letter-spacing:var(--mcc-tracking-label);text-transform:uppercase}
+.mcc-text-muted{color:var(--mcc-muted)}
+
+/* Links. Only links without a class are styled, so component links keep their own look. */
+:where(.mcc-style) a:where(:not([class])),.mcc-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mcc-rule-strong);text-underline-offset:4px}
+:where(.mcc-style) a:where(:not([class])):hover,.mcc-link:hover{text-decoration-color:var(--mcc-accent);text-decoration-thickness:2px}
+.mcc-link--arrow{font-weight:600}.mcc-link--arrow::after{content:" \2192"}
+
+/* Selected text and scrollbars. For the page scrollbar, put .mcc-style on <html>. */
+.mcc-style ::selection,.mcc-style::selection{background:var(--mcc-accent);color:#000}
+.mcc-style{scrollbar-width:thin;scrollbar-color:var(--mcc-rule-strong) var(--mcc-paper)}
+
+/* Running text. Opt in with .mcc-prose on the container, so application lists and tables are left alone. */
+.mcc-prose{font-size:var(--mcc-size-body);line-height:var(--mcc-leading-body)}
+.mcc-prose p{margin:0 0 var(--mcc-space-4);max-width:58ch}
+.mcc-prose code{font:inherit;background:var(--mcc-surface);border:1px solid var(--mcc-rule);padding:0 var(--mcc-space-1)}
+.mcc-prose kbd{font:inherit;font-size:var(--mcc-size-label);border:1px solid var(--mcc-rule-strong);border-bottom-width:2px;padding:0 var(--mcc-space-1)}
+.mcc-prose ul,.mcc-prose ol{list-style:none;margin:0 0 var(--mcc-space-4);padding:0}
+.mcc-prose li{display:grid;grid-template-columns:4ch 1fr;padding-block:var(--mcc-space-1)}
+.mcc-prose ul>li::before{content:"";width:6px;height:6px;background:var(--mcc-ink);margin-top:.62em}
+.mcc-prose ol{counter-reset:mcc-item}.mcc-prose ol>li{counter-increment:mcc-item}
+.mcc-prose ol>li::before{content:counter(mcc-item,decimal-leading-zero);color:var(--mcc-muted)}
+.mcc-prose blockquote{margin:var(--mcc-space-5) 0;padding-left:var(--mcc-space-4);border-left:3px solid var(--mcc-accent);font-size:var(--mcc-size-h3);font-weight:800;letter-spacing:var(--mcc-tracking-snug);line-height:var(--mcc-leading-snug)}
+.mcc-prose blockquote footer{margin-top:var(--mcc-space-2);font-size:var(--mcc-size-label);font-weight:500;letter-spacing:0;color:var(--mcc-muted)}
+.mcc-prose table{width:100%;border-collapse:collapse;font-size:var(--mcc-size-small)}
+.mcc-prose caption{text-align:left;padding-bottom:var(--mcc-space-2);font-size:var(--mcc-size-label);letter-spacing:var(--mcc-tracking-label);text-transform:uppercase;color:var(--mcc-muted)}
+.mcc-prose th,.mcc-prose td{text-align:left;padding:var(--mcc-space-3) 0}
+.mcc-prose th{padding-block:var(--mcc-space-2);font-size:var(--mcc-size-label);font-weight:500;letter-spacing:var(--mcc-tracking-label);text-transform:uppercase;color:var(--mcc-muted);border-bottom:1px solid var(--mcc-ink)}
+.mcc-prose td{border-bottom:1px solid var(--mcc-rule)}
+.mcc-prose .mcc-num{text-align:right}
+.mcc-prose hr{border:0;border-top:1px solid var(--mcc-rule);margin:var(--mcc-space-5) 0}
+
+/* Earlier helpers, kept for existing pages. */
+.mcc-title{font-weight:800;letter-spacing:var(--mcc-tracking-tight);line-height:1.08}.mcc-label{font-weight:600;letter-spacing:.025em}.mcc-rule{border:0;border-top:2px solid var(--mcc-rule)}.mcc-accent{color:var(--mcc-accent)}

@@ -61,7 +61,7 @@ Two loader variants use orange square pixels. Loading buttons, placeholders and 
 
 ### Dots in motion
 
-The Motion tab starts with eight working interaction recipes: editorial entrance, graphic replacement, progress completion, copy confirmation, anchored popover, side panel, removal with undo and hold-to-confirm. It also explores the same type, colours and geometric marks. These are editable studies for choosing a direction. The included Paper Shaders effects have Canvas fallbacks.
+The Motion tab starts with eight working interaction recipes: editorial entrance, graphic replacement, progress completion, copy confirmation, anchored popover, side panel, removal with undo and hold-to-confirm. It opens with the four motion rules as live demonstrations and closes with two slow pieces, the ground and a breathing texture.
 
 ![A little forward motion. A dot wave with a passing orange band.](banners/motion.jpg)
 
@@ -166,6 +166,6 @@ The UI motion follows [Emil Kowalski’s animation and design skills](https://gi
 
 The palette, type choices and photographic shader are based on [miguelcorderocollar.com](https://miguelcorderocollar.com/). Procedural shapes, component compositions and motion studies extend that base. Sample copy and chart values are illustrative.
 
-JetBrains Mono is bundled under the [SIL Open Font License](skills/miguel-personal-style/assets/fonts/OFL.txt). The bundled Paper Shaders runtime retains its [Apache 2.0 licence](skills/miguel-personal-style/assets/vendor/paper-shaders/LICENSE), NOTICE and provenance. Keep these files when copying their assets.
+JetBrains Mono is bundled under the [SIL Open Font License](skills/miguel-personal-style/assets/fonts/OFL.txt). Keep that file when copying the fonts.
 
 Website reference screenshots have a separate purpose from production assets. They do not grant reuse rights to third-party portraits, photographs or quotations. See the [source record](skills/miguel-personal-style/references/source-record.md) for asset-specific context. No blanket licence for all repository content is declared here.
