@@ -558,32 +558,42 @@ export function mark(canvas, options = {}) {
 /* ---------- Declarative start ---------- */
 
 /**
+ * create(canvas, spec, scope) starts one graphic from a plain description and returns its handle.
+ * `spec` uses the same names as the markup, as strings or values:
+ *   kind      a form (sphere, cube, cone, ring, diamond, cylinder), a texture (corner, fade, ripple,
+ *             tide, cloud, magnet), 'ground', 'mark' or 'photo'. Default 'sphere'
+ *   cell, accent ('scan' or a number), size, light ('pointer'), drift, still, pointer (a selector,
+ *   matched from `scope` outwards), src (photo), glyph (mark), and for the ground: preset, step,
+ *   height, scale, speed, wander, dot, camera, horizon, shade, solid.
+ * mount() and the <mcc-dots> element both call this.
+ */
+export function create(canvas, spec = {}, scope = canvas) {
+  const d = spec, kind = d.kind || 'sphere', o = {};
+  const on = value => value !== undefined && value !== null && value !== false && value !== 'false';
+  if (d.cell) o.cell = Number(d.cell);
+  if (d.accent) o.accent = Number.isNaN(Number(d.accent)) ? d.accent : Number(d.accent);
+  if (d.size) o.size = Number(d.size);
+  if (d.light) o.light = d.light;
+  if (on(d.drift)) o.drift = true;
+  if (on(d.still)) o.animate = false;
+  if (d.pointer) o.pointerTarget = (scope.closest?.(d.pointer) || document.querySelector(d.pointer)) || undefined;
+  if (kind === 'photo') return picture(canvas, d.src, o);
+  if (kind === 'ground') {
+    for (const key of ['step', 'height', 'scale', 'speed', 'wander', 'dot', 'camera', 'horizon']) if (d[key]) o[key] = Number(d[key]);
+    if (d.preset) o.preset = d.preset;
+    if (d.shade) o.shade = d.shade;
+    if (d.solid !== undefined && d.solid !== null) o.solid = d.solid !== 'false' && d.solid !== false;
+    return ground(canvas, o);
+  }
+  if (kind === 'mark') return mark(canvas, {...o, glyph: d.glyph});
+  if (fields[kind]) return field(canvas, {...o, kind});
+  return form(canvas, {...o, shape: kind});
+}
+
+/**
  * mount(root) starts every <canvas data-mcc-dots="…"> under root and returns the handles.
- * The value is a shape ('sphere', 'cube', 'cylinder', 'cone', 'ring', 'diamond'), a texture ('corner', 'fade',
- * 'ripple', 'tide', 'cloud', 'magnet'), 'mark' (with data-glyph), 'photo' (with data-src) or 'ground'.
- * Optional attributes: data-cell, data-light, data-accent, data-size, data-drift, data-still (no motion),
- * data-pointer (a selector for an ancestor whose pointer the light follows, such as ".mcc-hero").
+ * The data attributes are the `spec` names above: data-mcc-dots is the kind, data-cell, data-light and so on.
  */
 export function mount(root = document) {
-  return [...root.querySelectorAll('canvas[data-mcc-dots]')].map(canvas => {
-    const d = canvas.dataset, kind = d.mccDots, o = {};
-    if (d.cell) o.cell = Number(d.cell);
-    if (d.accent) o.accent = Number.isNaN(Number(d.accent)) ? d.accent : Number(d.accent);
-    if (d.size) o.size = Number(d.size);
-    if (d.light) o.light = d.light;
-    if ('drift' in d) o.drift = true;
-    if ('still' in d) o.animate = false;
-    if (d.pointer) o.pointerTarget = canvas.closest(d.pointer) || undefined;
-    if (kind === 'photo') return picture(canvas, d.src, o);
-    if (kind === 'ground') {
-      for (const key of ['step', 'height', 'scale', 'speed', 'wander', 'dot', 'camera', 'horizon']) if (d[key]) o[key] = Number(d[key]);
-      if (d.preset) o.preset = d.preset;
-      if (d.shade) o.shade = d.shade;
-      if (d.solid) o.solid = d.solid !== 'false';
-      return ground(canvas, o);
-    }
-    if (kind === 'mark') return mark(canvas, {...o, glyph: d.glyph});
-    if (fields[kind]) return field(canvas, {...o, kind});
-    return form(canvas, {...o, shape: kind});
-  });
+  return [...root.querySelectorAll('canvas[data-mcc-dots]')].map(canvas => create(canvas, {...canvas.dataset, kind: canvas.dataset.mccDots}));
 }

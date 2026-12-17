@@ -185,3 +185,8 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-quote blockquote{margin:0}.mcc-quote blockquote p{margin:0;max-width:24ch;font-size:var(--mcc-size-h2);font-weight:800;letter-spacing:var(--mcc-tracking-tight);line-height:var(--mcc-leading-snug)}
 .mcc-quote figcaption{display:grid;gap:2px;margin-top:var(--mcc-space-4);font-size:var(--mcc-size-small)}.mcc-quote figcaption strong{font-weight:600}.mcc-quote figcaption span{color:var(--mcc-muted)}
 .mcc-rule--strong{border-top-color:var(--mcc-ink)}.mcc-rule--thin{border-top-width:1px}.mcc-rule--double{border-top:5px double var(--mcc-ink)}
+/* <mcc-dots>: reserve the graphic's space before the element is defined. dots-element.js repeats this inside the element. */
+mcc-dots{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--mcc-dots-ratio,1)}
+mcc-dots[kind="ground"]{--mcc-dots-ratio:3/1}
+mcc-dots:is([kind="corner"],[kind="fade"],[kind="ripple"],[kind="tide"],[kind="cloud"],[kind="magnet"]){--mcc-dots-ratio:16/10}
+mcc-dots[kind="photo"]{--mcc-dots-ratio:16/9}

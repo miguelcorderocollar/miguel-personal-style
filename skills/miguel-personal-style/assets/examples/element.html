@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The dots element / Miguel personal style</title>
+  <link rel="icon" href="../mark.svg">
+  <!-- One stylesheet and one script: the whole kit, as another project would load it. -->
+  <link rel="stylesheet" href="../index.css">
+  <script type="module" src="../dots-element.js"></script>
+  <style>
+    body { margin: 0; }
+    main { width: min(1080px, calc(100% - 40px)); margin-inline: auto; padding-block: var(--mcc-space-6) var(--mcc-space-9); }
+    .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mcc-space-5); margin-top: var(--mcc-space-7); }
+    .row figcaption { margin-top: var(--mcc-space-3); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+    pre { margin: var(--mcc-space-5) 0 0; padding: var(--mcc-space-4); overflow-x: auto; border: 1px solid var(--mcc-rule); font: inherit; font-size: var(--mcc-size-small); }
+    #ground { height: 260px; margin-top: var(--mcc-space-7); }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="mcc-style mcc-dark">
+  <main>
+    <header class="mcc-masthead">
+      <a class="mcc-wordmark" href="design-system.html"><img class="mcc-logo" src="../mark.svg" alt=""><strong>Miguel Cordero Collar</strong><span class="mcc-wordmark-note">/ dots element</span></a>
+      <button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="theme" aria-pressed="true">Light view</button>
+    </header>
+    <p class="mcc-kicker" style="margin-top:var(--mcc-space-8)">Use it anywhere</p>
+    <h1 class="mcc-text-display">One tag per graphic.</h1>
+    <div class="mcc-prose"><p>Plain HTML, React, Astro or Svelte: load the stylesheet and the element, then write a tag. The colours follow the theme around it.</p></div>
+    <pre><code>&lt;link rel="stylesheet" href="index.css"&gt;
+&lt;script type="module" src="dots-element.js"&gt;&lt;/script&gt;
+
+&lt;mcc-dots kind="sphere" light="pointer" label="A sphere drawn in dots"&gt;&lt;/mcc-dots&gt;</code></pre>
+    <div class="row">
+      <figure><mcc-dots id="sphere" kind="sphere" light="pointer" pointer="body" label="A sphere drawn in dots. Its light follows the pointer."></mcc-dots><figcaption>kind="sphere" light="pointer"</figcaption></figure>
+      <figure><mcc-dots id="cube" kind="cube" accent="scan"></mcc-dots><figcaption>kind="cube" accent="scan"</figcaption></figure>
+      <figure><mcc-dots id="mark" kind="mark" glyph="arrow-out"></mcc-dots><figcaption>kind="mark" glyph="arrow-out"</figcaption></figure>
+    </div>
+    <mcc-dots id="ground" kind="ground"></mcc-dots>
+  </main>
+  <script type="module">
+    const button = document.getElementById('theme');
+    button.addEventListener('click', () => {
+      const light = document.body.classList.toggle('mcc-light');
+      document.body.classList.toggle('mcc-dark', !light);
+      button.setAttribute('aria-pressed', String(!light));
+      button.textContent = light ? 'Dark view' : 'Light view';
+    });
+    window.__ready = Promise.all([customElements.whenDefined('mcc-dots'), document.fonts.ready]).then(() => true);
+  </script>
+</body>
+</html>
