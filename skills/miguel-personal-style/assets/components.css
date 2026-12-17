@@ -172,3 +172,16 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-badge--warning::before{background:none;border:2px solid var(--mcc-accent);width:8px;height:8px;box-sizing:border-box}
 .mcc-badge--error{border-color:var(--mcc-ink)}.mcc-badge--error::before{width:8px;height:8px;background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 @media(prefers-reduced-motion:reduce){.mcc-switch-track::after{transition:none}.mcc-loader>i,.mcc-skeleton::after{animation:none;transform:none}.mcc-loader>i{opacity:.65}.mcc-loader>i:first-child{opacity:1}}
+.mcc-table{width:100%;border-collapse:collapse;font-size:var(--mcc-size-small);font-variant-numeric:tabular-nums lining-nums}
+.mcc-table th{padding:0 var(--mcc-space-3) var(--mcc-space-2) 0;border-bottom:1px solid var(--mcc-ink);text-align:left;font-size:var(--mcc-size-label);font-weight:600;letter-spacing:var(--mcc-tracking-label);text-transform:uppercase;color:var(--mcc-muted)}
+.mcc-table th button{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.mcc-table th button:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
+.mcc-table th[aria-sort="ascending"],.mcc-table th[aria-sort="descending"]{color:var(--mcc-ink)}
+.mcc-table th[aria-sort="ascending"] button::after{content:" ↑"}.mcc-table th[aria-sort="descending"] button::after{content:" ↓"}
+.mcc-table td{padding:var(--mcc-space-3) var(--mcc-space-3) var(--mcc-space-3) 0;border-bottom:1px solid var(--mcc-rule)}
+.mcc-table .mcc-num{text-align:right}.mcc-table th:last-child,.mcc-table td:last-child{padding-right:0}
+.mcc-table tr[aria-current] td{font-weight:600}.mcc-table tr[aria-current] td:first-child{padding-left:var(--mcc-space-3);box-shadow:inset 3px 0 0 var(--mcc-accent)}
+.mcc-quote{margin:0;padding:var(--mcc-space-1) 0 var(--mcc-space-1) var(--mcc-space-5);border-left:2px solid var(--mcc-accent)}
+.mcc-quote blockquote{margin:0}.mcc-quote blockquote p{margin:0;max-width:24ch;font-size:var(--mcc-size-h2);font-weight:800;letter-spacing:var(--mcc-tracking-tight);line-height:var(--mcc-leading-snug)}
+.mcc-quote figcaption{display:grid;gap:2px;margin-top:var(--mcc-space-4);font-size:var(--mcc-size-small)}.mcc-quote figcaption strong{font-weight:600}.mcc-quote figcaption span{color:var(--mcc-muted)}
+.mcc-rule--strong{border-top-color:var(--mcc-ink)}.mcc-rule--thin{border-top-width:1px}.mcc-rule--double{border-top:5px double var(--mcc-ink)}

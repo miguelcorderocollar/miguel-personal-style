@@ -458,6 +458,7 @@ export function ground(canvas, options = {}) {
     return o.height * 0.8 * sum / Math.sqrt(power + drift * drift);
   }
   function draw(t) {
+    if (!(w > 0 && h > 0)) return; // Hidden: nothing to draw, and the sizes below would be infinite.
     const F = o.focal, step = Math.max(0.12, o.step), top = h * o.horizon;
     // The nearest row sits just below the bottom edge; the farthest fades into the horizon.
     const near = Math.max(0.8, o.camera * F / Math.max(0.2, 1 - o.horizon) * 0.85), rows = Math.floor(24 / step);

@@ -13,8 +13,10 @@ All shell examples here run from the skill folder, the directory containing `SKI
 | Data slide | `assets/examples/preview.html?variant=data` | A title and chart; replace the illustrative values |
 | Link preview card | `assets/examples/preview.html?variant=social` | A 1200 × 630 card for a shared link, with the corner texture |
 | Not-found page | `assets/examples/not-found.html` | A 404 page: the number drawn in dots above the ground. The demo build publishes it as `404.html` |
-| Decorative vector or background | Assets tab in `assets/examples/design-system.html` | Transparent SVG or PNG from the playground |
-| Motion study | Motion tab in `assets/examples/design-system.html` | Pause, pace, palette and still-frame controls |
+| Decorative vector or background | Graphics tab in `assets/examples/design-system.html` | Transparent SVG or PNG from the playground |
+| Motion study | Motion tab in `assets/examples/design-system.html` | The four motion rules, live, with one pause button |
+| Table, pull quote or divider | Components tab in `assets/examples/design-system.html` | `mcc-table` (add `mcc-num` to number cells and `aria-current` to the marked row), `mcc-quote`, and `mcc-rule` with `--strong`, `--thin` or `--double` |
+| Cover, slide or chapter layout, live | In use tab in `assets/examples/design-system.html` | A title, one dot graphic and empty paper, as HTML |
 | Treated photograph | `scripts/preprocess_shader.py` | A baked PNG or WebP for a cleared source image |
 
 ## Browse locally
@@ -46,7 +48,7 @@ Copy the `assets/` folder into the destination project. Preserve relative paths 
 
 The loader is one orange square that steps round a ring, with five smaller squares fading behind it. Inside a button it takes the button's text colour. Add `mcc-loader--small` or `mcc-loader--large` to change its size. The `mcc-loader--steps` variant uses four pixels. The `mcc-style` container starts black. Use `mcc-light` on the same container for an occasional white variation; remove it to return to black. `mcc-dark` is an explicit dark alias. The styles include still alternatives for reduced motion.
 
-`mcc-progress` styles a native labelled `<progress>` element. Set its value from real work completed. `mcc-badge`, `mcc-notice`, `mcc-empty` and `mcc-pagination` provide styling; the application owns their state, labels and interactions. The full showcase demonstrates dismiss and restore, add and reset, page selection and loading completion. For the optional native motion helper, API and exact recipes, read [ui-motion.md](ui-motion.md). Transfer the relevant behavior with the markup.
+`mcc-progress` styles a native labelled `<progress>` element. Set its value from real work completed. `mcc-badge`, `mcc-notice`, `mcc-empty`, `mcc-pagination`, `mcc-table` and `mcc-quote` provide styling; the application owns their state, labels and interactions. The full showcase demonstrates dismiss and restore, add and reset, page selection and loading completion. For the optional native motion helper, API and exact recipes, read [ui-motion.md](ui-motion.md). Transfer the relevant behavior with the markup.
 
 ### Base elements
 

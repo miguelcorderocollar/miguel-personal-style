@@ -41,10 +41,12 @@ The interactive showcase brings the identity into working examples. Switch theme
 
 | Area | What's inside |
 | --- | --- |
-| Basics | Local fonts, colour tokens, typography, light and dark treatments, rules and spacing |
-| Components | Buttons, fields, switches, collection filters, charts, cards, disclosure, pixel loaders, progress, skeletons, badges, notices, empty states and pagination |
-| Assets & backgrounds | Procedural halftone forms, pixel marks, textures, SVG backgrounds and a playground with SVG/PNG export |
-| Motion | Dot and pixel studies with pause, pace, palette controls and PNG frame export |
+| Idea | The philosophy: eight short ideas, each with a live demonstration, then what to keep and what to leave out |
+| Basics | Local fonts, colour tokens shown by their share of a page, typography, and black and white treatments |
+| Components | Twenty working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
+| Graphics | Everything drawn by one dot engine: six forms, the ground, six textures, four marks and a photograph on the grid, with markup to copy and SVG export |
+| In use | Four live layouts (cover, slide, notebook page, chapter opener) and the exported stills |
+| Motion | The four motion rules as live demonstrations, two editorial moves and two slow pieces |
 
 ### Orange pixels, useful states
 
@@ -61,7 +63,7 @@ Two loader variants use orange square pixels. Loading buttons, placeholders and 
 
 ### Dots in motion
 
-The Motion tab starts with eight working interaction recipes: editorial entrance, graphic replacement, progress completion, copy confirmation, anchored popover, side panel, removal with undo and hold-to-confirm. It opens with the four motion rules as live demonstrations and closes with two slow pieces, the ground and a breathing texture.
+The Motion tab opens with the four motion rules as live demonstrations, then two editorial moves (a one-time entrance and a graphic replacement), and closes with two slow pieces, the ground and a breathing texture. Interaction motion for popovers, side panels, undo and hold-to-confirm lives with those components.
 
 ![A little forward motion. A dot wave with a passing orange band.](banners/motion.jpg)
 
@@ -69,7 +71,7 @@ Open the showcase to see the loops and change their settings.
 
 ## Open the showcase
 
-Browse the [live demo](https://miguel-personal-style.vercel.app/), or open [the Motion recipes](https://miguel-personal-style.vercel.app/#motion) directly.
+Browse the [live demo](https://miguel-personal-style.vercel.app/), or open [the components](https://miguel-personal-style.vercel.app/#components) or [the motion studies](https://miguel-personal-style.vercel.app/#motion) directly.
 
 From this folder, start a local server:
 
@@ -79,7 +81,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the design system](http://127.0.0.1:8000/skills/miguel-personal-style/assets/examples/design-system.html) or [the small component starter](http://127.0.0.1:8000/skills/miguel-personal-style/assets/examples/component-starter.html).
 
-Browsing needs a modern browser and a local HTTP server. No build step or external font service is required. WebGL2 powers the library motion effects; Canvas fallbacks cover unavailable WebGL2.
+Browsing needs a modern browser and a local HTTP server. No build step or external font service is required. The showcase's motion studies use Canvas 2D.
 
 ## Deploy the demo
 

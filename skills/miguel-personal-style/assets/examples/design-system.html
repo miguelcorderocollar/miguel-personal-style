@@ -33,7 +33,34 @@
 
     .idea-plate { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--mcc-space-8); align-items: center; padding-block: var(--mcc-space-8); border-top: 1px solid var(--mcc-rule); }
     .idea-plate:first-of-type { border-top-color: var(--mcc-ink); }
-    .idea-say h3 { margin: 0; }
+    .manifesto { padding-bottom: var(--mcc-space-8); }
+    .manifesto h2 { margin: var(--mcc-space-4) 0 var(--mcc-space-5); }
+    .manifesto p:last-child { margin: 0; }
+    .idea-index { display: block; margin-bottom: var(--mcc-space-3); font-size: var(--mcc-size-label); color: var(--mcc-muted); letter-spacing: var(--mcc-tracking-label); }
+    .decided { margin: 0; max-width: 480px; border-top: 1px solid var(--mcc-ink); }
+    .decided div { display: flex; justify-content: space-between; align-items: center; gap: var(--mcc-space-4); padding-block: var(--mcc-space-3); border-bottom: 1px solid var(--mcc-rule); }
+    .decided dt { color: var(--mcc-muted); }
+    .decided dd { display: flex; align-items: center; gap: var(--mcc-space-3); margin: 0; font-weight: 600; text-align: right; }
+    .decided-open { padding: var(--mcc-space-1) var(--mcc-space-3); border-bottom: 3px solid var(--mcc-accent); }
+    .travels { display: flex; flex-wrap: wrap; align-items: end; gap: var(--mcc-space-4); margin-bottom: var(--mcc-space-5); }
+    .travels figure > div { display: grid; align-content: end; gap: 5px; height: calc(var(--h) / max(var(--w), var(--h)) * 112px); aspect-ratio: var(--w) / var(--h); padding: var(--mcc-space-3); border: 1px solid var(--mcc-rule-strong); }
+    .travels b { width: 9px; height: 9px; margin-bottom: auto; background: var(--mcc-accent); }
+    .travels i { display: block; height: 3px; width: 70%; background: var(--mcc-rule-strong); }
+    .travels i:first-of-type { height: 5px; width: 90%; background: var(--mcc-ink); }
+    .travels figcaption { margin-top: var(--mcc-space-2); font-size: var(--mcc-size-label); color: var(--mcc-muted); }
+    .principles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mcc-space-8); }
+    .principle-title { display: flex; align-items: center; gap: var(--mcc-space-2); margin: 0 0 var(--mcc-space-2); font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; }
+    .principle-title::before { content: ""; width: 8px; height: 8px; background: var(--mcc-accent); }
+    .principle-title--leave::before { height: 0; border-top: 2px solid var(--mcc-muted); background: none; }
+    .principles ol { list-style: none; margin: 0; padding: 0; counter-reset: principle; border-top: 1px solid var(--mcc-rule); }
+    .principles li { counter-increment: principle; display: grid; grid-template-columns: 4ch 1fr; padding-block: var(--mcc-space-3); border-bottom: 1px solid var(--mcc-rule); }
+    .principles li::before { content: counter(principle, decimal-leading-zero); grid-row: 1 / 3; font-size: var(--mcc-size-label); color: var(--mcc-muted); padding-top: 2px; }
+    .principles li span { font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+    .manifesto-close { margin: var(--mcc-space-9) 0 0; }
+    .manifesto-close span { margin-top: var(--mcc-space-5); font-weight: 500; letter-spacing: var(--mcc-tracking-label); }
+    .tabs-skill { margin-left: auto; align-self: center; white-space: nowrap; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .idea-say h3 { margin: 0; text-wrap: balance; }
     .idea-say p { margin: var(--mcc-space-4) 0 0; max-width: 46ch; font-size: var(--mcc-size-lead); color: var(--mcc-muted); }
     .idea-show { min-width: 0; }
     .idea-caption, .idea-show figcaption { margin: var(--mcc-space-3) 0 0; font-size: var(--mcc-size-small); color: var(--mcc-muted); }
@@ -110,7 +137,7 @@
     .chart { margin-top: var(--mcc-space-2); }
     .chart text.mcc-chart-label { paint-order: stroke; stroke: var(--mcc-paper); stroke-width: 4px; stroke-linejoin: round; }
     .chart-caption { display: flex; justify-content: space-between; gap: var(--mcc-space-3); margin-top: var(--mcc-space-3); }
-    .editorial-card { position: relative; padding: var(--mcc-space-6); min-height: 225px; }
+    .editorial-card { position: relative; padding: var(--mcc-space-6); min-height: 225px; border: 1px solid var(--mcc-rule); }
     .editorial-card h3 { margin-block: var(--mcc-space-5); }
     .loader-stage { min-height: 150px; display: grid; place-items: center; background: var(--mcc-surface); }
     .loader-stage .mcc-loader { --pixel: 14px; gap: 6px; }
@@ -123,6 +150,46 @@
     .page-results { margin-bottom: var(--mcc-space-4); }
     .page-results p { padding-block: var(--mcc-space-2); border-bottom: 1px solid var(--mcc-rule); }
     .component-demo-label { margin-top: var(--mcc-space-3); }
+    .group-nav { margin-bottom: var(--mcc-space-7); }
+    .group-nav a { display: inline-flex; align-items: center; text-decoration: none; }
+    .component-group { scroll-margin-top: 94px; }
+    .component-group + .component-group { margin-top: var(--mcc-space-8); }
+    .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--mcc-space-5); padding-bottom: var(--mcc-space-3); margin-bottom: var(--mcc-space-4); border-bottom: 1px solid var(--mcc-ink); }
+    .group-head h3 { margin: 0; font-size: var(--mcc-size-h3); font-weight: 800; letter-spacing: var(--mcc-tracking-snug); }
+    .card-index { margin-right: var(--mcc-space-3); font-size: var(--mcc-size-label); font-weight: 500; color: var(--mcc-muted); }
+    .mcc-panel .mcc-panel-head > .kit-tag { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--mcc-space-1); text-transform: none; letter-spacing: 0; color: var(--mcc-ink); }
+    .kit-tag code { padding: 1px var(--mcc-space-2); border: 1px solid var(--mcc-rule); font: inherit; white-space: nowrap; }
+    .mcc-section-note code { font: inherit; color: var(--mcc-ink); }
+    .field-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--mcc-space-3); }
+    .field-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--mcc-space-4); }
+    .note-field { resize: vertical; min-height: 76px; }
+    .form-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--mcc-space-3); margin-top: var(--mcc-space-4); }
+    .overlay-stage { position: relative; display: grid; place-items: center; min-height: 132px; }
+    .overlay-dialog { display: grid; gap: var(--mcc-space-2); width: 58%; padding: var(--mcc-space-4); border: 1px solid var(--mcc-ink); background: var(--mcc-paper); }
+    .overlay-dialog i { display: block; height: 3px; background: var(--mcc-rule); }
+    .overlay-dialog i:first-child { width: 60%; background: var(--mcc-ink); }
+    .overlay-dialog b { display: block; width: 34%; height: 14px; margin-top: var(--mcc-space-1); background: var(--mcc-ink); }
+    .overlay-toast { position: absolute; right: var(--mcc-space-4); bottom: var(--mcc-space-4); width: 30%; height: 18px; background: var(--mcc-ink); border-left: 3px solid var(--mcc-accent); }
+    .table-wrap { overflow-x: auto; }
+    .chart-numbers { fill: var(--mcc-muted); font-size: 9px; font-variant-numeric: tabular-nums; }
+    .divider-demo { display: grid; gap: var(--mcc-space-5); padding-top: var(--mcc-space-2); }
+    .divider-demo > div { display: grid; grid-template-columns: 1fr 28ch; align-items: center; gap: var(--mcc-space-4); font-size: var(--mcc-size-small); color: var(--mcc-muted); }
+    .divider-demo hr { width: 100%; margin: 0; }
+
+    /* In use */
+    .use-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mcc-space-5); }
+    .use-card { position: relative; overflow: hidden; aspect-ratio: 16 / 9; padding: var(--mcc-space-6); border: 1px solid var(--mcc-rule); }
+    .use-card > :not(canvas) { position: relative; z-index: 1; }
+    .use-card h3 { margin: var(--mcc-space-5) 0 var(--mcc-space-4); font-size: clamp(22px, 2.5vw, 34px); }
+    .use-sub { margin: 0; font-size: var(--mcc-size-label); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; color: var(--mcc-muted); }
+    .use-art { position: absolute; right: 0; bottom: 0; width: 42%; height: 84%; }
+    .use-art--foot { left: 0; width: 100%; height: 36%; }
+    .use-art--mark { right: var(--mcc-space-6); bottom: var(--mcc-space-6); width: 30%; height: auto; aspect-ratio: 1; }
+    .page-footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--mcc-space-6); }
+    .page-footer .mcc-wordmark { margin-bottom: var(--mcc-space-3); color: var(--mcc-ink); }
+    .page-footer .mcc-footer-links { margin-top: var(--mcc-space-4); }
+    .footer-column { display: flex; flex-direction: column; align-items: start; gap: var(--mcc-space-2); }
+    .footer-column p { margin-bottom: var(--mcc-space-1); color: var(--mcc-ink); letter-spacing: var(--mcc-tracking-label); text-transform: uppercase; }
 
     /* Graphics */
     .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mcc-space-8) var(--mcc-space-6); }
@@ -196,11 +263,8 @@
     .recipe-stage p:not(.mcc-kicker) { font-size: var(--mcc-size-small); }
     .recipe-graphic { display: grid; place-items: center; padding: 0; }
     .recipe-graphic canvas { width: 245px; height: 168px; }
-    .recipe-progress-label { display: flex; justify-content: space-between; gap: var(--mcc-space-4); font-size: var(--mcc-size-label); margin-bottom: var(--mcc-space-4); }
     .recipe-stage .mcc-progress-track { background: var(--mcc-rule); }
     .recipe-stage .mcc-badge { margin-top: var(--mcc-space-5); }
-    .recipe-token { font-size: var(--mcc-size-small); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: var(--mcc-space-6); }
-    .recipe-card .footnote { min-height: 3.3em; }
     .recipe-card button { margin-top: var(--mcc-space-3); }
     .motion-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--mcc-space-5); }
     .motion-art { position: relative; height: 300px; border: 1px solid var(--mcc-rule); overflow: hidden; }
@@ -232,7 +296,19 @@
       .palette { flex-wrap: wrap; }
       .swatch { flex-basis: 30%; }
       .swatch-chip { height: 120px; }
-      .type-board, .theme-pair, .mcc-panel-grid, .recipe-grid, .motion-grid, .stills { grid-template-columns: 1fr; }
+      .type-board, .theme-pair, .mcc-panel-grid, .recipe-grid, .motion-grid, .stills, .use-grid, .principles, .field-grid, .page-footer { grid-template-columns: 1fr; }
+      .principles { gap: var(--mcc-space-7); }
+      .tabs-skill { display: none; }
+      .divider-demo > div { grid-template-columns: 1fr; gap: var(--mcc-space-2); }
+      .use-card { padding: var(--mcc-space-5); }
+      .use-card h3, .use-sub { max-width: 62%; }
+      .use-art { width: 36%; height: 70%; }
+      .use-art--foot { width: 100%; height: 28%; }
+      .use-art--mark { width: 24%; right: var(--mcc-space-5); bottom: var(--mcc-space-5); }
+      .use-card.mcc-light h3, .use-card.mcc-light .use-sub { max-width: none; }
+      .weights { gap: var(--mcc-space-5); }
+      .weights span { font-size: 56px; }
+      .travels { gap: var(--mcc-space-3); }
       .component-wide { grid-column: auto; }
       .form-grid, .texture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mcc-space-6) var(--mcc-space-4); }
       .form-tile canvas { height: 200px; }
@@ -290,40 +366,66 @@
       <button class="mcc-tab" id="tab-basics" role="tab" aria-selected="false" aria-controls="basics" tabindex="-1" type="button"><span class="mcc-tab-number">02</span>Basics</button>
       <button class="mcc-tab" id="tab-components" role="tab" aria-selected="false" aria-controls="components" tabindex="-1" type="button"><span class="mcc-tab-number">03</span>Components</button>
       <button class="mcc-tab" id="tab-assets" role="tab" aria-selected="false" aria-controls="assets" tabindex="-1" type="button"><span class="mcc-tab-number">04</span>Graphics</button>
-      <button class="mcc-tab" id="tab-motion" role="tab" aria-selected="false" aria-controls="motion" tabindex="-1" type="button"><span class="mcc-tab-number">05</span>Motion</button>
+      <button class="mcc-tab" id="tab-use" role="tab" aria-selected="false" aria-controls="use" tabindex="-1" type="button"><span class="mcc-tab-number">05</span>In use</button>
+      <button class="mcc-tab" id="tab-motion" role="tab" aria-selected="false" aria-controls="motion" tabindex="-1" type="button"><span class="mcc-tab-number">06</span>Motion</button>
+      <a class="mcc-text-button tabs-skill" href="https://github.com/miguelcorderocollar/miguel-personal-style#install-the-skill" target="_blank" rel="noopener">Get the skill <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <main id="showcase" class="wrap">
     <section class="panel" id="idea" role="tabpanel" aria-labelledby="tab-idea" tabindex="0">
-      <div class="mcc-section-head"><div><p class="mcc-kicker">The idea</p><h2 class="mcc-section-title">Few things, each on purpose.</h2></div><p class="mcc-section-note">I would rather own a small set of decisions than a large set of options. These are the ones everything else follows from.</p></div>
+      <div class="manifesto"><p class="mcc-kicker">Philosophy</p><h2 class="mcc-text-display">Constraints<br>are beautiful.</h2><p class="mcc-text-lead mcc-text-muted">Why this style exists, and why it stays the same.</p></div>
       <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">Black is the default.</h3><p>It is where I work and read. White is a change of pace, used when there is a reason.</p></div>
-        <div class="idea-show"><div class="sheets" aria-hidden="true"><div class="sheet sheet-back mcc-style mcc-light" id="idea-other">Aa</div><div class="sheet sheet-front">Aa</div></div><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="idea-flip">Try the white paper</button></div>
+        <div class="idea-say"><span class="idea-index">01</span><h3 class="mcc-text-h1">Decide once. Ship every time.</h3><p>Every project used to begin with the same questions: which font, which colours, what should it feel like. Now the answer is already here, so the first hour goes to the idea, not the look.</p></div>
+        <div class="idea-show"><dl class="decided"><div><dt>Which font?</dt><dd>JetBrains Mono<i class="mcc-mark mcc-mark--done" aria-hidden="true"></i></dd></div><div><dt>Which colours?</dt><dd>Black, white, one orange<i class="mcc-mark mcc-mark--done" aria-hidden="true"></i></dd></div><div><dt>What should it feel like?</dt><dd>Dots on a grid<i class="mcc-mark mcc-mark--done" aria-hidden="true"></i></dd></div><div><dt>What is it about?</dt><dd class="decided-open">Start here</dd></div></dl></div>
       </article>
       <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">One typeface.</h3><p>JetBrains Mono in three weights. Hierarchy comes from weight, size and space, never from a second font.</p></div>
+        <div class="idea-say"><span class="idea-index">02</span><h3 class="mcc-text-h1">When anything is possible, choose less.</h3><p>Tools can now generate any style in seconds. That makes restraint worth more, not less: black, white, one orange and one typeface, done carefully.</p></div>
+        <div class="idea-show plain"><del>Gradients, glass, glow, neon, rounded cards, soft shadows, a second typeface, a third.</del><ins>Black. White.<br>One orange. One typeface.</ins></div>
+      </article>
+      <article class="idea-plate">
+        <div class="idea-say"><span class="idea-index">03</span><h3 class="mcc-text-h1">A typeface that feels like home.</h3><p>JetBrains Mono is a coding font, and code is where most of my projects start. It’s also the font on my own machine in Omarchy, so the work looks like the place it’s made.</p></div>
         <div class="idea-show"><div class="weights"><figure><span style="font-weight:500">Aa</span><figcaption>500</figcaption></figure><figure><span style="font-weight:600">Aa</span><figcaption>600</figcaption></figure><figure><span style="font-weight:800">Aa</span><figcaption>800</figcaption></figure></div></div>
       </article>
       <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">Orange is rare.</h3><p>A marker, a selection, one scan across a graphic. If two things are orange, one of them is wrong.</p></div>
+        <div class="idea-say"><span class="idea-index">04</span><h3 class="mcc-text-h1">Beauty in constraint.</h3><p>With infinite pixels and infinite colours you can make anything, and most of it is forgettable. A fixed grid and a few dot sizes force a choice about what matters, and that’s what shines through.</p></div>
+        <div class="idea-show"><canvas class="idea-form" data-mcc-dots="ring" data-light="pointer" data-pointer="body" data-size="0.4" role="img" aria-label="A ring drawn in dots. Its light follows the pointer."></canvas><p class="idea-caption">The grid never moves. Move the pointer: only the dot sizes change.</p></div>
+      </article>
+      <article class="idea-plate">
+        <div class="idea-say"><span class="idea-index">05</span><h3 class="mcc-text-h1">Made of pixels, on purpose.</h3><p>Pixels are the material of the digital world, the place I love to build. Atoms are hard, and I have deep respect for people who build with them; bits move fast, and something made tonight can reach millions tomorrow.</p></div>
+        <div class="idea-show"><canvas id="idea-dots" role="img" aria-label="The word pixels, drawn in dots"></canvas></div>
+      </article>
+      <article class="idea-plate">
+        <div class="idea-say"><span class="idea-index">06</span><h3 class="mcc-text-h1">Orange, simply.</h3><p>There’s no hidden meaning in the orange. It’s bright, a little unexpected, and it stands out on black. Its only job is to point at the one thing that matters.</p></div>
         <div class="idea-show"><div class="rare" id="idea-rare" aria-hidden="true"><b></b></div><p class="idea-caption">One square in 112. Move over the grid and it follows, in steps.</p></div>
       </article>
       <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">Everything is drawn in dots.</h3><p>Round dots on a grid that never moves. Only their size changes, so a form, a photo and a word belong together.</p></div>
-        <div class="idea-show"><canvas id="idea-dots" role="img" aria-label="The word dots, drawn in dots"></canvas></div>
+        <div class="idea-say"><span class="idea-index">07</span><h3 class="mcc-text-h1">Black first, quiet motion.</h3><p>Black paper is kinder to the eyes over long hours, with white kept for the occasional pause. Motion stays subtle: alive, never loud.</p></div>
+        <div class="idea-show"><div class="sheets" aria-hidden="true"><div class="sheet sheet-back mcc-style mcc-light" id="idea-other">Aa</div><div class="sheet sheet-front">Aa</div></div><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="idea-flip">Try the white paper</button></div>
       </article>
       <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">The light moves. The dots stay.</h3><p>Nothing slides across the page. Move the pointer: the ring stays where it is and only its light follows.</p></div>
-        <div class="idea-show"><canvas class="idea-form" data-mcc-dots="ring" data-light="pointer" data-pointer="body" data-size="0.4" role="img" aria-label="A ring drawn in dots. Its light follows the pointer."></canvas></div>
+        <div class="idea-say"><span class="idea-index">08</span><h3 class="mcc-text-h1">Simple enough to travel.</h3><p>Because it’s simple, it goes anywhere: this site, slides, covers, video and my Omarchy desktop theme. Same type, same dots, same orange.</p></div>
+        <div class="idea-show"><div class="travels" aria-hidden="true"><figure style="--w:16;--h:10"><div><b></b><i></i><i></i></div><figcaption>Site</figcaption></figure><figure style="--w:16;--h:9"><div><b></b><i></i><i></i></div><figcaption>Slide</figcaption></figure><figure style="--w:9;--h:16"><div><b></b><i></i><i></i></div><figcaption>Video</figcaption></figure><figure style="--w:1;--h:1"><div><b></b><i></i><i></i></div><figcaption>Cover</figcaption></figure></div><a href="#use" class="mcc-text-button" id="use-link">See it in use <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">A rule, not a shadow.</h3><p>Square corners, thin lines and space that follows the type. No depth effects.</p></div>
-        <div class="idea-show"><div class="rule-pair"><figure><div class="rule-yes" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><i class="mcc-mark mcc-mark--done" aria-hidden="true"></i>A rule</figcaption></figure><figure><div class="rule-no" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><i class="mcc-mark mcc-mark--error" aria-hidden="true"></i>A shadow</figcaption></figure></div></div>
-      </article>
-      <article class="idea-plate">
-        <div class="idea-say"><h3 class="mcc-text-display">Plain words.</h3><p>Short sentences that say what a thing is. The details can be small because nothing is hiding them.</p></div>
-        <div class="idea-show plain"><del>Leverage a robust suite of composable design primitives.</del><ins>Use these pieces.</ins></div>
-      </article>
+      <section class="section" aria-labelledby="principles-heading">
+        <div class="mcc-section-head"><div><p class="mcc-kicker">In practice</p><h2 id="principles-heading" class="mcc-section-title">What to keep. What to leave out.</h2></div></div>
+        <div class="principles">
+          <div><h3 class="principle-title">Keep</h3><ol>
+            <li><strong>Black paper first.</strong><span>White is an occasional pause, not a second default.</span></li>
+            <li><strong>Orange marks one thing.</strong><span>A selection, a chart point, an annotation or an active state.</span></li>
+            <li><strong>One family, three weights.</strong><span>JetBrains Mono 500, 600 and 800. Weight, scale and space make the hierarchy.</span></li>
+            <li><strong>Square corners and thin rules.</strong><span>Aligned rows and tabular numbers carry the structure.</span></li>
+            <li><strong>Honest content.</strong><span>Label sample copy and illustrative data. Never invent a quotation.</span></li>
+          </ol></div>
+          <div><h3 class="principle-title principle-title--leave">Leave out</h3><ol>
+            <li><strong>Glow, glass, neon and glitch.</strong><span>The identity is technical without effects.</span></li>
+            <li><strong>Rounded cards and soft shadows.</strong><span>Use a rule, not a shadow.</span></li>
+            <li><strong>Orange as a wash.</strong><span>No orange backgrounds, and no small orange text on white.</span></li>
+            <li><strong>A second typeface.</strong><span>No synthesized weights or decorative italics.</span></li>
+            <li><strong>Motion on what people read.</strong><span>Tabs, filters and data stay immediate.</span></li>
+          </ol></div>
+        </div>
+      </section>
+      <p class="manifesto-close mcc-text-display">These are my constraints.<br>They’re the point.<span class="mcc-kicker">Miguel Cordero Collar</span></p>
     </section>
     <section class="panel" id="basics" role="tabpanel" aria-labelledby="tab-basics" tabindex="0" hidden>
       <div class="mcc-section-head"><div><p class="mcc-kicker">Colour</p><h2 class="mcc-section-title">Mostly neutral. Deliberately orange.</h2></div><button class="mcc-text-button" type="button" id="copy-palette"><span id="copy-palette-label" data-mcc-feedback-label>Copy this palette</span> <span aria-hidden="true">↗</span></button></div>
@@ -352,38 +454,60 @@
       </section>
     </section>
     <section class="panel" id="components" role="tabpanel" aria-labelledby="tab-components" tabindex="0" hidden>
-      <div class="mcc-section-head"><div><p class="mcc-kicker">Working examples</p><h2 class="mcc-section-title">A small, useful toolkit.</h2></div><p class="mcc-section-note">Try the controls. The examples carry the site's rules and the extension's compact detail into reusable UI.</p></div>
-      <div class="mcc-panel-grid">
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Buttons & actions</h3><span>01 / Interaction</span></div><div class="button-row"><button class="mcc-button" type="button" id="open-dialog">Open a thought <span aria-hidden="true">↗</span></button><button class="mcc-button mcc-button--outline" type="button" data-notice="Secondary action selected.">Secondary</button></div><div class="button-row"><button class="mcc-button mcc-button--marked" type="button" data-notice="Orange marks the action.">An orange detail <span aria-hidden="true">→</span></button><button class="mcc-button mcc-button--outline" type="button" disabled>Unavailable</button></div><p class="footnote mcc-text-small mcc-text-muted">Hard edges. A visible focus ring. An accent with a job.</p></section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Fields & feedback</h3><span>02 / Input</span></div><form id="demo-form"><div class="field-row"><div><label class="mcc-field-label" for="collection-name">Collection name</label><input class="mcc-input" id="collection-name" name="collection" value="Things worth a closer look" maxlength="80" aria-describedby="collection-name-help" required></div><button class="mcc-button mcc-button--outline" type="submit">Save name <span aria-hidden="true">↗</span></button></div><p class="mcc-field-help" id="collection-name-help">A short name for this local example.</p><label class="mcc-choice"><input class="mcc-checkbox" type="checkbox" checked name="include-context">Include a short note with each item</label><p class="footnote mcc-text-small mcc-text-muted" id="form-feedback" aria-live="polite">Demo only. Try renaming this collection.</p></form></section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Selection & settings</h3><span>03 / Control</span></div><div class="switch-row"><span>Show supporting context</span><label class="mcc-switch"><input type="checkbox" role="switch" id="context-switch" aria-label="Show supporting context" checked><span class="mcc-switch-track" aria-hidden="true"></span></label></div><div class="switch-row"><span>Use compact spacing</span><label class="mcc-switch"><input type="checkbox" role="switch" id="compact-switch" aria-label="Use compact spacing"><span class="mcc-switch-track" aria-hidden="true"></span></label></div><p class="footnote mcc-text-small mcc-text-muted" id="switch-feedback" aria-live="polite">Supporting context is visible. Standard spacing.</p><div class="choice-group" role="group" aria-label="Default collection view"><span class="mcc-field-label">Default collection view</span><label class="mcc-choice"><input class="mcc-radio" type="radio" name="collection-view" value="recent" checked>Recent</label><label class="mcc-choice"><input class="mcc-radio" type="radio" name="collection-view" value="saved">Saved</label></div><div class="button-row" style="margin-top:var(--mcc-space-5)"><a href="#assets" class="mcc-text-button" id="assets-link">Explore the visual assets ↗</a></div></section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Filters & collection rows</h3><span>04 / Browse</span></div><div class="mcc-filters" role="group" aria-label="Filter example collection"><button class="mcc-filter" data-filter="all" aria-pressed="true" type="button">All</button><button class="mcc-filter" data-filter="idea" aria-pressed="false" type="button">Ideas</button><button class="mcc-filter" data-filter="tool" aria-pressed="false" type="button">Tools</button><button class="mcc-filter" data-filter="note" aria-pressed="false" type="button">Notes</button></div><div id="collection-rows" class="mcc-rows"><a href="#components" class="mcc-row" data-category="idea" aria-current="true"><span class="mcc-row-index">01</span><div><h4 class="mcc-row-title">Start with a better question</h4><p class="mcc-row-meta">An idea to come back to.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><a href="#components" class="mcc-row" data-category="tool"><span class="mcc-row-index">02</span><div><h4 class="mcc-row-title">A smaller, calmer toolkit</h4><p class="mcc-row-meta">A useful tool, with a clear purpose.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><a href="#components" class="mcc-row" data-category="note"><span class="mcc-row-index">03</span><div><h4 class="mcc-row-title">Leave room for the unexpected</h4><p class="mcc-row-meta">A note from the margins.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a></div><p class="collection-count mcc-text-label mcc-text-muted" id="collection-count" aria-live="polite">3 example entries</p></section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Charts & signals</h3><span>05 / Data</span></div><p class="mcc-kicker">One series in focus</p><svg class="mcc-chart chart" viewBox="0 0 480 155" role="img" aria-label="Illustrative line chart showing a gradually rising orange series. These are demonstration values, not measured data."><g class="mcc-chart-grid"><path d="M0 24H480M0 66H480M0 108H480"/></g><path class="mcc-chart-axis" d="M0 148H480"/><path class="mcc-chart-series mcc-chart-series--focus" d="M6 130L48 118L90 123L132 92L174 100L216 73L258 79L300 48L342 59L384 29L426 37L470 10"/><circle class="mcc-chart-point" cx="470" cy="10" r="4"/><text class="mcc-chart-label mcc-chart-label--focus" x="452" y="13" text-anchor="end">Illustrative</text></svg><div class="chart-caption mcc-text-label mcc-text-muted"><span>Earlier / later</span></div><p class="footnote mcc-text-small mcc-text-muted">Demonstration values. Actual charts need their data and source.</p></section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Editorial card</h3><span>06 / Content</span></div><article class="editorial-card mcc-style mcc-dark"><p class="mcc-kicker">A personal note</p><h3 class="mcc-card-title">Some things deserve a closer look.</h3><p class="mcc-card-foot">Collect / question / come back to it</p></article><p class="component-demo-label mcc-text-label mcc-text-muted">Sample editorial copy.</p></section>
-        <section class="mcc-panel" id="pixel-loaders"><div class="mcc-panel-head"><h3>Loader</h3><span>07 / Waiting</span></div>
-          <div class="loader-stage"><span class="mcc-loader" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="mcc-section-head"><div><p class="mcc-kicker">Components</p><h2 class="mcc-section-title">A small, useful toolkit.</h2></div><p class="mcc-section-note">Twenty working parts. The tag on each names what ships: a class from <code>components.css</code> or a function from <code>motion.js</code>.</p></div>
+      <nav class="group-nav mcc-filters" aria-label="Component groups"><a class="mcc-filter" href="#group-actions" data-jump="group-actions">Actions & input</a><a class="mcc-filter" href="#group-browse" data-jump="group-browse">Browse & data</a><a class="mcc-filter" href="#group-reading" data-jump="group-reading">Reading & content</a><a class="mcc-filter" href="#group-feedback" data-jump="group-feedback">Feedback & waiting</a><a class="mcc-filter" href="#group-overlays" data-jump="group-overlays">Context & safeguards</a></nav>
+      <section class="component-group" id="group-actions" aria-labelledby="group-actions-heading">
+        <div class="group-head"><h3 id="group-actions-heading">Actions & input</h3><span class="mcc-text-label mcc-text-muted">01–04</span></div>
+        <div class="mcc-panel-grid">
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">01</span>Buttons & actions</h3><span class="kit-tag"><code>.mcc-button</code></span></div><div class="button-row"><button class="mcc-button" type="button" data-notice="Changes saved in this demo.">Save changes <span aria-hidden="true">↗</span></button><button class="mcc-button mcc-button--outline" type="button" data-notice="Secondary action selected.">Secondary</button></div><div class="button-row"><button class="mcc-button mcc-button--marked" type="button" data-notice="Orange marks the action.">An orange detail <span aria-hidden="true">→</span></button><button class="mcc-button mcc-button--outline" type="button" disabled>Unavailable</button></div><p class="footnote mcc-text-small mcc-text-muted">Hard edges. A visible focus ring. An accent with a job.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">02</span>Fields & feedback</h3><span class="kit-tag"><code>.mcc-input</code><code>.mcc-checkbox</code></span></div><form id="demo-form"><div class="field-grid"><div><label class="mcc-field-label" for="collection-name">Collection name</label><input class="mcc-input" id="collection-name" name="collection" value="Things worth a closer look" maxlength="80" required></div><div><label class="mcc-field-label" for="collection-kind">Kind</label><select class="mcc-input" id="collection-kind" name="kind"><option>Ideas</option><option>Tools</option><option>Notes</option></select></div></div><div class="field-label-row"><label class="mcc-field-label" for="collection-note">Short note</label><span class="mcc-text-label mcc-text-muted" id="note-count">0 / 140</span></div><textarea class="mcc-input note-field" id="collection-note" name="note" rows="3" maxlength="140" placeholder="Why is this worth coming back to?"></textarea><div class="form-actions"><label class="mcc-choice"><input class="mcc-checkbox" type="checkbox" checked name="include-context">Include the note with each item</label><button class="mcc-button mcc-button--outline" type="submit">Save collection <span aria-hidden="true">↗</span></button></div><p class="footnote mcc-text-small mcc-text-muted" id="form-feedback" aria-live="polite">Demo only.</p></form></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">03</span>Selection & settings</h3><span class="kit-tag"><code>.mcc-switch</code><code>.mcc-radio</code></span></div><div class="switch-row"><span>Show supporting context</span><label class="mcc-switch"><input type="checkbox" role="switch" id="context-switch" aria-label="Show supporting context" checked><span class="mcc-switch-track" aria-hidden="true"></span></label></div><div class="switch-row"><span>Use compact spacing</span><label class="mcc-switch"><input type="checkbox" role="switch" id="compact-switch" aria-label="Use compact spacing"><span class="mcc-switch-track" aria-hidden="true"></span></label></div><p class="footnote mcc-text-small mcc-text-muted" id="switch-feedback" aria-live="polite">Supporting context is visible. Standard spacing.</p><div class="choice-group" role="group" aria-label="Default collection view"><span class="mcc-field-label">Default collection view</span><label class="mcc-choice"><input class="mcc-radio" type="radio" name="collection-view" value="recent" checked>Recent</label><label class="mcc-choice"><input class="mcc-radio" type="radio" name="collection-view" value="saved">Saved</label></div></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">04</span>Dialog & toast</h3><span class="kit-tag"><code>bindDialog</code><code>bindToast</code></span></div><div class="recipe-stage overlay-stage" aria-hidden="true"><div class="overlay-dialog"><i></i><i></i><b></b></div><div class="overlay-toast"></div></div><div class="button-row"><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="open-dialog">Open a dialog <span aria-hidden="true">↗</span></button><button class="mcc-button mcc-button--outline mcc-button--small" type="button" data-notice="Saved. A toast confirms from the same edge every time.">Show a toast <span aria-hidden="true">↘</span></button></div><p class="footnote mcc-text-small mcc-text-muted">A dialog holds the focus and gives it back. A toast confirms and leaves.</p></section>
+        </div>
+      </section>
+      <section class="component-group" id="group-browse" aria-labelledby="group-browse-heading">
+        <div class="group-head"><h3 id="group-browse-heading">Browse & data</h3><span class="mcc-text-label mcc-text-muted">05–08</span></div>
+        <div class="mcc-panel-grid">
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">05</span>Filters & collection rows</h3><span class="kit-tag"><code>.mcc-filter</code><code>.mcc-row</code></span></div><div class="mcc-filters" role="group" aria-label="Filter example collection"><button class="mcc-filter" data-filter="all" aria-pressed="true" type="button">All</button><button class="mcc-filter" data-filter="idea" aria-pressed="false" type="button">Ideas</button><button class="mcc-filter" data-filter="tool" aria-pressed="false" type="button">Tools</button><button class="mcc-filter" data-filter="note" aria-pressed="false" type="button">Notes</button></div><div id="collection-rows" class="mcc-rows"><a href="#components" class="mcc-row" data-category="idea" aria-current="true"><span class="mcc-row-index">01</span><div><h4 class="mcc-row-title">Start with a better question</h4><p class="mcc-row-meta">An idea to come back to.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><a href="#components" class="mcc-row" data-category="tool"><span class="mcc-row-index">02</span><div><h4 class="mcc-row-title">A smaller, calmer toolkit</h4><p class="mcc-row-meta">A useful tool, with a clear purpose.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><a href="#components" class="mcc-row" data-category="note"><span class="mcc-row-index">03</span><div><h4 class="mcc-row-title">Leave room for the unexpected</h4><p class="mcc-row-meta">A note from the margins.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a></div><p class="collection-count mcc-text-label mcc-text-muted" id="collection-count" aria-live="polite">3 example entries</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">06</span>Data table</h3><span class="kit-tag"><code>.mcc-table</code></span></div><div class="table-wrap"><table class="mcc-table" id="data-table"><caption class="sr-only">Illustrative reading log. Sort by any column.</caption><thead><tr><th scope="col" aria-sort="none"><button type="button" data-sort="week">Week</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="topic">Topic</button></th><th scope="col" class="mcc-num" aria-sort="descending"><button type="button" data-sort="notes">Notes</button></th><th scope="col" class="mcc-num" aria-sort="none"><button type="button" data-sort="change">Change</button></th></tr></thead><tbody></tbody></table></div><p class="footnote mcc-text-small mcc-text-muted">Illustrative values. Sort by any column; orange marks the current week.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">07</span>Charts & signals</h3><span class="kit-tag"><code>.mcc-chart</code></span></div><p class="mcc-kicker">One series in focus</p><svg class="mcc-chart chart" viewBox="0 0 480 155" role="img" aria-label="Illustrative line chart showing a gradually rising orange series. These are demonstration values, not measured data."><g class="mcc-chart-grid"><path d="M0 24H480M0 66H480M0 108H480"/></g><path class="mcc-chart-axis" d="M0 148H480"/><g class="chart-numbers"><text x="0" y="19">75</text><text x="0" y="61">50</text><text x="0" y="103">25</text><text x="0" y="143">0</text></g><path class="mcc-chart-series mcc-chart-series--focus" d="M24 130L48 118L90 123L132 92L174 100L216 73L258 79L300 48L342 59L384 29L426 37L470 10"/><circle class="mcc-chart-point" cx="470" cy="10" r="4"/><text class="mcc-chart-label mcc-chart-label--focus" x="452" y="13" text-anchor="end">Illustrative</text></svg><div class="chart-caption mcc-text-label mcc-text-muted"><span>Earlier / later</span></div><p class="footnote mcc-text-small mcc-text-muted">Demonstration values. Actual charts need their data and source.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">08</span>Pagination</h3><span class="kit-tag"><code>.mcc-pagination</code></span></div><div class="page-results mcc-prose" id="page-results"></div><nav class="mcc-pagination" aria-label="Example collection pages"><button type="button" id="previous-page" aria-label="Previous page" disabled>←</button><button type="button" data-example-page="1" aria-label="Page 1" aria-current="page">01</button><button type="button" data-example-page="2" aria-label="Page 2">02</button><button type="button" data-example-page="3" aria-label="Page 3">03</button><button type="button" id="next-page" aria-label="Next page">→</button></nav><p class="footnote mcc-text-small mcc-text-muted" id="page-feedback" role="status"></p></section>
+        </div>
+      </section>
+      <section class="component-group" id="group-reading" aria-labelledby="group-reading-heading">
+        <div class="group-head"><h3 id="group-reading-heading">Reading & content</h3><span class="mcc-text-label mcc-text-muted">09–12</span></div>
+        <div class="mcc-panel-grid">
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">09</span>Editorial card</h3><span class="kit-tag"><code>.mcc-card-title</code><code>.mcc-card-foot</code></span></div><article class="editorial-card mcc-style mcc-dark"><p class="mcc-kicker">A personal note</p><h3 class="mcc-card-title">Some things deserve a closer look.</h3><p class="mcc-card-foot">Collect / question / come back to it</p></article><p class="component-demo-label mcc-text-label mcc-text-muted">Sample editorial copy.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">10</span>Pull quote</h3><span class="kit-tag"><code>.mcc-quote</code></span></div><figure class="mcc-quote"><blockquote><p>Put the real quotation here. Give it room, and give it a source.</p></blockquote><figcaption><strong>Speaker name</strong><span>Source title / Year</span></figcaption></figure><p class="component-demo-label mcc-text-label mcc-text-muted">Placeholder. Use a real, attributed quote.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">11</span>Disclosure & reading</h3><span class="kit-tag"><code>.mcc-disclosure</code></span></div><details class="mcc-disclosure"><summary>When should the orange appear?</summary><p>Use it to identify the selected item, a chart point or a short annotation. A little space around the accent gives it more presence.</p></details><details class="mcc-disclosure"><summary>How does the image treatment work?</summary><p>The site's photos use monochrome halftone dots on a fixed grid. Text and charts stay crisp. The dot sphere in this showcase is an original procedural study.</p></details></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">12</span>Rules & dividers</h3><span class="kit-tag"><code>.mcc-rule</code></span></div><div class="divider-demo"><div><hr class="mcc-rule mcc-rule--strong"><span>2px / structure</span></div><div><hr class="mcc-rule mcc-rule--thin"><span>1px / inside a component</span></div><div><hr class="mcc-rule mcc-rule--double"><span>Double / a major division</span></div></div></section>
+        </div>
+      </section>
+      <section class="component-group" id="group-feedback" aria-labelledby="group-feedback-heading">
+        <div class="group-head"><h3 id="group-feedback-heading">Feedback & waiting</h3><span class="mcc-text-label mcc-text-muted">13–16</span></div>
+        <div class="mcc-panel-grid">
+          <section class="mcc-panel" id="pixel-loaders"><div class="mcc-panel-head"><h3><span class="card-index">13</span>Loader</h3><span class="kit-tag"><code>.mcc-loader</code></span></div><div class="loader-stage"><span class="mcc-loader" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
           <div class="loading-demo"><button class="mcc-button" id="loading-action" type="button"><span id="loading-indicator" hidden><span class="mcc-loader mcc-loader--small" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span id="loading-label">Try a loading action</span></button><p class="footnote mcc-text-small mcc-text-muted" id="loading-feedback" role="status">A short demo. No files are sent.</p></div>
-          <p class="footnote mcc-text-small mcc-text-muted">One orange square leads. Its tail fades over three quarters of the ring. Reduced-motion settings keep it still.</p>
-        </section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Progress & placeholders</h3><span>08 / Waiting</span></div>
-          <div class="progress-meta"><label for="example-progress">Preparing example items</label><span id="progress-label">0 / 8</span></div><progress class="mcc-progress" id="example-progress" max="8" value="0">0 of 8</progress>
+          <p class="footnote mcc-text-small mcc-text-muted">One orange square leads. Its tail fades over three quarters of the ring. Reduced-motion settings keep it still.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">14</span>Progress & placeholders</h3><span class="kit-tag"><code>.mcc-progress</code><code>.mcc-skeleton</code></span></div><div class="progress-meta"><label for="example-progress">Preparing example items</label><span id="progress-label">0 / 8</span></div><progress class="mcc-progress" id="example-progress" max="8" value="0">0 of 8</progress>
           <div class="button-row"><button class="mcc-button mcc-button--outline mcc-button--small" id="progress-action" type="button">Run progress demo →</button></div><p class="footnote mcc-text-small mcc-text-muted" id="progress-feedback" role="status">Illustrative progress. Ready to start.</p>
-          <div class="skeleton-row" role="img" aria-label="Static example of a loading placeholder"><div class="mcc-skeleton" style="height:42px" aria-hidden="true"></div><div class="skeleton-copy" aria-hidden="true"><div class="mcc-skeleton"></div><div class="mcc-skeleton"></div></div></div><p class="footnote mcc-text-small mcc-text-muted">Keep the layout in place while content loads.</p>
-        </section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Status & notices</h3><span>09 / Feedback</span></div>
-          <div class="button-row"><span class="mcc-badge">Draft</span><span class="mcc-badge mcc-badge--active">In progress</span><span class="mcc-badge mcc-badge--done">Saved</span></div><div class="state-marks" aria-label="State marks"><span><i class="mcc-mark" aria-hidden="true"></i>Information</span><span><i class="mcc-mark mcc-mark--done" aria-hidden="true"></i>Saved</span><span><i class="mcc-mark mcc-mark--warning" aria-hidden="true"></i>Needs review</span><span><i class="mcc-mark mcc-mark--error" aria-hidden="true"></i>Could not save</span></div>
+          <div class="skeleton-row" role="img" aria-label="Static example of a loading placeholder"><div class="mcc-skeleton" style="height:42px" aria-hidden="true"></div><div class="skeleton-copy" aria-hidden="true"><div class="mcc-skeleton"></div><div class="mcc-skeleton"></div></div></div><p class="footnote mcc-text-small mcc-text-muted">Keep the layout in place while content loads.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">15</span>Status & notices</h3><span class="kit-tag"><code>.mcc-badge</code><code>.mcc-mark</code><code>.mcc-notice</code></span></div><div class="button-row"><span class="mcc-badge">Draft</span><span class="mcc-badge mcc-badge--active">In progress</span><span class="mcc-badge mcc-badge--done">Saved</span></div><div class="state-marks" aria-label="State marks"><span><i class="mcc-mark" aria-hidden="true"></i>Information</span><span><i class="mcc-mark mcc-mark--done" aria-hidden="true"></i>Saved</span><span><i class="mcc-mark mcc-mark--warning" aria-hidden="true"></i>Needs review</span><span><i class="mcc-mark mcc-mark--error" aria-hidden="true"></i>Could not save</span></div>
           <div id="notice-slot" class="notice-slot"><div class="mcc-notice" id="inline-notice"><div><strong>A local preview</strong><p>Your changes appear in this example only.</p></div><button type="button" id="dismiss-notice" aria-label="Dismiss preview notice">×</button></div><button class="mcc-text-button" id="restore-notice" type="button" hidden>Show notice again</button></div>
-          <p class="footnote mcc-text-small mcc-text-muted">Text names the state; the marker adds emphasis.</p>
-        </section>
-        <section class="mcc-panel"><div class="mcc-panel-head"><h3>Empty state</h3><span>10 / First use</span></div>
-          <div id="empty-slot"><div class="mcc-empty" id="empty-state"><span class="mcc-empty-mark" aria-hidden="true"></span><h4>Room for a first thought.</h4><p>Collect an idea you want to come back to.</p><button type="button" class="mcc-button mcc-button--outline mcc-button--small" id="add-example">Add an example +</button></div>
-          <div id="filled-state" hidden><a href="#components" class="mcc-row"><span class="mcc-row-index">01</span><div><h4 class="mcc-row-title">Look a little closer</h4><p class="mcc-row-meta">Your first example thought.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><button class="mcc-text-button" type="button" id="reset-empty">Reset empty state</button></div></div><p class="footnote mcc-text-small mcc-text-muted" id="empty-feedback" role="status">Example collection is empty.</p>
-        </section>
-        <section class="mcc-panel component-wide"><div class="mcc-panel-head"><h3>Pagination</h3><span>11 / Navigation</span></div>
-          <div class="page-results mcc-prose" id="page-results"></div><nav class="mcc-pagination" aria-label="Example collection pages"><button type="button" id="previous-page" aria-label="Previous page" disabled>←</button><button type="button" data-example-page="1" aria-label="Page 1" aria-current="page">01</button><button type="button" data-example-page="2" aria-label="Page 2">02</button><button type="button" data-example-page="3" aria-label="Page 3">03</button><button type="button" id="next-page" aria-label="Next page">→</button></nav><p class="footnote mcc-text-small mcc-text-muted" id="page-feedback" role="status"></p>
-        </section>
-        <section class="mcc-panel component-wide"><div class="mcc-panel-head"><h3>Disclosure & reading</h3><span>12 / Context</span></div><details class="mcc-disclosure"><summary>When should the orange appear?</summary><p>Use it to identify the selected item, a chart point or a short annotation. A little space around the accent gives it more presence.</p></details><details class="mcc-disclosure"><summary>How does the image treatment work?</summary><p>The site's photos use monochrome halftone dots on a fixed grid. Text and charts stay crisp. The dot sphere in this showcase is an original procedural study.</p></details></section>
-      </div>
+          <p class="footnote mcc-text-small mcc-text-muted">Text names the state; the marker adds emphasis.</p></section>
+          <section class="mcc-panel"><div class="mcc-panel-head"><h3><span class="card-index">16</span>Empty state</h3><span class="kit-tag"><code>.mcc-empty</code></span></div><div id="empty-slot"><div class="mcc-empty" id="empty-state"><span class="mcc-empty-mark" aria-hidden="true"></span><h4>Room for a first thought.</h4><p>Collect an idea you want to come back to.</p><button type="button" class="mcc-button mcc-button--outline mcc-button--small" id="add-example">Add an example +</button></div>
+          <div id="filled-state" hidden><a href="#components" class="mcc-row"><span class="mcc-row-index">01</span><div><h4 class="mcc-row-title">Look a little closer</h4><p class="mcc-row-meta">Your first example thought.</p></div><span class="mcc-row-arrow" aria-hidden="true">↗</span></a><button class="mcc-text-button" type="button" id="reset-empty">Reset empty state</button></div></div><p class="footnote mcc-text-small mcc-text-muted" id="empty-feedback" role="status">Example collection is empty.</p></section>
+        </div>
+      </section>
+      <section class="component-group" id="group-overlays" aria-labelledby="group-overlays-heading">
+        <div class="group-head"><h3 id="group-overlays-heading">Context & safeguards</h3><span class="mcc-text-label mcc-text-muted">17–20</span></div>
+        <div class="mcc-panel-grid">
+          <section class="mcc-panel recipe-card"><div class="mcc-panel-head"><h3><span class="card-index">17</span>Popover</h3><span class="kit-tag"><code>bindPopover</code></span></div><div class="recipe-stage"><div class="recipe-mini" id="recipe-popover-preview"><span class="recipe-mini-mark" aria-hidden="true"></span><div><strong>A little context.</strong><p>Options stay near the thing they change.</p></div></div></div><p class="mcc-text-label mcc-text-muted">200ms / scale .95</p><p class="footnote mcc-text-small mcc-text-muted">An anchored popover with native outside-click dismissal and Escape.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="open-recipe-popover" popovertarget="recipe-popover">Open card options <span aria-hidden="true">↗</span></button></section>
+          <section class="mcc-panel recipe-card"><div class="mcc-panel-head"><h3><span class="card-index">18</span>Side panel</h3><span class="kit-tag"><code>bindDialog</code></span></div><div class="recipe-stage"><div class="recipe-panel-map" aria-hidden="true"><div><i></i><i></i><i></i></div><aside></aside></div></div><p class="mcc-text-label mcc-text-muted">280ms in / 200ms out</p><p class="footnote mcc-text-small mcc-text-muted">A native dialog brings supporting context in from the right and returns focus on close.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="open-recipe-sheet">Open the side panel <span aria-hidden="true">→</span></button></section>
+          <section class="mcc-panel recipe-card"><div class="mcc-panel-head"><h3><span class="card-index">19</span>Removal with undo</h3><span class="kit-tag"><code>bindPresence</code></span></div><div class="recipe-stage recipe-presence-stage"><p class="recipe-removed" id="recipe-removed" hidden>Room for another thought.</p><div class="recipe-mini" id="recipe-presence-item"><span class="recipe-mini-mark" aria-hidden="true"></span><div><strong>Keep the useful details.</strong><p>An example item, ready to remove or restore.</p></div></div></div><p class="mcc-text-label mcc-text-muted">160ms out / 180ms in</p><p class="footnote mcc-text-small mcc-text-muted" id="recipe-presence-status" role="status">One sample item. Removal is reversible.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="toggle-recipe-presence"><span id="recipe-presence-label">Remove this example</span> <span aria-hidden="true">↗</span></button></section>
+          <section class="mcc-panel recipe-card"><div class="mcc-panel-head"><h3><span class="card-index">20</span>Hold to confirm</h3><span class="kit-tag"><code>bindHold</code></span></div><div class="recipe-stage recipe-hold-stage"><span class="mcc-badge" id="recipe-hold-state">Example is safe</span><p id="recipe-hold-status" role="status">A quick click changes nothing.</p></div><p class="mcc-text-label mcc-text-muted">2s hold / 200ms cancel</p><p class="footnote mcc-text-small mcc-text-muted" id="recipe-hold-help">Hold for two seconds to clear this demo. Release or move away to cancel. Keyboard opens confirmation.</p><div class="button-row"><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="recipe-hold" aria-describedby="recipe-hold-help"><span class="hold-idle">Hold to clear example</span><span class="hold-active">Keep holding…</span></button><button class="mcc-text-button" type="button" id="reset-recipe-hold" hidden>Reset example</button></div></section>
+        </div>
+      </section>
     </section>
     <section class="panel" id="assets" role="tabpanel" aria-labelledby="tab-assets" tabindex="0" hidden>
       <div class="mcc-section-head"><div><p class="mcc-kicker">Graphics</p><h2 class="mcc-section-title">One grid. Everything on it.</h2></div><p class="mcc-section-note">Round dots on a grid that never moves. Only their size changes, so light, form and pictures are all drawn the same way. Orange appears once, as a scan.</p></div>
@@ -416,8 +540,18 @@
         <figure class="picture-stage"><canvas id="picture-canvas" data-mcc-dots="photo" data-cell="7" data-src="../references/site-mountains-halftone.png" role="img" aria-label="A mountain ridge under clouds, drawn in dots"></canvas></figure>
         <p class="footnote mcc-text-small mcc-text-muted">Any image can be drawn this way. It arrives with every dot swelling at once.</p>
       </section>
+    </section>
+    <section class="panel" id="use" role="tabpanel" aria-labelledby="tab-use" tabindex="0" hidden>
+      <div class="mcc-section-head"><div><p class="mcc-kicker">In use</p><h2 class="mcc-section-title">A system that travels.</h2></div><p class="mcc-section-note">Four layouts built from the same pieces: a title, one graphic and a lot of empty paper. They are live, so the light still moves.</p></div>
+      <div class="use-grid">
+        <article class="use-card"><p class="mcc-kicker">Cover / black default</p><h3 class="mcc-text-h1">A few things<br>I keep an eye on.</h3><p class="use-sub">Notes, people & ideas ↗</p><canvas class="use-art" data-mcc-dots="sphere" data-size="0.42" aria-hidden="true"></canvas></article>
+        <article class="use-card"><p class="mcc-kicker">Slide / 16:9</p><h3 class="mcc-text-h1">What changes<br>when we try?</h3><p class="use-sub">One question to take with you.</p><canvas class="use-art" data-mcc-dots="cube" data-size="0.4" data-accent="scan" aria-hidden="true"></canvas></article>
+        <article class="use-card mcc-style mcc-light"><p class="mcc-kicker">Notebook / occasional white</p><h3 class="mcc-text-h1">An idea<br>taking shape.</h3><p class="use-sub">Observations in progress.</p><canvas class="use-art use-art--foot" data-mcc-dots="tide" data-drift aria-hidden="true"></canvas></article>
+        <article class="use-card"><p class="mcc-kicker">Chapter opener / black</p><h3 class="mcc-text-h1">Find a<br>new angle.</h3><p class="use-sub">A different way into the question.</p><canvas class="use-art use-art--mark" data-mcc-dots="mark" data-glyph="arrow-out" aria-hidden="true"></canvas></article>
+      </div>
+      <p class="footnote mcc-text-small mcc-text-muted">Sample copy.</p>
       <section class="section" aria-labelledby="stills-heading">
-        <div class="mcc-section-head"><div><p class="mcc-kicker">In use</p><h2 id="stills-heading" class="mcc-section-title">Covers, slides and link cards.</h2></div><p class="mcc-section-note">The same pieces at 1600 × 900 and 1200 × 630. Open one to see it at full size.</p></div>
+        <div class="mcc-section-head"><div><p class="mcc-kicker">Stills</p><h2 id="stills-heading" class="mcc-section-title">The same pieces, ready to export.</h2></div><p class="mcc-section-note">The same pieces at 1600 × 900 and 1200 × 630. Open one to see it at full size.</p></div>
         <div class="stills"><a href="../examples/dark.png" target="_blank" rel="noopener"><img src="../examples/dark.png" alt="Black cover with a title on the left and a sphere of dots on the right" loading="lazy" width="1600" height="900"><span>Cover, black default</span></a><a href="../examples/light.png" target="_blank" rel="noopener"><img src="../examples/light.png" alt="White cover with a title on the left and a photo in dots on the right" loading="lazy" width="1600" height="900"><span>Cover, white variation</span></a><a href="../examples/data.png" target="_blank" rel="noopener"><img src="../examples/data.png" alt="Slide with a title and a line chart with one orange series" loading="lazy" width="1600" height="900"><span>Data slide</span></a><a href="../examples/social.png" target="_blank" rel="noopener"><img src="../examples/social.png" alt="Link preview card with the logo and a title" loading="lazy" width="1200" height="630"><span>Link preview card</span></a></div>
       </section>
     </section>
@@ -430,16 +564,10 @@
         <div><div class="rule-demo"><div class="still-words" id="still-words"><span>Nothing travels.</span><span class="mcc-text-muted">Words fade in where they belong.</span><button class="mcc-text-button" type="button" id="replay-words">Replay <span aria-hidden="true">↺</span></button></div></div><h3>Words stay put.</h3><p>160ms each, 60ms apart, no slide. One entrance, then the page is still.</p></div>
       </div>
       <section class="section" id="motion-recipes" aria-labelledby="recipe-heading">
-        <div class="mcc-section-head"><div><p class="mcc-kicker">Try the interaction</p><h2 id="recipe-heading" class="mcc-section-title">A few useful moves.</h2></div><p class="mcc-section-note">Try an entrance, a contextual panel, an undo or a deliberate hold. Each example shows how motion supports an action.</p></div>
+        <div class="mcc-section-head"><div><p class="mcc-kicker">Try the interaction</p><h2 id="recipe-heading" class="mcc-section-title">Two editorial moves.</h2></div><p class="mcc-section-note">An entrance and a change of graphic. Popovers, panels, undo and hold-to-confirm live with their <a href="#components" id="overlays-link">components</a>.</p></div>
         <div class="recipe-grid">
           <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Editorial reveal</h3><span>160ms / 60ms apart / in place</span></div><div class="recipe-stage" id="recipe-reveal"><p class="mcc-kicker">A personal note</p><h4 class="mcc-text-h2">A little room<br>for a new idea.</h4><p>One entrance. Then the words stay still.</p></div><p class="footnote mcc-text-small mcc-text-muted">A short introduction for covers and occasional editorial pages.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="replay-reveal">Replay entrance <span aria-hidden="true">↗</span></button></article>
           <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Changing form</h3><span>180ms / 4px</span></div><div class="recipe-stage recipe-graphic" id="recipe-form"></div><p class="footnote mcc-text-small mcc-text-muted">A small bridge between two graphics. Slider updates stay direct.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="change-recipe-form">Change the form <span aria-hidden="true">→</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Progress to completion</h3><span>200ms / linear</span></div><div class="recipe-stage"><div class="recipe-progress-label"><label for="recipe-progress">Preparing sample items</label><span id="recipe-progress-count">0 / 4</span></div><progress class="mcc-progress" id="recipe-progress" value="0" max="4">0 of 4</progress><span class="mcc-badge" id="recipe-completion">Ready to start</span></div><p class="footnote mcc-text-small mcc-text-muted" id="recipe-progress-feedback" role="status">A short demonstration with four sample items.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="run-recipe-progress">Prepare the examples <span aria-hidden="true">→</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Confirmation where you act</h3><span>160ms / label change</span></div><div class="recipe-stage"><p class="mcc-text-label mcc-text-muted">Current accent token</p><p class="recipe-token" id="recipe-token">--mcc-accent: #E8512A;</p></div><p class="footnote mcc-text-small mcc-text-muted">The label confirms a successful copy, then returns to the original action.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="copy-recipe-token"><span id="recipe-copy-label" data-mcc-feedback-label>Copy this token</span> <span aria-hidden="true">↗</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Context from its trigger</h3><span>200ms / scale .95</span></div><div class="recipe-stage"><div class="recipe-mini" id="recipe-popover-preview"><span class="recipe-mini-mark" aria-hidden="true"></span><div><strong>A little context.</strong><p>Options stay near the thing they change.</p></div></div></div><p class="footnote mcc-text-small mcc-text-muted">An anchored popover with native outside-click dismissal and Escape.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="open-recipe-popover" popovertarget="recipe-popover">Open card options <span aria-hidden="true">↗</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>A panel from the edge</h3><span>280ms in / 200ms out</span></div><div class="recipe-stage"><div class="recipe-panel-map" aria-hidden="true"><div><i></i><i></i><i></i></div><aside></aside></div></div><p class="footnote mcc-text-small mcc-text-muted">A native dialog brings supporting context in from the right and returns focus on close.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="open-recipe-sheet">Open the side panel <span aria-hidden="true">→</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>A change you can undo</h3><span>160ms out / 180ms in</span></div><div class="recipe-stage recipe-presence-stage"><p class="recipe-removed" id="recipe-removed" hidden>Room for another thought.</p><div class="recipe-mini" id="recipe-presence-item"><span class="recipe-mini-mark" aria-hidden="true"></span><div><strong>Keep the useful details.</strong><p>An example item, ready to remove or restore.</p></div></div></div><p class="footnote mcc-text-small mcc-text-muted" id="recipe-presence-status" role="status">One sample item. Removal is reversible.</p><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="toggle-recipe-presence"><span id="recipe-presence-label">Remove this example</span> <span aria-hidden="true">↗</span></button></article>
-          <article class="recipe-card mcc-panel"><div class="mcc-panel-head recipe-head"><h3>Make the action deliberate</h3><span>2s hold / 200ms cancel</span></div><div class="recipe-stage recipe-hold-stage"><span class="mcc-badge" id="recipe-hold-state">Example is safe</span><p id="recipe-hold-status" role="status">A quick click changes nothing.</p></div><p class="footnote mcc-text-small mcc-text-muted" id="recipe-hold-help">Hold for two seconds to clear this demo. Release or move away to cancel. Keyboard opens confirmation.</p><div class="button-row"><button class="mcc-button mcc-button--outline mcc-button--small" type="button" id="recipe-hold" aria-describedby="recipe-hold-help"><span class="hold-idle">Hold to clear example</span><span class="hold-active">Keep holding…</span></button><button class="mcc-text-button" type="button" id="reset-recipe-hold" hidden>Reset example</button></div></article>
         </div>
       </section>
       <section class="section" aria-labelledby="studies-heading">
@@ -450,7 +578,11 @@
         </div>
       </section>
     </section>
-    <footer class="mcc-footer"><p>Miguel Cordero Collar / A working design system.<br>Type and palette from the personal site. Every graphic on this page is drawn by one small engine, <a href="../dots.js">dots.js</a>.</p><div class="mcc-footer-links"><a href="https://github.com/miguelcorderocollar/miguel-personal-style#install-the-skill" target="_blank" rel="noopener">Get the skill ↗</a><a href="../fonts/OFL.txt" target="_blank" rel="noopener">Font licence ↗</a></div></footer>
+    <footer class="mcc-footer page-footer">
+      <div><p class="mcc-wordmark"><img class="mcc-logo" src="../mark.svg" alt=""><strong>Miguel Cordero Collar</strong><span class="mcc-wordmark-note">/ design system</span></p><p>A working kit for the things I make. Every graphic on this page is drawn by one small engine, <a href="../dots.js">dots.js</a>.</p><p class="mcc-footer-links"><a href="https://miguelcorderocollar.com" target="_blank" rel="noopener">miguelcorderocollar.com ↗</a><a href="https://github.com/miguelcorderocollar/miguel-personal-style" target="_blank" rel="noopener">GitHub repository ↗</a></p></div>
+      <div class="footer-column"><p class="mcc-text-label">Use it</p><a href="https://github.com/miguelcorderocollar/miguel-personal-style#install-the-skill" target="_blank" rel="noopener">Get the skill ↗</a><a href="https://github.com/miguelcorderocollar/miguel-personal-style/blob/main/skills/miguel-personal-style/references/usage.md" target="_blank" rel="noopener">Usage guide ↗</a></div>
+      <div class="footer-column"><p class="mcc-text-label">Licences</p><a href="../fonts/OFL.txt" target="_blank" rel="noopener">JetBrains Mono / OFL ↗</a></div>
+    </footer>
   </main>
   <dialog id="example-dialog" class="mcc-dialog" aria-labelledby="dialog-heading"><p class="mcc-kicker">A useful pause</p><h2 id="dialog-heading" class="mcc-dialog-title">Keep the thought.</h2><p class="mcc-dialog-text">A focused dialog uses the same type, rules and square geometry as the rest of the system.</p><button class="mcc-button" id="close-dialog" type="button">Back to the page <span aria-hidden="true">↗</span></button></dialog>
   <div popover="auto" id="recipe-popover" class="recipe-popover mcc-popover" role="dialog" aria-labelledby="recipe-popover-title">
@@ -496,7 +628,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000); notice(`Downloaded ${name}`);
     }
     function selectTab(id, focus = false, updateURL = true) {
-      if (!['idea', 'basics', 'components', 'assets', 'motion'].includes(id)) id = 'idea';
+      if (!['idea', 'basics', 'components', 'assets', 'use', 'motion'].includes(id)) id = 'idea';
       $$('[role="tab"]').forEach(tab => { const active = tab.getAttribute('aria-controls') === id; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; if (active && focus) tab.focus(); });
       $$('[role="tabpanel"]').forEach(panel => { panel.hidden = panel.id !== id; });
       window.mccShowcase?.show(id);
@@ -518,7 +650,9 @@
       });
     });
     window.addEventListener('hashchange', () => selectTab(location.hash.slice(1)));
-    $('#assets-link').addEventListener('click', event => { event.preventDefault(); selectTab('assets', true); $('.tabs-shell').scrollIntoView({block:'start'}); });
+    $('#use-link').addEventListener('click', event => { event.preventDefault(); selectTab('use', true); $('.tabs-shell').scrollIntoView({block:'start'}); });
+    $('#overlays-link').addEventListener('click', event => { event.preventDefault(); selectTab('components'); $('#group-overlays').scrollIntoView({block:'start'}); });
+    $$('[data-jump]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); document.getElementById(link.dataset.jump).scrollIntoView({block:'start'}); }));
     function renderPalette() {
       // Each colour is as wide as its share of a page.
       const p = palette(); const items = [['Paper','paper',46],['Ink','ink',22],['Secondary','muted',12],['Surface','surface',12],['Orange accent','accent',8]];
@@ -531,7 +665,7 @@
       $('#theme-toggle').setAttribute('aria-pressed', String(theme === 'dark')); $('#theme-label').textContent = theme === 'dark' ? 'Light view' : 'Dark view';
       try { localStorage.setItem('mikelon-showcase-theme-v2', theme); } catch { /* Storage is optional in local previews. */ }
       renderPalette(); window.mccShowcase?.refresh();
-      renderRecipeForm();$('#recipe-token').textContent=`--mcc-accent: ${palette().accent};`;$('#recipe-sheet-accent').textContent=palette().accent;$('#recipe-sheet-paper').textContent=theme==='dark'?'Black by default':'Occasional white';
+      renderRecipeForm();$('#recipe-sheet-accent').textContent=palette().accent;$('#recipe-sheet-paper').textContent=theme==='dark'?'Black by default':'Occasional white';
     }
     $('#theme-toggle').addEventListener('click', () => setTheme(state.theme === 'light' ? 'dark' : 'light'));
     $('#copy-install').addEventListener('click', () => copy($('#install-command').textContent, 'Install command copied.', $('#copy-install-label')));
@@ -580,7 +714,28 @@
     $$('[data-example-page]').forEach(button => button.addEventListener('click', () => { examplePage = Number(button.dataset.examplePage); renderExamplePage(); }));
     function stepExamplePage(step) { examplePage = Math.max(1, Math.min(3, examplePage + step)); renderExamplePage(); if (document.activeElement.disabled) $(`[data-example-page="${examplePage}"]`).focus(); }
     $('#previous-page').addEventListener('click', () => stepExamplePage(-1)); $('#next-page').addEventListener('click', () => stepExamplePage(1)); renderExamplePage();
-    $('#demo-form').addEventListener('submit', event => { event.preventDefault(); const name = $('#collection-name').value.trim(); if (!name) { $('#collection-name').setCustomValidity('Enter a collection name.'); $('#collection-name').reportValidity(); return; } $('#collection-name').setCustomValidity(''); $('#form-feedback').textContent = `Demo collection renamed to "${name}".`; notice('Collection name updated in this demo.'); });
+    $('#demo-form').addEventListener('submit', event => { event.preventDefault(); const name = $('#collection-name').value.trim(); if (!name) { $('#collection-name').setCustomValidity('Enter a collection name.'); $('#collection-name').reportValidity(); return; } $('#collection-name').setCustomValidity(''); $('#form-feedback').textContent = `Saved “${name}” as ${$('#collection-kind').value.toLowerCase()}${$('#collection-note').value.trim() ? ', with a note' : ''}.`; notice('Collection saved in this demo.'); });
+    $('#collection-note').addEventListener('input', event => { $('#note-count').textContent = `${event.target.value.length} / 140`; });
+    const tableRows = [
+      { week: 'W40', topic: 'Better questions', notes: 14, change: 3 },
+      { week: 'W41', topic: 'Calmer tools', notes: 9, change: -5 },
+      { week: 'W42', topic: 'Small details', notes: 21, change: 12 },
+      { week: 'W43', topic: 'Reading lists', notes: 6, change: -15 },
+      { week: 'W44', topic: 'Dot studies', notes: 17, change: 11, current: true }
+    ];
+    let tableSort = { key: 'notes', direction: -1 };
+    function renderTable() {
+      const { key, direction } = tableSort;
+      const rows = [...tableRows].sort((a, b) => (typeof a[key] === 'number' ? a[key] - b[key] : a[key].localeCompare(b[key])) * direction);
+      $('#data-table tbody').innerHTML = rows.map(row => `<tr${row.current ? ' aria-current="true"' : ''}><td>${row.week}${row.current ? '<span class="sr-only"> (current week)</span>' : ''}</td><td>${row.topic}</td><td class="mcc-num">${row.notes}</td><td class="mcc-num">${row.change > 0 ? '+' : row.change < 0 ? '−' : ''}${Math.abs(row.change)}</td></tr>`).join('');
+      $$('#data-table th').forEach(th => th.setAttribute('aria-sort', th.querySelector('[data-sort]').dataset.sort === key ? (direction > 0 ? 'ascending' : 'descending') : 'none'));
+    }
+    $$('#data-table [data-sort]').forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.sort;
+      tableSort = { key, direction: tableSort.key === key ? -tableSort.direction : (key === 'notes' || key === 'change' ? -1 : 1) };
+      renderTable();
+    }));
+    renderTable();
     $('#collection-name').addEventListener('input', () => $('#collection-name').setCustomValidity(''));
     const updateSwitches = () => { const context = $('#context-switch').checked, compact = $('#compact-switch').checked; $('#switch-feedback').textContent = `${context ? 'Supporting context is visible.' : 'Supporting context is hidden.'} ${compact ? 'Compact' : 'Standard'} spacing.`; $$('.mcc-row p').forEach(note => { note.hidden = !context; }); $$('.mcc-row').forEach(row => { row.style.paddingBlock = compact ? 'var(--mcc-space-2)' : ''; }); };
     $('#context-switch').addEventListener('change', updateSwitches); $('#compact-switch').addEventListener('change', updateSwitches);
@@ -592,15 +747,6 @@
       [...$('#recipe-reveal').children].forEach((element,index)=>uiMotion?.enter(element,{duration:160,offset:0,delay:index*60}));
     });
     $('#change-recipe-form').addEventListener('click',()=>{recipeFormIndex=(recipeFormIndex+1)%4;uiMotion?.replace($('#recipe-form'),renderRecipeForm);});
-    $('#copy-recipe-token').addEventListener('click',()=>copy($('#recipe-token').textContent,'Accent token copied.',$('#recipe-copy-label')));
-    $('#run-recipe-progress').addEventListener('click',()=>{
-      const button=$('#run-recipe-progress'),progress=$('#recipe-progress'),badge=$('#recipe-completion');
-      let value=0;button.disabled=true;progress.value=0;badge.classList.remove('mcc-badge--done');badge.textContent='Preparing…';$('#recipe-progress-count').textContent='0 / 4';$('#recipe-progress-feedback').textContent='Preparing four sample items.';
-      const timer=setInterval(()=>{
-        progress.value=++value;progress.textContent=`${value} of 4`;$('#recipe-progress-count').textContent=`${value} / 4`;
-        if(value===4){clearInterval(timer);button.disabled=false;badge.classList.add('mcc-badge--done');badge.textContent='All ready';$('#recipe-progress-feedback').textContent='All four sample items are ready.';uiMotion?.enter(badge,{duration:180,offset:3});}
-      },450);
-    });
     let initialTheme = 'dark'; try { const saved=localStorage.getItem('mikelon-showcase-theme-v2'); if(saved==='light'||saved==='dark') initialTheme=saved; } catch { /* Use the black default. */ }
     setTheme(initialTheme); selectTab(location.hash.slice(1), false, false);
     const uiReady=import('../motion.js').then(({createMotion})=>{
@@ -719,8 +865,8 @@
       g.fillStyle = light ? '#fff' : '#000'; g.fillRect(0, 0, source.width, source.height);
       g.fillStyle = light ? '#000' : '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
       let size = source.height * 0.95; g.font = `800 ${size}px "JetBrains Mono"`;
-      size *= Math.min(1, source.width * 0.96 / g.measureText('dots').width); g.font = `800 ${size}px "JetBrains Mono"`;
-      g.fillText('dots', source.width / 2, source.height * 0.5);
+      size *= Math.min(1, source.width * 0.96 / g.measureText('pixels').width); g.font = `800 ${size}px "JetBrains Mono"`;
+      g.fillText('pixels', source.width / 2, source.height * 0.5);
       word?.stop(); word = picture(canvas, source.toDataURL(), {cell: 6, gamma: 1});
       if (!playing) word.pause?.();
     }

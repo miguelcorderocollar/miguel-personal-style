@@ -2,15 +2,18 @@
 
 ## The idea
 
-Few things, each on purpose. A small set of decisions, kept, rather than a large set of options. Everything else in this guide follows from these seven. The wording is a first draft for Miguel to edit; the showcase carries the same text in its first tab, Idea.
+Constraints are beautiful. These eight ideas are Miguel's own words for why the style exists and why it stays the same. The showcase carries them in its first tab, each beside a small live demonstration.
 
-- **Black is the default.** White is a change of pace, used when there is a reason.
-- **One typeface.** JetBrains Mono in three weights. Hierarchy comes from weight, size and space, never from a second font.
-- **Orange is rare.** A marker, a selection, one scan across a graphic. If two things are orange, one of them is wrong.
-- **Everything is drawn in dots.** Round dots on a grid that never moves. Only their size changes, so a form, a photo and a texture belong together.
-- **The light moves. The dots stay.** Nothing slides across the page. Words fade in where they belong, and motion either answers an action or is slow enough to ignore.
-- **A rule, not a shadow.** Square corners, thin lines and space that follows the type. No depth effects.
-- **Plain words.** Short sentences that say what a thing is.
+- **Decide once. Ship every time.** Every project used to begin with the same questions: which font, which colours, what should it feel like. Now the answer is already here, so the first hour goes to the idea, not the look.
+- **When anything is possible, choose less.** Tools can now generate any style in seconds. That makes restraint worth more, not less: black, white, one orange and one typeface, done carefully.
+- **A typeface that feels like home.** JetBrains Mono is a coding font, and code is where most of my projects start. It’s also the font on my own machine in Omarchy, so the work looks like the place it’s made.
+- **Beauty in constraint.** With infinite pixels and infinite colours you can make anything, and most of it is forgettable. A fixed grid and a few dot sizes force a choice about what matters, and that’s what shines through.
+- **Made of pixels, on purpose.** Pixels are the material of the digital world, the place I love to build. Atoms are hard, and I have deep respect for people who build with them; bits move fast, and something made tonight can reach millions tomorrow.
+- **Orange, simply.** There’s no hidden meaning in the orange. It’s bright, a little unexpected, and it stands out on black. Its only job is to point at the one thing that matters.
+- **Black first, quiet motion.** Black paper is kinder to the eyes over long hours, with white kept for the occasional pause. Motion stays subtle: alive, never loud.
+- **Simple enough to travel.** Because it’s simple, it goes anywhere: this site, slides, covers, video and my Omarchy desktop theme. Same type, same dots, same orange.
+
+Keep: black paper first; orange marks one thing; one family in three weights; square corners and thin rules; honest content, with sample copy and illustrative data labelled. Leave out: glow, glass, neon and glitch; rounded cards and soft shadows; orange as a wash; a second typeface; motion on what people read.
 
 ## Approved theme roles
 
@@ -127,8 +130,8 @@ Choose the composition from the information. Do not force every film to have the
 
 ## Live motion studies
 
-The showcase's Motion tab opens with the four rules as small live demonstrations: the light moves and the dots stay, orange is a scan, the square moves in steps, and words fade in where they belong. The interaction recipes follow. Two slow pieces close the tab: the ground and a breathing corner texture.
+The showcase's Motion tab opens with the four rules as small live demonstrations: the light moves and the dots stay, orange is a scan, the square moves in steps, and words fade in where they belong. Two editorial moves follow, an entrance and a change of graphic; popovers, panels, undo and hold-to-confirm are demonstrated with their components. Two slow pieces close the tab: the ground and a breathing corner texture.
 
-The Graphics tab holds the pieces themselves: the six forms, the ground with its four versions and every setting open, the six textures, the four marks and a photograph drawn on the grid. Each tile copies its markup, and forms and marks also save as SVG.
+The Graphics tab holds the pieces themselves: the six forms, the ground with its four versions and every setting open, the six textures, the four marks and a photograph drawn on the grid. The In use tab puts them to work in four live layouts (cover, slide, notebook page, chapter opener) above the exported stills. Each tile copies its markup, and forms and marks also save as SVG.
 
 Everything is drawn by `assets/dots.js`. One button pauses and resumes every graphic on the page. Graphics outside the view stop drawing, and reduced-motion preferences get stills.
