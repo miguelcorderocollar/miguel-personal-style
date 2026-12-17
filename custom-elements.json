@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "skills/miguel-personal-style/assets/dots-element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MccDots",
+          "tagName": "mcc-dots",
+          "customElement": true,
+          "description": "A graphic drawn as dots on a fixed grid. Fills its container's width; height comes from --mcc-dots-ratio (by kind) or your CSS. Colours follow --mcc-ink, --mcc-accent and --mcc-paper.",
+          "attributes": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "Kind"
+              },
+              "description": "What to draw: sphere, cube, cone, ring, diamond, cylinder; corner, fade, ripple, tide, cloud, magnet; ground; mark; photo.",
+              "default": "\"sphere\""
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. Without it the graphic is decorative and hidden from assistive tech."
+            },
+            {
+              "name": "cell",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid pitch in CSS pixels. 6 beside text, 11 for video and covers."
+            },
+            {
+              "name": "accent",
+              "type": {
+                "text": "string"
+              },
+              "description": "'scan' sends one orange slice through a form and back; a number marks that many brightest dots."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Form radius as a share of the shorter side.",
+              "default": "\"0.42\""
+            },
+            {
+              "name": "light",
+              "type": {
+                "text": "string"
+              },
+              "description": "'pointer' makes the light follow the pointer; 'orbit' circles it."
+            },
+            {
+              "name": "pointer",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selector for the element whose pointer moves the light, matched outwards from the element (e.g. \"body\")."
+            },
+            {
+              "name": "drift",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Textures breathe slowly. Without it they are still."
+            },
+            {
+              "name": "still",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draw one frame and stop."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL for kind=\"photo\"."
+            },
+            {
+              "name": "glyph",
+              "type": {
+                "text": "string"
+              },
+              "description": "For kind=\"mark\": arrow, arrow-out, plus or check.",
+              "default": "\"arrow\""
+            },
+            {
+              "name": "preset",
+              "type": {
+                "text": "string"
+              },
+              "description": "For kind=\"ground\": calm, dense, crests or haze.",
+              "default": "\"calm\""
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: spacing between dots."
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: wave height."
+            },
+            {
+              "name": "scale",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: choppiness."
+            },
+            {
+              "name": "speed",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: speed."
+            },
+            {
+              "name": "wander",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: randomness."
+            },
+            {
+              "name": "dot",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: dot size."
+            },
+            {
+              "name": "camera",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: eye height."
+            },
+            {
+              "name": "horizon",
+              "type": {
+                "text": "number"
+              },
+              "description": "Ground: horizon position, 0 to 1 from the top."
+            },
+            {
+              "name": "shade",
+              "type": {
+                "text": "string"
+              },
+              "description": "Ground: dot size follows light, height or distance."
+            },
+            {
+              "name": "solid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Ground: near waves hide far ones. Set \"false\" to see through."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "pause",
+              "description": "Holds the current frame."
+            },
+            {
+              "kind": "method",
+              "name": "play",
+              "description": "Carries on from a pause."
+            },
+            {
+              "kind": "method",
+              "name": "replay",
+              "description": "Runs the arrival again."
+            },
+            {
+              "kind": "method",
+              "name": "refresh",
+              "description": "Re-reads the colours and redraws if they changed. Called for you on theme changes."
+            },
+            {
+              "kind": "method",
+              "name": "svg",
+              "description": "The current frame as an SVG string (not the ground)."
+            },
+            {
+              "kind": "field",
+              "name": "spec",
+              "readonly": true,
+              "description": "The current settings, as strings."
+            },
+            {
+              "kind": "field",
+              "name": "handle",
+              "readonly": true,
+              "description": "The renderer handle from dots.js."
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--mcc-dots-ratio",
+              "description": "Aspect ratio used when no height is set. 1 for forms and marks, 16/10 for textures, 3/1 for the ground, 16/9 for photos."
+            },
+            {
+              "name": "--mcc-ink",
+              "description": "Dot colour."
+            },
+            {
+              "name": "--mcc-accent",
+              "description": "Orange dot colour."
+            },
+            {
+              "name": "--mcc-paper",
+              "description": "Paper colour behind the graphic."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "canvas",
+              "description": "The canvas the dots are drawn on."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MccDots",
+          "declaration": {
+            "name": "MccDots",
+            "module": "skills/miguel-personal-style/assets/dots-element.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "mcc-dots",
+          "declaration": {
+            "name": "MccDots",
+            "module": "skills/miguel-personal-style/assets/dots-element.js"
+          }
+        }
+      ]
+    }
+  ]
+}

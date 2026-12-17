@@ -29,10 +29,11 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 
 | Need | Resource |
 | --- | --- |
-| Tokens, fonts and themes | `assets/tokens.json`, `assets/personal-style.css`, `assets/fonts/` |
-| Pixel loaders, progress, skeletons, badges, notices, empty states and pagination | `assets/components.css`, `assets/examples/component-starter.html` and the showcase's Components tab |
+| Tokens, fonts and themes | `assets/index.css` (everything), `assets/tokens.json`, `assets/personal-style.css`, `assets/fonts/` |
+| Pixel loaders, progress, skeletons, badges, notices, empty states, pagination, tables, quotes and rules | `assets/components.css`, `assets/examples/component-starter.html` and the showcase's Components tab |
 | Native UI transitions and interaction rules | `assets/motion.css`, `assets/motion.js`, [references/ui-motion.md](references/ui-motion.md) |
-| Dot graphics: six solid forms, textures, marks, live pictures and the wave ground | `assets/dots.js`, the rules in [references/style-guide.md](references/style-guide.md#dot-graphics), usage in [references/usage.md](references/usage.md#draw-with-dots) |
+| Installing the kit in another project | `package.json` entry points (`miguel-personal-style/css`, `/element`, `/motion`, `/dots`, `/tokens.json`), [references/usage.md](references/usage.md#install-in-another-project) |
+| Dot graphics: six solid forms, textures, marks, live pictures and the wave ground | `<mcc-dots>` from `assets/dots-element.js` in pages and apps, [example](assets/examples/element.html); the engine `assets/dots.js`, the rules in [references/style-guide.md](references/style-guide.md#dot-graphics), usage in [references/usage.md](references/usage.md#draw-with-dots) |
 | WebGL image treatment | `assets/halftone.js`, `assets/shader-recipe.json` |
 | Offline image treatment | `scripts/preprocess_shader.py`, requires Python and Pillow |
 | Display-size image filtering | `assets/image-rendering.js`, [before/after example](assets/examples/moire-filter.html) |
@@ -41,11 +42,11 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 | Preview capture | `scripts/capture-previews.mjs`, `scripts/capture-showcase.mjs`, requires Node.js, Playwright and Chromium |
 | Attribution and reference-only material | [references/source-record.md](references/source-record.md), `references/source-snapshot.json`, `assets/references/` |
 
-Copy `assets/` as a unit to retain relative font and runtime paths. Preserve `assets/fonts/OFL.txt` when using the fonts. `agents/openai.yaml` supplies optional Codex UI metadata; the skill instructions and assets work independently of it.
+In a project that can install packages, install a pinned version instead of copying files (see usage). Otherwise copy `assets/` as a unit to retain relative font and runtime paths. Preserve `assets/fonts/OFL.txt` when using the fonts. `agents/openai.yaml` supplies optional Codex UI metadata; the skill instructions and assets work independently of it.
 
 ## UI and motion
 
-Load `personal-style.css` before `components.css`; add `mcc-style` to a container for the black default. Add `mcc-light` only for a deliberate white variation. `mcc-dark` remains an explicit dark alias. Keep loader pixels decorative with `aria-hidden="true"` and expose the actual loading state through adjacent status text. Show determinate progress only when the application knows it. Reuse the examples' keyboard focus, labels and state handling when adapting controls.
+Load `index.css`, or `personal-style.css` before `components.css`; add `mcc-style` to a container for the black default. Draw graphics with `<mcc-dots>`, not hand-written canvas code, unless the artifact needs a custom shading function. Add `mcc-light` only for a deliberate white variation. `mcc-dark` remains an explicit dark alias. Keep loader pixels decorative with `aria-hidden="true"` and expose the actual loading state through adjacent status text. Show determinate progress only when the application knows it. Reuse the examples' keyboard focus, labels and state handling when adapting controls.
 
 Read [references/ui-motion.md](references/ui-motion.md) when implementing interactive UI. Use the optional native helper for action presses, dialogs, toasts, loading-label changes, first-item states, notices and disclosure. The helper also supports one-time editorial reveals, discrete graphic replacements, local copy confirmation, determinate progress, anchored native popovers, side panels, reversible removal and deliberate hold confirmation. Choose these only when they clarify the content or result; use the showcase to inspect them: Motion for the editorial moves, Components for the rest. Use hold confirmation only for actions that benefit from preventing an accidental click, with a keyboard-accessible confirmation alternative. Keep keyboard actions, tabs, filters, data and continuous controls immediate. Respect reduced-motion preferences. Prefer brief reveals followed by a readable hold. A still is sufficient for a decorative study when motion is unnecessary. The showcase's graphics are drawn by `assets/dots.js`; its Components tab demonstrates the popover, side panel, undo and hold recipes. Adapt the relevant example rather than copying the full showcase into a production app.
 

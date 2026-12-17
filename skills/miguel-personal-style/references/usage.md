@@ -2,6 +2,10 @@
 
 All shell examples here run from the skill folder, the directory containing `SKILL.md`. Keep generated work in the destination project or a local ignored `work/` directory.
 
+## Install in another project
+
+Install a fixed version from GitHub (`npm install github:miguelcorderocollar/miguel-personal-style#v1.0.0`), then import `miguel-personal-style/css` once and `miguel-personal-style/element` where graphics appear. Without a bundler, link the same files from `https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/`. Put `mcc-style` on the `<body>` or the app's root, and `mcc-light` beside it only for a deliberate white page. Pin the version and read `CHANGELOG.md` before moving to a new one. A project that cannot install packages copies `assets/` as a unit.
+
 ## Choose a starting point
 
 | Request | Start with | Result |
@@ -101,6 +105,22 @@ Do not announce individual pixels or every animation frame. Keep a single status
 
 `assets/dots.js` draws shapes, textures and live pictures as round dots on a fixed grid. Read the rules in [style-guide.md](style-guide.md#dot-graphics) first. It needs no build step and reads the paper, ink and accent from the kit variables, so the same canvas works on black and on white.
 
+In a page or app, use the `<mcc-dots>` element. It takes the attributes in the table below without the `data-` prefix, with `kind` in place of `data-mcc-dots`, and adds `label` for an accessible name:
+
+```html
+<link rel="stylesheet" href="index.css">
+<script type="module" src="dots-element.js"></script>
+
+<mcc-dots kind="sphere" light="pointer" pointer="body" label="A sphere drawn in dots"></mcc-dots>
+<mcc-dots kind="cube" accent="scan" style="width:240px"></mcc-dots>
+<mcc-dots kind="ground" preset="dense" style="height:320px"></mcc-dots>
+<mcc-dots kind="photo" src="portrait.jpg" style="--mcc-dots-ratio:4/5"></mcc-dots>
+```
+
+The element fills its container's width. Its height comes from `--mcc-dots-ratio` (1 for forms and marks, 16/10 for textures, 3/1 for the ground, 16/9 for photos) unless your CSS sets one. It recolours itself when a theme class changes above it, redraws when an attribute changes, and stops when it leaves the page. Without `label` it is decorative and hidden from assistive tech. Its methods are `pause()`, `play()`, `replay()`, `refresh()` and `svg()`, and `handle` is the engine's handle. In React 19 and the other frameworks it is used like any HTML tag; set attributes as strings.
+
+Inside the showcase and other static pages, the same graphics also start from plain canvases:
+
 ```html
 <canvas data-mcc-dots="sphere" data-light="pointer" data-accent="scan" style="width:264px;height:264px"></canvas>
 <canvas data-mcc-dots="photo" data-src="portrait.jpg" style="width:100%;height:300px"></canvas>
@@ -122,7 +142,7 @@ Do not announce individual pixels or every animation frame. Keep a single status
 
 Textures belong on the side of a frame where there is nothing to read. `corner` and `fade` suit a page; `ripple`, `tide` and `cloud` need `data-drift` to move and suit a holding screen or the end of a video; `magnet` answers the pointer and reads best with `data-cell="11"`. A mark wants a coarse grid: a canvas about eleven cells wide, for example 220px with the default cell of 20.
 
-Give every canvas a size in CSS. In script, the same things are `form(canvas, options)`, `picture(canvas, src, options)`, `field(canvas, options)`, `mark(canvas, options)` and `ground(canvas, options)`; each returns a handle. Call `pause()` and `play()` to hold and resume it, `refresh()` after a theme change, `replay()` to run the entrance again, `svg()` to get the current frame as an SVG string, and `stop()` when the canvas leaves the page. Motion stops by itself for people who ask their system for less motion, and while the canvas is off screen. A canvas is a picture: give it `aria-hidden="true"` when it is decoration, or describe it on the surrounding `<figure>`.
+Give every canvas a size in CSS. In script, `create(canvas, spec)` takes the same names as the markup, and the same things are also `form(canvas, options)`, `picture(canvas, src, options)`, `field(canvas, options)`, `mark(canvas, options)` and `ground(canvas, options)`; each returns a handle. Call `pause()` and `play()` to hold and resume it, `refresh()` after a theme change, `replay()` to run the entrance again, `svg()` to get the current frame as an SVG string, and `stop()` when the canvas leaves the page. Motion stops by itself for people who ask their system for less motion, and while the canvas is off screen. A canvas is a picture: give it `aria-hidden="true"` when it is decoration, or describe it on the surrounding `<figure>`.
 
 ## Treat a photograph
 

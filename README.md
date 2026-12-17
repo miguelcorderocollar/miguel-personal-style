@@ -103,36 +103,66 @@ After installation, invoke `$miguel-personal-style` in your agent or ask it to u
 
 The skill routes an agent to the relevant resource instead of requiring it to load the entire showcase. Black is the default for interfaces, covers, slides and banners. White is reserved for occasional contrast or an editorial pause.
 
-## Use the assets directly
+## Use it in a project
 
-Copy the skill's `assets/` folder into your project to preserve relative font and runtime paths. Load the base stylesheet before the components:
+The kit is a package with no runtime dependencies and no build step: CSS for everything you read, one custom element for the dot graphics and an optional motion helper. Pin a version; [CHANGELOG.md](CHANGELOG.md) says what changed.
 
-```html
-<link rel="stylesheet" href="assets/personal-style.css">
-<link rel="stylesheet" href="assets/components.css">
-<main class="mcc-style">
-  <!-- Your content. Black is the default. Add mcc-light only for an occasional white variation. -->
-</main>
+Install from GitHub with npm, pnpm or yarn:
+
+```bash
+npm install github:miguelcorderocollar/miguel-personal-style#v1.0.0
 ```
 
-For optional native UI motion, also load `assets/motion.css` and import `createMotion` from `assets/motion.js`. The [motion guide](skills/miguel-personal-style/references/ui-motion.md) explains the API and accessibility behavior.
+```js
+import 'miguel-personal-style/css';        // tokens, fonts, base type and components
+import 'miguel-personal-style/element';    // defines <mcc-dots>
+import {createMotion} from 'miguel-personal-style/motion';   // optional
+```
 
-The [component starter](skills/miguel-personal-style/assets/examples/component-starter.html) is a small page to adapt. The [usage guide](skills/miguel-personal-style/references/usage.md) includes loader markup, image-processing commands, capture instructions and examples for covers and video.
+```html
+<body class="mcc-style">                    <!-- black by default; add mcc-light for the occasional white page -->
+  <h1 class="mcc-text-display">Small details.</h1>
+  <mcc-dots kind="sphere" light="pointer" label="A sphere drawn in dots"></mcc-dots>
+  <mcc-dots kind="ground" style="height:320px"></mcc-dots>
+</body>
+```
+
+Without a bundler, load the same files from a CDN at a fixed version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/index.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/dots-element.js"></script>
+```
+
+| Entry point | What it is |
+| --- | --- |
+| `miguel-personal-style/css` | Everything to style a page: `tokens.css` (custom properties, fonts, type roles), `components.css` and `motion.css`. Each is also its own entry point |
+| `miguel-personal-style/element` | `<mcc-dots>`: every dot graphic as one tag. Works in plain HTML, React 19, Astro, Svelte and Vue |
+| `miguel-personal-style/dots` | The engine behind it, for drawing on your own canvas |
+| `miguel-personal-style/motion` | `createMotion()`: dialogs, popovers, toasts, undo, hold-to-confirm |
+| `miguel-personal-style/tokens.json` | The same values as data, for canvas, video or native apps |
+
+Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/miguel-personal-style/assets/examples/component-starter.html) and the [element page](skills/miguel-personal-style/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.
 
 ## Folder map
 
 ```text
 README.md                         Human guide and banner gallery
 banners/                          Editable HTML artwork and JPEG exports
-docs/                             Motion decisions and deployment guide
+docs/                             Architecture, motion decisions and deployment
 scripts/build-demo.mjs            Static demo build for Vercel
+scripts/check-kit.mjs             Tokens, entry points, types and changelog stay in step
+package.json                      Entry points for projects that install the kit
+custom-elements.json              Editor description of <mcc-dots>
+CHANGELOG.md                      What changed in each version
+.github/workflows/check.yml       Runs every check on pull requests and main
 vercel.json                       Build command and public output directory
 skills/miguel-personal-style/      Copy or install this whole folder
   SKILL.md                        Agent instructions and resource routing
   agents/openai.yaml              Optional Codex metadata
   references/                     Style, usage and source records
   scripts/                        Image processing and preview capture
-  assets/                         Fonts, CSS, shader, examples and vendor notices
+  assets/                         Fonts, CSS, scripts, types and examples
 work/                             Ignored local experiments and review evidence
 ```
 

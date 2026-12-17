@@ -1,0 +1,6 @@
+/* Miguel personal style: everything in one import.
+   Tokens, fonts and base type, then components, then the motion helper's styles.
+   Load the three files separately if a page needs only part of the kit. */
+@import url("personal-style.css");
+@import url("components.css");
+@import url("motion.css");

@@ -1,7 +1,64 @@
 {
   "name": "miguel-personal-style",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Miguel Cordero Collar's personal design system: tokens, CSS components, a motion helper and dot graphics, with no runtime dependencies.",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miguelcorderocollar/miguel-personal-style.git"
+  },
+  "homepage": "https://miguel-personal-style.vercel.app/",
+  "exports": {
+    ".": {
+      "types": "./skills/miguel-personal-style/assets/dots.d.ts",
+      "default": "./skills/miguel-personal-style/assets/dots.js"
+    },
+    "./css": "./skills/miguel-personal-style/assets/index.css",
+    "./tokens.css": "./skills/miguel-personal-style/assets/personal-style.css",
+    "./components.css": "./skills/miguel-personal-style/assets/components.css",
+    "./motion.css": "./skills/miguel-personal-style/assets/motion.css",
+    "./dots": {
+      "types": "./skills/miguel-personal-style/assets/dots.d.ts",
+      "default": "./skills/miguel-personal-style/assets/dots.js"
+    },
+    "./element": {
+      "types": "./skills/miguel-personal-style/assets/dots-element.d.ts",
+      "default": "./skills/miguel-personal-style/assets/dots-element.js"
+    },
+    "./motion": {
+      "types": "./skills/miguel-personal-style/assets/motion.d.ts",
+      "default": "./skills/miguel-personal-style/assets/motion.js"
+    },
+    "./tokens.json": "./skills/miguel-personal-style/assets/tokens.json",
+    "./mark.svg": "./skills/miguel-personal-style/assets/mark.svg",
+    "./fonts/*": "./skills/miguel-personal-style/assets/fonts/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "./skills/miguel-personal-style/assets/dots-element.js"
+  ],
+  "customElements": "custom-elements.json",
+  "files": [
+    "custom-elements.json",
+    "CHANGELOG.md",
+    "skills/miguel-personal-style/assets/*.css",
+    "skills/miguel-personal-style/assets/*.js",
+    "skills/miguel-personal-style/assets/*.d.ts",
+    "skills/miguel-personal-style/assets/tokens.json",
+    "skills/miguel-personal-style/assets/mark.svg",
+    "skills/miguel-personal-style/assets/fonts/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "build": "node scripts/build-demo.mjs"
+    "build": "node scripts/build-demo.mjs",
+    "check": "node scripts/check-kit.mjs",
+    "test": "npm run check && node scripts/verify-element.mjs && node skills/miguel-personal-style/scripts/verify-motion.mjs && node skills/miguel-personal-style/scripts/capture-showcase.mjs --output work/ci-capture"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
   }
 }
