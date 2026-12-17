@@ -41,12 +41,12 @@ The interactive showcase brings the identity into working examples. Switch theme
 
 | Area | What's inside |
 | --- | --- |
-| Foundations | Local fonts, colour tokens, typography, and black and white treatments |
-| Components | Twenty working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm) |
-| Graphics | Procedural halftone forms, pixel marks, textures, a halftone playground and a background studio with SVG/PNG export |
-| In use | The photographic halftone at display size, plus cover, slide, notebook and chapter compositions |
-| Motion | Two editorial moves and five Canvas dot studies with pause, pace, palette controls and PNG frame export |
-| Philosophy | Why the style exists: eight short ideas, then what to keep and what to leave out |
+| Idea | The philosophy: eight short ideas, each with a live demonstration, then what to keep and what to leave out |
+| Basics | Local fonts, colour tokens shown by their share of a page, typography, and black and white treatments |
+| Components | Twenty working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
+| Graphics | Everything drawn by one dot engine: six forms, the ground, six textures, four marks and a photograph on the grid, with markup to copy and SVG export |
+| In use | Four live layouts (cover, slide, notebook page, chapter opener) and the exported stills |
+| Motion | The four motion rules as live demonstrations, two editorial moves and two slow pieces |
 
 ### Orange pixels, useful states
 
@@ -63,7 +63,7 @@ Two loader variants use orange square pixels. Loading buttons, placeholders and 
 
 ### Dots in motion
 
-The Motion tab starts with two editorial moves: a one-time entrance and a graphic replacement. Its five Canvas dot studies explore the same type, colours and geometric marks, including a globe whose orange wedge turns with its surface. These are editable studies for choosing a direction. Interaction motion for popovers, side panels, undo and hold-to-confirm lives with those components.
+The Motion tab opens with the four motion rules as live demonstrations, then two editorial moves (a one-time entrance and a graphic replacement), and closes with two slow pieces, the ground and a breathing texture. Interaction motion for popovers, side panels, undo and hold-to-confirm lives with those components.
 
 ![A little forward motion. A dot wave with a passing orange band.](banners/motion.jpg)
 
@@ -168,6 +168,6 @@ The UI motion follows [Emil Kowalski’s animation and design skills](https://gi
 
 The palette, type choices and photographic shader are based on [miguelcorderocollar.com](https://miguelcorderocollar.com/). Procedural shapes, component compositions and motion studies extend that base. Sample copy and chart values are illustrative.
 
-JetBrains Mono is bundled under the [SIL Open Font License](skills/miguel-personal-style/assets/fonts/OFL.txt). The optional bundled Paper Shaders runtime, which the showcase no longer uses, retains its [Apache 2.0 licence](skills/miguel-personal-style/assets/vendor/paper-shaders/LICENSE), NOTICE and provenance. Keep these files when copying their assets.
+JetBrains Mono is bundled under the [SIL Open Font License](skills/miguel-personal-style/assets/fonts/OFL.txt). Keep that file when copying the fonts.
 
 Website reference screenshots have a separate purpose from production assets. They do not grant reuse rights to third-party portraits, photographs or quotations. See the [source record](skills/miguel-personal-style/references/source-record.md) for asset-specific context. No blanket licence for all repository content is declared here.

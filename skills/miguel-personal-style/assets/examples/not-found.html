@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex">
+  <title>Not here / Miguel Cordero Collar</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../personal-style.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; font-size: var(--mcc-size-body); line-height: var(--mcc-leading-body); overflow-x: hidden; }
+    .lost { position: relative; z-index: 1; flex: 1; width: min(1296px, calc(100% - 64px)); margin-inline: auto; padding-block: var(--mcc-space-5) var(--mcc-space-6); }
+    .lost-number { display: block; width: min(100%, 720px); height: clamp(150px, 26vw, 280px); margin: var(--mcc-space-8) 0 var(--mcc-space-5) -6px; }
+    .lost h1 { margin: var(--mcc-space-3) 0 var(--mcc-space-3); }
+    .lost p { margin: 0; }
+    .lost .mcc-button { margin-top: var(--mcc-space-6); }
+    .lost-ground { display: block; flex: none; width: 100%; height: clamp(180px, 26vw, 340px); margin-top: calc(0px - clamp(60px, 9vw, 120px)); pointer-events: none; }
+  </style>
+</head>
+<body class="mcc-style mcc-dark">
+  <main class="lost">
+    <a class="mcc-wordmark" href="/"><img class="mcc-logo" src="../mark.svg" alt=""><strong>Miguel Cordero Collar</strong></a>
+    <canvas class="lost-number" id="lost-number" role="img" aria-label="404, drawn in dots"></canvas>
+    <p class="mcc-kicker">Page not found</p>
+    <h1 class="mcc-text-h1">This page is not here.</h1>
+    <p class="mcc-text-lead mcc-text-muted">The address may be old, or it never existed.</p>
+    <a class="mcc-button" href="/">Back to the field guide <span aria-hidden="true">→</span></a>
+  </main>
+  <canvas class="lost-ground" data-mcc-dots="ground" aria-hidden="true"></canvas>
+  <script type="module">
+    import {mount, picture} from '../dots.js';
+    // Follow the paper chosen on the showcase.
+    try { if (localStorage.getItem('mikelon-showcase-theme-v2') === 'light') document.body.classList.replace('mcc-dark', 'mcc-light'); } catch { /* Storage is optional. */ }
+    mount();
+    // The number is set in the page's typeface off screen, then drawn like any picture.
+    window.__ready = document.fonts.load('800 100px "JetBrains Mono"').then(() => {
+      const canvas = document.getElementById('lost-number'), light = document.body.classList.contains('mcc-light');
+      const source = document.createElement('canvas'), g = source.getContext('2d');
+      source.width = canvas.clientWidth * 2; source.height = canvas.clientHeight * 2;
+      g.fillStyle = light ? '#fff' : '#000'; g.fillRect(0, 0, source.width, source.height);
+      g.fillStyle = light ? '#000' : '#fff'; g.textBaseline = 'middle';
+      let size = source.height * 1.05; g.font = `800 ${size}px "JetBrains Mono"`;
+      size *= Math.min(1, source.width * 0.98 / g.measureText('404').width); g.font = `800 ${size}px "JetBrains Mono"`;
+      g.fillText('404', 0, source.height * 0.52);
+      picture(canvas, source.toDataURL(), {cell: 7, gamma: 1});
+      return true;
+    });
+  </script>
+</body>
+</html>

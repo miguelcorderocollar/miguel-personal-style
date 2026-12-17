@@ -1,12 +1,12 @@
 {
-  "date": "2026-10-19",
+  "date": "2026-12-16",
   "previewSize": [
     1920,
     1080
   ],
   "overviewSize": [
     2080,
-    1490
+    2100
   ],
   "browser": "Chromium",
   "fonts": [
@@ -14,17 +14,18 @@
     600,
     800
   ],
-  "shader": "Original website GLSL in standalone WebGL adapter",
+  "dotEngine": "assets/dots.js form(), picture() and field(), animate:false",
   "pageErrors": 0,
   "relativeLinks": "passed",
   "offlinePreprocessor": "Executed on original mountain photograph at320px; passed",
   "samples": "Approved personal identity; black default, white occasional",
   "imageHashes": {
-    "assets/examples/dark.png": "fba1d7b0519fb9a8999b56ca0b451ad542d05d181ecfa83033e41ea476fd986f",
-    "assets/examples/data.png": "5621735fe9f78254ea3707f4b8641405a3d9200d5f85c561e618734f67ec9852",
-    "assets/examples/light.png": "0532950f60160a2fd4d2d5d4c77682bf00fe0e739d59fd0fef937ce79a4d6e92",
-    "assets/examples/overview.png": "e4700413e76a38c91e4c759b61a71cc259532f106047fec36a2e5c5fa3409fbe",
-    "assets/examples/system.png": "7973e542772b273c4a284903afd27971b150b2a26cdddc81f59bcece72fbea40",
+    "assets/examples/dark.png": "d854e05613b803d73ae55b74f4ac7a417df417d13d0f623701e98a430c8b1ed0",
+    "assets/examples/data.png": "d7523ab18f63bb215d162270c6d1f34504483368e4a5fb7da08c28cb1ada1d09",
+    "assets/examples/light.png": "7e82ae7cf999141fd1ed2873b5a069adf81bc7b857e98573f46fb2102a2a3591",
+    "assets/examples/overview.png": "d772fee4fb19c5e49ebf4fcea4c94c76f0367abb56d95ddda1d0cedbaef3e275",
+    "assets/examples/social.png": "c12d4086fbb60be1253efa2d0d12fe01f52ffd609402b8d9c8320229e4e1be73",
+    "assets/examples/system.png": "0d4830a2bd05d01aa98ceb99f3a6cc399c845e6b6c01a3552261e5bc49744c39",
     "assets/references/site-mountains-halftone.png": "5e733cfd0eb68432e7b3c0e2c509806eb860b31cd85caa1d7200c6bc9aa406a5",
     "assets/references/site-people-light.png": "3aa0f07946bf2e05b79f0a15c0c1f2771356435063fd0b0d1b4d6b9ad9707eee",
     "assets/references/site-quotes-dark.png": "452b8f0f0dbcde475ee432157c971639a843c1567985430ed519fd850c4338aa",

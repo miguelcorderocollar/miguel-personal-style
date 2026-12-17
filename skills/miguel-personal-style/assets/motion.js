@@ -170,7 +170,7 @@ export function createMotion({root=document.documentElement}={}) {
     replace(label,()=>{label.textContent=text;},{duration:160,origin});
     state.timer=setTimeout(()=>replace(label,()=>{label.textContent=state.original;},{duration:160,origin}),restoreAfter);
   }
-  function revealOnce(elements,{duration=240,offset=8,stagger=45}={}) {
+  function revealOnce(elements,{duration=160,offset=0,stagger=60}={}) {
     const targets=[...elements];
     const observer=new win.IntersectionObserver(entries=>{
       let index=0;

@@ -1,5 +1,6 @@
 /* Opt in through createMotion() from motion.js. Load after component styles. */
-.mcc-motion{--mcc-ease-out:cubic-bezier(.23,1,.32,1);--mcc-duration-enter:180ms;--mcc-duration-exit:120ms;--mcc-duration-reduced:80ms}
+.mcc-motion{--mcc-ease-out:cubic-bezier(.23,1,.32,1);--mcc-duration-enter:180ms;--mcc-duration-exit:120ms;--mcc-duration-reduced:80ms;--mcc-ease-step:steps(4,end);--mcc-duration-step:240ms}
+/* The orange square travels in visible steps: transition:transform var(--mcc-duration-step) var(--mcc-ease-step). */
 .mcc-motion [data-mcc-press]{transition:transform 100ms var(--mcc-ease-out);touch-action:manipulation}
 .mcc-motion[data-mcc-input="pointer"] [data-mcc-press]:active:not(:disabled){transform:scale(.98);transition-duration:120ms}
 .mcc-motion[data-mcc-input="keyboard"] [data-mcc-press]{transition:none}
@@ -25,7 +26,7 @@
 .mcc-motion [data-mcc-feedback-label]{display:inline-block;min-width:0}
 @media(prefers-reduced-motion:reduce){.mcc-motion .mcc-progress-fill{transition:none!important}}
 /* Native top-layer surfaces retain browser Escape, focus and light dismissal. */
-.mcc-motion .mcc-popover{position:fixed;inset:auto;margin:0;width:min(280px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;background:var(--mcc-paper);color:var(--mcc-ink);border:1px solid var(--mcc-rule);opacity:0;transform:scale(.95);transition:opacity 200ms var(--mcc-ease-out),transform 200ms var(--mcc-ease-out),display 200ms allow-discrete,overlay 200ms allow-discrete}
+.mcc-motion .mcc-popover{position:fixed;inset:auto;margin:0;width:min(280px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:var(--mcc-space-4);background:var(--mcc-paper);color:var(--mcc-ink);border:1px solid var(--mcc-rule-strong);opacity:0;transform:scale(.95);transition:opacity 200ms var(--mcc-ease-out),transform 200ms var(--mcc-ease-out),display 200ms allow-discrete,overlay 200ms allow-discrete}
 .mcc-motion .mcc-popover:popover-open{opacity:1;transform:scale(1)}
 @starting-style{.mcc-motion .mcc-popover:popover-open{opacity:0;transform:scale(.95)}}
 .mcc-motion .mcc-dialog-sheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;border-width:0 0 0 1px;padding:32px 28px;padding-bottom:max(32px,env(safe-area-inset-bottom));overflow:auto}
