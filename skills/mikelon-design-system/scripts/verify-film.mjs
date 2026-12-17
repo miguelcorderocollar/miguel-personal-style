@@ -4,7 +4,7 @@
 // - lint() has nothing to say about any scene (reading time, text against grid changes, scans, magnet grid)
 // - a frame is the same picture every time it is drawn, whatever was drawn before it
 // - every scene puts something on screen, and the wallpaper tool paints at the size asked for
-//   node skills/miguel-personal-style/scripts/verify-film.mjs [--chrome /usr/bin/chromium]
+//   node skills/mikelon-design-system/scripts/verify-film.mjs [--chrome /usr/bin/chromium]
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';

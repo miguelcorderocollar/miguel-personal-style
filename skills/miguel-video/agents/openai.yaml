@@ -1,6 +1,0 @@
-interface:
-  display_name: "Miguel video"
-  short_description: "Purpose-first films built from fixed moves on one grid of dots"
-  default_prompt: "Use $miguel-video with $miguel-personal-style to plan a promotional video for one of Miguel's projects."
-policy:
-  allow_implicit_invocation: true

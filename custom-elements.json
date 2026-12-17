@@ -4,7 +4,7 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "skills/miguel-personal-style/assets/dots-element.js",
+      "path": "skills/mikelon-design-system/assets/dots-element.js",
       "declarations": [
         {
           "kind": "class",
@@ -243,7 +243,7 @@
           "name": "MccDots",
           "declaration": {
             "name": "MccDots",
-            "module": "skills/miguel-personal-style/assets/dots-element.js"
+            "module": "skills/mikelon-design-system/assets/dots-element.js"
           }
         },
         {
@@ -251,7 +251,7 @@
           "name": "mcc-dots",
           "declaration": {
             "name": "MccDots",
-            "module": "skills/miguel-personal-style/assets/dots-element.js"
+            "module": "skills/mikelon-design-system/assets/dots-element.js"
           }
         }
       ]

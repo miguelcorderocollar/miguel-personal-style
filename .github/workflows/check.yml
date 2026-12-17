@@ -28,13 +28,13 @@ jobs:
       - name: Tokens, entry points, types and changelog
         run: npm run check
       - name: The dots element
-        run: node skills/miguel-personal-style/scripts/verify-element.mjs
+        run: node skills/mikelon-design-system/scripts/verify-element.mjs
       - name: Films
-        run: node skills/miguel-personal-style/scripts/verify-film.mjs
+        run: node skills/mikelon-design-system/scripts/verify-film.mjs
       - name: UI motion
-        run: node skills/miguel-personal-style/scripts/verify-motion.mjs
+        run: node skills/mikelon-design-system/scripts/verify-motion.mjs
       - name: Showcase layouts and reduced motion
-        run: node skills/miguel-personal-style/scripts/capture-showcase.mjs --output work/ci-capture
+        run: node skills/mikelon-design-system/scripts/capture-showcase.mjs --output work/ci-capture
       - name: Demo build
         run: npm run build
       - name: Package contents

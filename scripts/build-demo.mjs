@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const assets=path.join(root,'skills/miguel-personal-style/assets');
+const assets=path.join(root,'skills/mikelon-design-system/assets');
 const output=path.join(root,'public');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});

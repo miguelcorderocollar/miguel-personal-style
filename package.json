@@ -1,6 +1,6 @@
 {
   "name": "miguel-personal-style",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Miguel Cordero Collar's personal design system: tokens, CSS components, a motion helper and dot graphics, with no runtime dependencies.",
   "license": "SEE LICENSE IN README.md",
   "type": "module",
@@ -11,48 +11,48 @@
   "homepage": "https://miguel-personal-style.vercel.app/",
   "exports": {
     ".": {
-      "types": "./skills/miguel-personal-style/assets/dots.d.ts",
-      "default": "./skills/miguel-personal-style/assets/dots.js"
+      "types": "./skills/mikelon-design-system/assets/dots.d.ts",
+      "default": "./skills/mikelon-design-system/assets/dots.js"
     },
-    "./css": "./skills/miguel-personal-style/assets/index.css",
-    "./tokens.css": "./skills/miguel-personal-style/assets/personal-style.css",
-    "./components.css": "./skills/miguel-personal-style/assets/components.css",
-    "./motion.css": "./skills/miguel-personal-style/assets/motion.css",
+    "./css": "./skills/mikelon-design-system/assets/index.css",
+    "./tokens.css": "./skills/mikelon-design-system/assets/personal-style.css",
+    "./components.css": "./skills/mikelon-design-system/assets/components.css",
+    "./motion.css": "./skills/mikelon-design-system/assets/motion.css",
     "./dots": {
-      "types": "./skills/miguel-personal-style/assets/dots.d.ts",
-      "default": "./skills/miguel-personal-style/assets/dots.js"
+      "types": "./skills/mikelon-design-system/assets/dots.d.ts",
+      "default": "./skills/mikelon-design-system/assets/dots.js"
     },
     "./element": {
-      "types": "./skills/miguel-personal-style/assets/dots-element.d.ts",
-      "default": "./skills/miguel-personal-style/assets/dots-element.js"
+      "types": "./skills/mikelon-design-system/assets/dots-element.d.ts",
+      "default": "./skills/mikelon-design-system/assets/dots-element.js"
     },
     "./film": {
-      "types": "./skills/miguel-personal-style/assets/film.d.ts",
-      "default": "./skills/miguel-personal-style/assets/film.js"
+      "types": "./skills/mikelon-design-system/assets/film.d.ts",
+      "default": "./skills/mikelon-design-system/assets/film.js"
     },
     "./motion": {
-      "types": "./skills/miguel-personal-style/assets/motion.d.ts",
-      "default": "./skills/miguel-personal-style/assets/motion.js"
+      "types": "./skills/mikelon-design-system/assets/motion.d.ts",
+      "default": "./skills/mikelon-design-system/assets/motion.js"
     },
-    "./tokens.json": "./skills/miguel-personal-style/assets/tokens.json",
-    "./mark.svg": "./skills/miguel-personal-style/assets/mark.svg",
-    "./fonts/*": "./skills/miguel-personal-style/assets/fonts/*",
+    "./tokens.json": "./skills/mikelon-design-system/assets/tokens.json",
+    "./mark.svg": "./skills/mikelon-design-system/assets/mark.svg",
+    "./fonts/*": "./skills/mikelon-design-system/assets/fonts/*",
     "./package.json": "./package.json"
   },
   "sideEffects": [
     "*.css",
-    "./skills/miguel-personal-style/assets/dots-element.js"
+    "./skills/mikelon-design-system/assets/dots-element.js"
   ],
   "customElements": "custom-elements.json",
   "files": [
     "custom-elements.json",
     "CHANGELOG.md",
-    "skills/miguel-personal-style/assets/*.css",
-    "skills/miguel-personal-style/assets/*.js",
-    "skills/miguel-personal-style/assets/*.d.ts",
-    "skills/miguel-personal-style/assets/tokens.json",
-    "skills/miguel-personal-style/assets/mark.svg",
-    "skills/miguel-personal-style/assets/fonts/"
+    "skills/mikelon-design-system/assets/*.css",
+    "skills/mikelon-design-system/assets/*.js",
+    "skills/mikelon-design-system/assets/*.d.ts",
+    "skills/mikelon-design-system/assets/tokens.json",
+    "skills/mikelon-design-system/assets/mark.svg",
+    "skills/mikelon-design-system/assets/fonts/"
   ],
   "engines": {
     "node": ">=20"
@@ -60,7 +60,7 @@
   "scripts": {
     "build": "node scripts/build-demo.mjs",
     "check": "node scripts/check-kit.mjs",
-    "test": "npm run check && node scripts/verify-element.mjs && node skills/miguel-personal-style/scripts/verify-film.mjs && node skills/miguel-personal-style/scripts/verify-motion.mjs && node skills/miguel-personal-style/scripts/capture-showcase.mjs --output work/ci-capture"
+    "test": "npm run check && node skills/mikelon-design-system/scripts/verify-element.mjs && node skills/mikelon-design-system/scripts/verify-film.mjs && node skills/mikelon-design-system/scripts/verify-motion.mjs && node skills/mikelon-design-system/scripts/capture-showcase.mjs --output work/ci-capture"
   },
   "devDependencies": {
     "playwright": "^1.62.1"

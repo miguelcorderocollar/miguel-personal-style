@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Starts a film project on the kit's film module.
-//   node new-film.mjs <project-dir> [--kit <path to miguel-personal-style/assets>]
+//   node new-film.mjs <project-dir> [--kit <path to mikelon-design-system/assets>]
 // Writes <project-dir>/src with the starter film (film.js), the render page (index.html), the review page
 // (review.html) and a copy of the kit files a render needs (src/kit: film.js, dots.js and the fonts).
 // The renderer serves only the project folder, which is why the kit is copied in and not linked.
@@ -14,9 +14,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2), flag = name => { const at = args.indexOf(name); if (at < 0) return undefined; const value = args[at + 1]; args.splice(at, 2); return value; };
 const kitArg = flag('--kit'), update = args.includes('--update-kit');
 const target = args.find(a => !a.startsWith('--'));
-if (!target) { console.error('usage: node new-film.mjs <project-dir> [--kit <miguel-personal-style/assets>] [--update-kit]'); process.exit(1); }
-const kit = path.resolve(kitArg || path.join(here, '../../miguel-personal-style/assets'));
-for (const file of ['film.js', 'dots.js', 'fonts/JetBrainsMono-ExtraBold.ttf']) if (!fs.existsSync(path.join(kit, file))) { console.error(`The kit is not at ${kit} (missing ${file}). Pass --kit <path to miguel-personal-style/assets>.`); process.exit(1); }
+if (!target) { console.error('usage: node new-film.mjs <project-dir> [--kit <mikelon-design-system/assets>] [--update-kit]'); process.exit(1); }
+const kit = path.resolve(kitArg || path.join(here, '../../mikelon-design-system/assets'));
+for (const file of ['film.js', 'dots.js', 'fonts/JetBrainsMono-ExtraBold.ttf']) if (!fs.existsSync(path.join(kit, file))) { console.error(`The kit is not at ${kit} (missing ${file}). Pass --kit <path to mikelon-design-system/assets>.`); process.exit(1); }
 
 const src = path.resolve(target, 'src'), starter = path.join(here, '../assets/starter');
 fs.mkdirSync(path.join(src, 'kit/fonts'), {recursive: true});

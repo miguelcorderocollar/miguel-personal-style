@@ -4,7 +4,7 @@ All shell examples here run from the skill folder, the directory containing `SKI
 
 ## Install in another project
 
-Install a fixed version from GitHub (`npm install github:miguelcorderocollar/miguel-personal-style#v1.0.0`), then import `miguel-personal-style/css` once and `miguel-personal-style/element` where graphics appear. Without a bundler, link the same files from `https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/`. Put `mcc-style` on the `<body>` or the app's root, and `mcc-light` beside it only for a deliberate white page. Pin the version and read `CHANGELOG.md` before moving to a new one. A project that cannot install packages copies `assets/` as a unit.
+Install a fixed version from GitHub (`npm install github:miguelcorderocollar/miguel-personal-style#v2.0.0`), then import `miguel-personal-style/css` once and `miguel-personal-style/element` where graphics appear. Without a bundler, link the same files from `https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.0.0/skills/mikelon-design-system/assets/`. Put `mcc-style` on the `<body>` or the app's root, and `mcc-light` beside it only for a deliberate white page. Pin the version and read `CHANGELOG.md` before moving to a new one. A project that cannot install packages copies `assets/` as a unit.
 
 ## Choose a starting point
 
@@ -179,7 +179,7 @@ The rules that keep a film calm:
 - Text sits in a `room`, never straight on dots.
 - The ground is ink only. `ground({accent: 'dots'})` lets a few dots turn orange now and then.
 
-To render, give a page `window.seek`: `window.__ready = fonts().then(() => expose(canvas, film))`. The miguel-video skill has a starter project (`scripts/new-film.mjs`) with the render page, a review page and the kit files copied in, plus the method for planning a film. `node skills/miguel-personal-style/scripts/verify-film.mjs` checks every scene on the video page.
+To render, give a page `window.seek`: `window.__ready = fonts().then(() => expose(canvas, film))`. The mikelon-video-style skill has a starter project (`scripts/new-film.mjs`) with the render page, a review page and the kit files copied in, plus the method for planning a film. `node skills/mikelon-design-system/scripts/verify-film.mjs` checks every scene on the video page.
 
 [`assets/examples/wallpaper.html`](../assets/examples/wallpaper.html) saves the cloud, tide or corner texture as a PNG at a screen size you choose.
 
@@ -238,8 +238,8 @@ Inspect the PNGs as well as the command result. A screenshot records a single mo
 
 ## Example requests
 
-- "Use $miguel-personal-style to build a collection page with an orange pixel loader, empty state and pagination. Use placeholder copy clearly marked as an example."
-- "Use $miguel-personal-style for a 1920×1080 cover. Start with the black treatment, my supplied headline and this cleared photograph."
-- "Use $miguel-personal-style to mock up the opening and closing frames for this transcript. Keep black as the default and use white only occasionally and wait for storyboard approval before animation."
+- "Use $mikelon-design-system to build a collection page with an orange pixel loader, empty state and pagination. Use placeholder copy clearly marked as an example."
+- "Use $mikelon-design-system for a 1920×1080 cover. Start with the black treatment, my supplied headline and this cleared photograph."
+- "Use $mikelon-design-system to mock up the opening and closing frames for this transcript. Keep black as the default and use white only occasionally and wait for storyboard approval before animation."
 
 Preserve the user's requested scope. Save finished artifacts in their project; do not add private project material to the reusable bundle.

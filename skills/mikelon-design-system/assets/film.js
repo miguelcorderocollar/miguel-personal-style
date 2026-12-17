@@ -10,7 +10,7 @@
 //     text: [headline('Everything is dots.', 120, 500, 0.8, 3.6)]
 //   });
 //
-// The rules that go with it (when to use which move, and how often) are in the miguel-video skill, references/moves.md.
+// The rules that go with it (when to use which move, and how often) are in the mikelon-video-style skill, references/moves.md.
 
 import {clamp, ease, hash, unit, solid, shapes, fields, orbit, ground as kitGround} from './dots.js';
 

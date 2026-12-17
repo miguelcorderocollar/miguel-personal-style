@@ -5,7 +5,7 @@ Technical patterns that worked for Miguel's films. The reference implementation 
 ## Project setup
 
 ```bash
-node ~/dev/miguel-personal-style/skills/miguel-video/scripts/new-film.mjs projects/<slug>
+node ~/dev/miguel-personal-style/skills/mikelon-video-style/scripts/new-film.mjs projects/<slug>
 bash ~/dev/personal-skills/plugins/media-creation/skills/ai-video-studio/scripts/setup.sh projects/<slug> --layout-only
 ```
 

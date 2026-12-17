@@ -1,6 +1,6 @@
 # The moves
 
-Miguel's films are built from a small set of moves on one fixed grid of dots. The code is in the kit: `miguel-personal-style/assets/film.js`. Every move plays live, with a snippet to copy, on `miguel-personal-style/assets/examples/video.html` (scenes in `examples/video-scenes.js`). This page says when to use each one.
+Miguel's films are built from a small set of moves on one fixed grid of dots. The code is in the kit: `mikelon-design-system/assets/film.js`. Every move plays live, with a snippet to copy, on `mikelon-design-system/assets/examples/video.html` (scenes in `examples/video-scenes.js`). This page says when to use each one.
 
 Miguel approved this set in December 2026, after two review rounds. The rounds and his words are in [lessons.md](lessons.md#the-video-system-dec-2026).
 

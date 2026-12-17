@@ -12,7 +12,7 @@ npm run build
 
 The dependency-free Node script copies the skill's assets into `public/assets/` and generates `public/index.html` from the canonical showcase. The root page's parent-relative asset paths are rebased to `/assets/`, so fonts, modules, shaders, licences, SVG exports and hash navigation work at `/`.
 
-The installable skill remains in `skills/miguel-personal-style/`; there is no second hand-maintained demo. Generated output, local Vercel settings and review files are ignored by Git and excluded from CLI uploads.
+The installable skill remains in `skills/mikelon-design-system/`; there is no second hand-maintained demo. Generated output, local Vercel settings and review files are ignored by Git and excluded from CLI uploads.
 
 To inspect the built page locally:
 

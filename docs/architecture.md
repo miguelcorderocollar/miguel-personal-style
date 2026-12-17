@@ -4,7 +4,7 @@ How the kit is put together, so other projects can reuse it without copying file
 
 ## One source, three ways in
 
-`skills/miguel-personal-style/assets/` is the only source. Everything below reads from it:
+`skills/mikelon-design-system/assets/` is the only source. Everything below reads from it:
 
 - **Projects** install the repository as a package and import its entry points (`package.json` → `exports`). A pinned tag is the version.
 - **Agents** install the whole skill folder with `npx skills add`, so instructions, references and assets travel together.
@@ -37,7 +37,7 @@ The rule of thumb: **style with classes, draw with the element, add behaviour wi
 
 `film.js` sits on top of `dots.js` and follows the same rule: the grid stays put and a dot only changes size. A film is plain data (cues for the grid, lines of type, clearings, layers), and `draw(ctx, film, T)` paints second `T` from nothing but `T`. That one property is what lets a page preview, a review page and a video render share the same code and show the same picture. `lint(film)` holds the rules a reviewer would otherwise repeat: reading time, text against grid changes, how often the orange line appears.
 
-The kit holds the moves and their code. The companion `miguel-video` skill holds the method (purpose, storyboard, music, sound, delivery), the lessons from earlier films, and a starter project that copies the kit files a render needs.
+The kit holds the moves and their code. The companion `mikelon-video-style` skill holds the method (purpose, storyboard, music, sound, delivery), the lessons from earlier films, and a starter project that copies the kit files a render needs.
 
 ## Versioning
 
@@ -64,5 +64,5 @@ Publishing to the npm registry is optional: the package is ready for it (`npm pu
 
 ## What is not here yet
 
-- **Other projects still carry copies.** The website and other kits copied files before this package existed. Each should move to `npm install github:miguelcorderocollar/miguel-personal-style#v1.0.0` and drop its copy.
+- **Other projects still carry copies.** The website and other kits copied files before this package existed. Each should move to `npm install github:miguelcorderocollar/miguel-personal-style#v2.0.0` and drop its copy.
 - **Licence.** The code has no open-source licence yet (the fonts keep theirs). Choose one before others outside your projects use it.

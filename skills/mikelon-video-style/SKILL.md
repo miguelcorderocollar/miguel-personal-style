@@ -1,14 +1,14 @@
 ---
-name: miguel-video
-description: Make promotional and product videos in Miguel Cordero Collar's personal style, using what earlier films taught: purpose-first copy, a fixed set of moves on one grid of dots, beat-locked timing, a small cohesive sound palette and a review loop through live HTML pages. Use with miguel-personal-style for the visual identity and a deterministic browser-render pipeline (such as ai-video-studio) for the build. Use when Miguel asks for a video, promo, explainer, launch film or YouTube piece for his own projects.
+name: mikelon-video-style
+description: Mikelon video style. Make promotional and product videos in Miguel Cordero Collar's personal style, using what earlier films taught: purpose-first copy, a fixed set of moves on one grid of dots, beat-locked timing, a small cohesive sound palette and a review loop through live HTML pages. Use with mikelon-design-system for the visual identity and a deterministic browser-render pipeline (such as ai-video-studio) for the build. Use when Miguel asks for a video, promo, explainer, launch film or YouTube piece for his own projects.
 ---
 
-# Miguel video
+# Mikelon video style
 
 A working method for Miguel's videos (promos, product films, YouTube pieces) that turns his identity into motion. It holds what Miguel accepted and rejected across several films, so a new film starts closer to what he wants. Pair it with:
 
-- **miguel-personal-style** for type, palette, dots, pixels and component recipes. Read its `SKILL.md` and `references/style-guide.md` first.
-- **The kit's film module** (`miguel-personal-style/assets/film.js`) for the picture. Start a project with `node scripts/new-film.mjs <project-dir>`: it writes the starter film, a render page, a review page and a copy of the kit files. Don't write a new dot engine per film.
+- **mikelon-design-system** for type, palette, dots, pixels and component recipes. Read its `SKILL.md` and `references/style-guide.md` first.
+- **The kit's film module** (`mikelon-design-system/assets/film.js`) for the picture. Start a project with `node scripts/new-film.mjs <project-dir>`: it writes the starter film, a render page, a review page and a copy of the kit files. Don't write a new dot engine per film.
 - **A deterministic render pipeline.** On Miguel's machine that is the `ai-video-studio` skill with `html-video-renderer`: run its `setup.sh <project> --layout-only` after `new-film.mjs`, then `tools/hvr` for stills, renders, mixing and measurements. Don't hand-write a renderer.
 
 Read [references/lessons.md](references/lessons.md) before planning. It lists each lesson with the film it came from. Read [references/moves.md](references/moves.md) before storyboarding and [references/pipeline.md](references/pipeline.md) before building.
@@ -27,7 +27,7 @@ Each round of feedback: apply it, record his words and the changes in `docs/deci
 
 ## Look and motion
 
-Films are built from a fixed set of moves on one grid of dots. Read [references/moves.md](references/moves.md) before storyboarding: it lists every move, when to use it and how often. The code is `miguel-personal-style/assets/film.js`, and every move plays live on `miguel-personal-style/assets/examples/video.html`.
+Films are built from a fixed set of moves on one grid of dots. Read [references/moves.md](references/moves.md) before storyboarding: it lists every move, when to use it and how often. The code is `mikelon-design-system/assets/film.js`, and every move plays live on `mikelon-design-system/assets/examples/video.html`.
 
 - **One grid that never moves.** 160 × 90 dots at 1080p. Each dot only grows or shrinks where it stands. Nothing flies across the frame.
 - **Black by default.** White appears only inside a real screen that has developed, never as a full-screen flash.

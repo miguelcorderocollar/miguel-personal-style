@@ -1,6 +1,6 @@
 // The film. Change the words, the screens and the times; keep the moves.
 // Every helper comes from the kit's film module (kit/film.js); what each move is for is in the
-// miguel-video skill, references/moves.md.
+// mikelon-video-style skill, references/moves.md.
 import {empty, word, texture, ground, headline, caption, label, room, wordmark, wordmarkWidth} from './kit/film.js';
 
 const NAME = 'mikelon';

@@ -1,6 +1,6 @@
 # Motion decisions
 
-The kit uses short transitions for occasional changes of state. The approved UI motion lives in the installable skill's `assets/motion.css` and `assets/motion.js`, with API documentation in [the motion guide](../skills/miguel-personal-style/references/ui-motion.md).
+The kit uses short transitions for occasional changes of state. The approved UI motion lives in the installable skill's `assets/motion.css` and `assets/motion.js`, with API documentation in [the motion guide](../skills/mikelon-design-system/references/ui-motion.md).
 
 ## What moves
 
