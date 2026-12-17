@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="mcc-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper · Miguel personal style</title>
+<meta name="description" content="Make a wallpaper from the kit's cloud of dots, at any screen size.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../index.css">
+<style>
+  html{background:var(--mcc-paper);color:var(--mcc-ink)}
+  body{margin:0;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:14px;line-height:1.6}
+  main{max-width:1180px;margin:0 auto;padding:56px 32px 96px}
+  h1{font-size:clamp(32px,4.4vw,56px);font-weight:800;line-height:1.05;margin:16px 0;letter-spacing:-.02em}
+  p{max-width:62ch;margin:0 0 12px}
+  a{color:inherit}
+  .mcc-label b{color:var(--mcc-accent)}
+  .stage{border:1px solid var(--mcc-rule);margin-top:32px;background:#000}
+  .stage canvas{display:block;width:100%;height:auto}
+  form{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 24px;margin-top:24px;align-items:end}
+  label{display:grid;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mcc-muted)}
+  select,input[type=range],button{font:600 13px "JetBrains Mono",monospace}
+  select{color:var(--mcc-ink);background:#000;border:1px solid var(--mcc-rule-strong);padding:9px 10px;border-radius:0}
+  input[type=range]{accent-color:var(--mcc-accent);width:100%}
+  .actions{display:flex;gap:8px;grid-column:1/-1}
+  button{color:var(--mcc-ink);background:#000;border:1px solid var(--mcc-rule-strong);padding:10px 16px;cursor:pointer}
+  button.main{background:var(--mcc-accent);border-color:var(--mcc-accent);color:#000}
+  button:focus-visible,select:focus-visible{outline:2px solid var(--mcc-accent);outline-offset:2px}
+  output{color:var(--mcc-muted);align-self:center;margin-left:8px}
+  @media (max-width:800px){form{grid-template-columns:1fr 1fr}main{padding:40px 16px 72px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="mcc-label"><b>■</b> Miguel personal style · Wallpaper</div>
+  <h1>A cloud of dots, at your screen's size.</h1>
+  <p>The same texture that sits behind the terminal in the films. Choose a size, find a view you like, and save it as a PNG. <a href="video.html">Back to the video moves</a></p>
+  <div class="stage"><canvas id="view" role="img" aria-label="Preview of the wallpaper"></canvas></div>
+  <form id="controls">
+    <label>Size<select name="size">
+      <option value="1920x1080">1920 × 1080</option><option value="2560x1440" selected>2560 × 1440</option><option value="2880x1800">2880 × 1800</option><option value="3840x2160">3840 × 2160</option><option value="3440x1440">3440 × 1440 wide</option><option value="1170x2532">1170 × 2532 phone</option>
+    </select></label>
+    <label>Texture<select name="kind"><option value="cloud" selected>Cloud</option><option value="tide">Tide</option><option value="corner">Corner</option></select></label>
+    <label>Paper<select name="paper"><option value="dark" selected>Black</option><option value="light">White</option></select></label>
+    <label>Orange dots<select name="orange"><option value="0" selected>None</option><option value="3">A few</option><option value="12">Some</option></select></label>
+    <label>Dot spacing <input type="range" name="cell" min="8" max="36" step="1" value="16"></label>
+    <label>Amount <input type="range" name="gain" min="0.3" max="1.4" step="0.05" value="0.9"></label>
+    <label>Scale <input type="range" name="zoom" min="0.4" max="2.5" step="0.05" value="1"></label>
+    <label>View <input type="range" name="seed" min="0" max="400" step="1" value="37"></label>
+    <div class="actions"><button class="main" type="submit">Save PNG</button><button type="button" id="another">Another view</button><output id="note"></output></div>
+  </form>
+</main>
+<script type="module">
+import {fields, hash, clamp} from '../dots.js';
+
+const view = document.getElementById('view'), form = document.getElementById('controls'), note = document.getElementById('note');
+const INKS = {dark: ['#000000', '#d3d3d3', '#ff8561'], light: ['#ffffff', '#111111', '#e8512a']};
+
+// Draws the wallpaper onto a canvas of exactly w × h pixels. Nothing here depends on the page.
+function paint(canvas, o) {
+  const [w, h] = o.size, cell = o.cell, ctx = canvas.getContext('2d');
+  canvas.width = w; canvas.height = h;
+  const [paper, ink, accent] = INKS[o.paper], cols = Math.floor(w / cell), rows = Math.floor(h / cell), ox = (w - cols * cell) / 2 + cell / 2, oy = (h - rows * cell) / 2 + cell / 2;
+  // `zoom` makes the patches larger or smaller; `seed` is the moment in the cloud's slow drift.
+  const e = {t: o.seed * 4, w: w / o.zoom, h: h / o.zoom, cell, cols, rows, pointer: {x: null, y: null}}, fn = fields[o.kind];
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, w, h);
+  const dots = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const x = ox + i * cell, y = oy + j * cell, v = clamp(fn(x / o.zoom, y / o.zoom, e, {at: [1, 1]}) * o.gain);
+    if (v >= 0.06) dots.push(x, y, cell * 0.5 * v * (0.92 + 0.16 * hash(i, j)), v * hash(i + o.seed, j * 3 + 1));
+  }
+  // The orange dots are picked among the largest ones.
+  const picked = new Set();
+  if (o.orange) { const order = []; for (let k = 0; k < dots.length; k += 4) order.push(k); order.sort((a, b) => dots[b + 3] - dots[a + 3]); order.slice(0, o.orange).forEach(k => picked.add(k)); }
+  for (const orange of [false, true]) {
+    ctx.fillStyle = orange ? accent : ink; ctx.beginPath();
+    for (let k = 0; k < dots.length; k += 4) if (picked.has(k) === orange) { ctx.moveTo(dots[k] + dots[k + 2], dots[k + 1]); ctx.arc(dots[k], dots[k + 1], Math.max(dots[k + 2], orange ? cell * 0.3 : 0), 0, Math.PI * 2); }
+    ctx.fill();
+  }
+}
+const read = () => { const d = new FormData(form), [w, h] = d.get('size').split('x').map(Number); return {size: [w, h], kind: d.get('kind'), paper: d.get('paper'), orange: Number(d.get('orange')), cell: Number(d.get('cell')), gain: Number(d.get('gain')), zoom: Number(d.get('zoom')), seed: Number(d.get('seed'))}; };
+const show = () => { const o = read(); paint(view, o); note.textContent = `${o.size[0]} × ${o.size[1]} px`; };
+form.addEventListener('input', show);
+document.getElementById('another').onclick = () => { form.elements.seed.value = Math.floor(Math.random() * 400); show(); };
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const o = read();
+  view.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mcc-${o.kind}-${o.size.join('x')}-${o.seed}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+});
+show();
+window.__paint = paint; window.__ready = true;
+</script>
+</body>
+</html>

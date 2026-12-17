@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film review</title>
+<style>
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-Medium.ttf") format("truetype");font-weight:500}
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-SemiBold.ttf") format("truetype");font-weight:600}
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-ExtraBold.ttf") format("truetype");font-weight:800}
+  html{background:#000;color:#d3d3d3}
+  body{margin:0 auto;max-width:1280px;padding:24px;font:500 13px/1.6 "JetBrains Mono",monospace}
+  canvas{display:block;width:100%;aspect-ratio:16/9;border:1px solid #2e2e2e}
+  .bar{display:flex;gap:12px;align-items:center;padding-top:10px}
+  button{font:600 12px "JetBrains Mono",monospace;color:#d3d3d3;background:#000;border:1px solid #666;padding:8px 14px;cursor:pointer}
+  button[aria-pressed=true]{background:#d3d3d3;color:#000}
+  input[type=range]{flex:1;accent-color:#ff8561}
+  output{color:#aaa;min-width:120px;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px}
+  #lint{margin-top:20px;padding:14px 16px;border:1px solid #2e2e2e;color:#aaa;white-space:pre-wrap}
+  #lint.warn{border-color:#ff8561;color:#d3d3d3}
+</style>
+</head>
+<body>
+<!-- The review page plays the same film code as the render. The timecode lives here, never in the picture. -->
+<canvas id="film"></canvas>
+<div class="bar">
+  <button id="toggle" type="button">Pause</button>
+  <button id="back" type="button" aria-label="One frame back">−1</button>
+  <button id="forward" type="button" aria-label="One frame forward">+1</button>
+  <button id="loop" type="button" aria-pressed="false">Loop scene</button>
+  <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position">
+  <output id="time"></output>
+</div>
+<div class="chips" id="chips"></div>
+<div id="lint"></div>
+<script type="module">
+import {play, fonts, lint} from './kit/film.js';
+import {film, FILM} from './film.js';
+await fonts();
+const f = await film(), seek = document.getElementById('seek'), time = document.getElementById('time'), toggle = document.getElementById('toggle'), loop = document.getElementById('loop');
+let scene = null;
+const player = play(document.getElementById('film'), f, {tick(T) {
+  if (document.activeElement !== seek) seek.value = T;
+  time.textContent = `${T.toFixed(2)} / ${f.dur.toFixed(2)} s`;
+  if (scene && loop.getAttribute('aria-pressed') === 'true' && player.playing && (T >= scene[1] || T < scene[0])) player.seek(scene[0]);
+}});
+seek.max = f.dur;
+seek.oninput = () => player.seek(Number(seek.value));
+toggle.onclick = () => { toggle.textContent = player.toggle() ? 'Pause' : 'Play'; };
+const step = n => { if (player.playing) toggle.click(); player.seek(player.time + n / (FILM.fps || 60)); };
+document.getElementById('back').onclick = () => step(-1);
+document.getElementById('forward').onclick = () => step(1);
+loop.onclick = () => loop.setAttribute('aria-pressed', loop.getAttribute('aria-pressed') !== 'true');
+for (const [name, range] of Object.entries(FILM.scenes || {})) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => { scene = range; player.seek(range[0]); };
+  document.getElementById('chips').append(b);
+}
+const notes = lint(f), box = document.getElementById('lint');
+box.textContent = notes.length ? 'Check before rendering:\n' + notes.map(n => '· ' + n).join('\n') : 'The film follows the rules: lines can be read, text stays clear of grid changes, scans are rare.';
+box.classList.toggle('warn', notes.length > 0);
+window.__lint = notes; window.__ready = true;
+</script>
+</body>
+</html>

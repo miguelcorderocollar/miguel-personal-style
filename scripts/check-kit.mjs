@@ -11,7 +11,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const assets = path.join(root, 'skills/miguel-personal-style/assets');
+const assets = path.join(root, 'skills/mikelon-design-system/assets');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const pkg = JSON.parse(read('package.json'));
 const failures = [];
@@ -53,14 +53,14 @@ check('exports are published', () => {
   for (const target of targets) if (target !== './package.json') assert(covered(target), `${target} is not in "files"`);
 });
 check('index.css imports', () => {
-  for (const [, file] of read('skills/miguel-personal-style/assets/index.css').matchAll(/@import url\("([^"]+)"\)/g)) assert(fs.existsSync(path.join(assets, file)), `index.css imports missing ${file}`);
+  for (const [, file] of read('skills/mikelon-design-system/assets/index.css').matchAll(/@import url\("([^"]+)"\)/g)) assert(fs.existsSync(path.join(assets, file)), `index.css imports missing ${file}`);
 });
 
 // Declarations ↔ JavaScript.
 const exported = file => new Set([...read(file).matchAll(/^export (?:async )?(?:function|const|class|let) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
-for (const name of ['dots', 'dots-element', 'motion']) check(`${name}.d.ts`, () => {
-  const js = exported(`skills/miguel-personal-style/assets/${name}.js`);
-  const dts = new Set([...read(`skills/miguel-personal-style/assets/${name}.d.ts`).matchAll(/^export (?:declare )?(?:function|const|class) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
+for (const name of ['dots', 'dots-element', 'motion', 'film']) check(`${name}.d.ts`, () => {
+  const js = exported(`skills/mikelon-design-system/assets/${name}.js`);
+  const dts = new Set([...read(`skills/mikelon-design-system/assets/${name}.d.ts`).matchAll(/^export (?:declare )?(?:function|const|class) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
   assert.deepEqual([...dts].sort(), [...js].sort());
 });
 
@@ -69,7 +69,7 @@ check('custom-elements.json', () => {
   const manifest = JSON.parse(read('custom-elements.json'));
   const declaration = manifest.modules.flatMap(module => module.declarations).find(item => item.tagName === 'mcc-dots');
   assert(declaration, 'mcc-dots is not declared');
-  const source = read('skills/miguel-personal-style/assets/dots-element.js');
+  const source = read('skills/mikelon-design-system/assets/dots-element.js');
   const spec = JSON.parse(source.match(/const SPEC = (\[[^\]]+\])/s)[1].replace(/'/g, '"'));
   assert.deepEqual(declaration.attributes.map(attribute => attribute.name).sort(), [...spec, 'label'].sort());
 });

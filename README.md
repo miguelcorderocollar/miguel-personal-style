@@ -4,29 +4,31 @@ JetBrains Mono. Black paper, pale ink, a little orange. A reusable visual kit fo
 
 ![A curious eye. A clear system. Miguel personal style with a halftone sphere and orange pixel details.](banners/identity.jpg)
 
-[Live demo](https://miguel-personal-style.vercel.app/) · [Explore the skill](skills/miguel-personal-style/SKILL.md) · [Usage and examples](skills/miguel-personal-style/references/usage.md) · [Visual rules](skills/miguel-personal-style/references/style-guide.md) · [Sources and attribution](skills/miguel-personal-style/references/source-record.md)
+[Live demo](https://miguel-personal-style.vercel.app/) · [Explore the skill](skills/mikelon-design-system/SKILL.md) · [Usage and examples](skills/mikelon-design-system/references/usage.md) · [Visual rules](skills/mikelon-design-system/references/style-guide.md) · [Sources and attribution](skills/mikelon-design-system/references/source-record.md)
 
-The kit includes restrained interaction motion for action presses, dialogs, toasts, loading feedback, first-item states, notices and disclosures. It also includes one-time editorial reveals, graphic-form transitions, copy confirmation and smooth determinate progress. Keyboard navigation and readable data stay immediate. See the [motion guide](skills/miguel-personal-style/references/ui-motion.md) for the reusable API and recipes.
+The kit includes restrained interaction motion for action presses, dialogs, toasts, loading feedback, first-item states, notices and disclosures. It also includes one-time editorial reveals, graphic-form transitions, copy confirmation and smooth determinate progress. Keyboard navigation and readable data stay immediate. See the [motion guide](skills/mikelon-design-system/references/ui-motion.md) for the reusable API and recipes.
 
 ## Install the skill
+
+The repository holds two skills: `mikelon-design-system` (the identity and the kit) and `mikelon-video-style` (how to make films with it). The commands below install the first; change the `--skill` name for the second.
 
 Install into the current project, choosing your agent when prompted:
 
 ```bash
-npx skills add miguelcorderocollar/miguel-personal-style --skill miguel-personal-style
+npx skills add miguelcorderocollar/miguel-personal-style --skill mikelon-design-system
 ```
 
 Install for your agent across projects:
 
 ```bash
-npx skills add miguelcorderocollar/miguel-personal-style --skill miguel-personal-style --global
+npx skills add miguelcorderocollar/miguel-personal-style --skill mikelon-design-system --global
 ```
 
 Target a harness explicitly, for example Codex or Claude Code:
 
 ```bash
-npx skills add miguelcorderocollar/miguel-personal-style --skill miguel-personal-style --agent codex
-npx skills add miguelcorderocollar/miguel-personal-style --skill miguel-personal-style --agent claude-code --global
+npx skills add miguelcorderocollar/miguel-personal-style --skill mikelon-design-system --agent codex
+npx skills add miguelcorderocollar/miguel-personal-style --skill mikelon-design-system --agent claude-code --global
 ```
 
 The default scope is the current project; `--global` uses the agent's user-level skills location. Omit `--agent` for the interactive agent picker. Node.js and npm are required for `npx`. See the [Skills CLI documentation](https://github.com/vercel-labs/skills#install-a-skill) for other supported agents and options.
@@ -79,7 +81,7 @@ From this folder, start a local server:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the design system](http://127.0.0.1:8000/skills/miguel-personal-style/assets/examples/design-system.html) or [the small component starter](http://127.0.0.1:8000/skills/miguel-personal-style/assets/examples/component-starter.html).
+Open [the design system](http://127.0.0.1:8000/skills/mikelon-design-system/assets/examples/design-system.html) or [the small component starter](http://127.0.0.1:8000/skills/mikelon-design-system/assets/examples/component-starter.html).
 
 Browsing needs a modern browser and a local HTTP server. No build step or external font service is required. The showcase's motion studies use Canvas 2D.
 
@@ -89,17 +91,17 @@ The demo has a dependency-free static build for Vercel. Run `npm run build` to g
 
 ## Use with an agent
 
-The complete installable bundle is [`skills/miguel-personal-style/`](skills/miguel-personal-style/). Its `SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification), with focused references, runnable helpers and reusable assets. Copy that entire folder into your agent's skills location, or point the agent directly at its `SKILL.md`.
+The complete installable bundle is [`skills/mikelon-design-system/`](skills/mikelon-design-system/). A companion skill, [`skills/mikelon-video-style/`](skills/mikelon-video-style/SKILL.md), turns the identity into films: a method for planning them, the moves to build them from (`assets/film.js`), a starter project and the lessons from earlier films. Its `SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification), with focused references, runnable helpers and reusable assets. Copy that entire folder into your agent's skills location, or point the agent directly at its `SKILL.md`.
 
 The Skills CLI handles agent-specific locations. For Codex, its current defaults are `.agents/skills/` in a project and `~/.agents/skills/` globally. The Skills CLI discovers the nested bundle automatically; the rest of this repository is for people browsing and maintaining the kit.
 
 Example prompts:
 
-> Use $miguel-personal-style to create a collection page with an orange pixel loader, empty state and pagination. Clearly label any sample copy.
+> Use $mikelon-design-system to create a collection page with an orange pixel loader, empty state and pagination. Clearly label any sample copy.
 
-> Use $miguel-personal-style for a cover using my headline and cleared photograph. Start with the black treatment.
+> Use $mikelon-design-system for a cover using my headline and cleared photograph. Start with the black treatment.
 
-After installation, invoke `$miguel-personal-style` in your agent or ask it to use Miguel’s personal style.
+After installation, invoke `$mikelon-design-system` in your agent or ask it to use Miguel’s personal style.
 
 The skill routes an agent to the relevant resource instead of requiring it to load the entire showcase. Black is the default for interfaces, covers, slides and banners. White is reserved for occasional contrast or an editorial pause.
 
@@ -110,7 +112,7 @@ The kit is a package with no runtime dependencies and no build step: CSS for eve
 Install from GitHub with npm, pnpm or yarn:
 
 ```bash
-npm install github:miguelcorderocollar/miguel-personal-style#v1.0.0
+npm install github:miguelcorderocollar/miguel-personal-style#v2.0.0
 ```
 
 ```js
@@ -130,8 +132,8 @@ import {createMotion} from 'miguel-personal-style/motion';   // optional
 Without a bundler, load the same files from a CDN at a fixed version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/index.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v1.0.0/skills/miguel-personal-style/assets/dots-element.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.0.0/skills/mikelon-design-system/assets/index.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.0.0/skills/mikelon-design-system/assets/dots-element.js"></script>
 ```
 
 | Entry point | What it is |
@@ -140,9 +142,10 @@ Without a bundler, load the same files from a CDN at a fixed version:
 | `miguel-personal-style/element` | `<mcc-dots>`: every dot graphic as one tag. Works in plain HTML, React 19, Astro, Svelte and Vue |
 | `miguel-personal-style/dots` | The engine behind it, for drawing on your own canvas |
 | `miguel-personal-style/motion` | `createMotion()`: dialogs, popovers, toasts, undo, hold-to-confirm |
+| `miguel-personal-style/film` | Films on the same grid: a film is data, and every frame depends only on its time. [See the moves](skills/mikelon-design-system/assets/examples/video.html) |
 | `miguel-personal-style/tokens.json` | The same values as data, for canvas, video or native apps |
 
-Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/miguel-personal-style/assets/examples/component-starter.html) and the [element page](skills/miguel-personal-style/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.
+Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/mikelon-design-system/assets/examples/component-starter.html) and the [element page](skills/mikelon-design-system/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.
 
 ## Folder map
 
@@ -157,7 +160,7 @@ custom-elements.json              Editor description of <mcc-dots>
 CHANGELOG.md                      What changed in each version
 .github/workflows/check.yml       Runs every check on pull requests and main
 vercel.json                       Build command and public output directory
-skills/miguel-personal-style/      Copy or install this whole folder
+skills/mikelon-design-system/      Copy or install this whole folder
   SKILL.md                        Agent instructions and resource routing
   agents/openai.yaml              Optional Codex metadata
   references/                     Style, usage and source records
@@ -182,7 +185,7 @@ The cover is 1440×720; the section banners are 1440×440. The exporter requires
 
 ## Refresh the demo captures
 
-Run these from `skills/miguel-personal-style/`:
+Run these from `skills/mikelon-design-system/`:
 
 ```bash
 node scripts/capture-previews.mjs
@@ -190,7 +193,7 @@ node scripts/capture-showcase.mjs --output work/showcase-captures
 node scripts/verify-motion.mjs
 ```
 
-Automated captures and motion checks require Node.js 18+, Playwright and Chromium. Image preprocessing requires Python and Pillow. The [usage guide](skills/miguel-personal-style/references/usage.md#capture-and-check-examples) explains custom Playwright and browser paths. These dependencies are optional when using the existing assets and browser examples.
+Automated captures and motion checks require Node.js 18+, Playwright and Chromium. Image preprocessing requires Python and Pillow. The [usage guide](skills/mikelon-design-system/references/usage.md#capture-and-check-examples) explains custom Playwright and browser paths. These dependencies are optional when using the existing assets and browser examples.
 
 ## Sources and reuse
 
@@ -198,6 +201,6 @@ The UI motion follows [Emil Kowalski’s animation and design skills](https://gi
 
 The palette, type choices and photographic shader are based on [miguelcorderocollar.com](https://miguelcorderocollar.com/). Procedural shapes, component compositions and motion studies extend that base. Sample copy and chart values are illustrative.
 
-JetBrains Mono is bundled under the [SIL Open Font License](skills/miguel-personal-style/assets/fonts/OFL.txt). Keep that file when copying the fonts.
+JetBrains Mono is bundled under the [SIL Open Font License](skills/mikelon-design-system/assets/fonts/OFL.txt). Keep that file when copying the fonts.
 
-Website reference screenshots have a separate purpose from production assets. They do not grant reuse rights to third-party portraits, photographs or quotations. See the [source record](skills/miguel-personal-style/references/source-record.md) for asset-specific context. No blanket licence for all repository content is declared here.
+Website reference screenshots have a separate purpose from production assets. They do not grant reuse rights to third-party portraits, photographs or quotations. See the [source record](skills/mikelon-design-system/references/source-record.md) for asset-specific context. No blanket licence for all repository content is declared here.

@@ -1,6 +1,20 @@
 # Changelog
 
-The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js` and `motion.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
+The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
+
+## 2.0.0 (2026-12-18)
+
+Films on the same grid as the graphics, and new names for the two skills.
+
+### Changed
+- **The skill folders are renamed.** `skills/miguel-personal-style/` is now `skills/mikelon-design-system/`, and the video skill is `skills/mikelon-video-style/`. The skill names follow the folders. Anything that loads files by path (a CDN link, a copied folder, a symlink) needs the new path; this is why the version is a major one. The package name and its entry points (`miguel-personal-style/css`, `/element`, `/dots`, `/motion`, `/film`) are unchanged, so installed projects only change the tag.
+
+### Added
+- `film.js` (entry point `miguel-personal-style/film`): a film is plain data and every frame depends only on its time, so a page preview and a video render draw the same picture. Sources (`shape`, `morph`, `dusk`, `word`, `count`, `bars`, `texture`, `picture`, `magnet`), layers (`ground`, `wall`), type roles (`headline`, `punch`, `caption`, `label`), `room` for the square clearing under text, `wordmark`, `pointer`, `develop`, `reveal`, `terminal`, `lint`, `play` and `expose`.
+- `examples/video.html`: every move playing live, with its rule, its budget and its code.
+- `examples/wallpaper.html`: saves the cloud, tide or corner texture as a PNG at a chosen screen size.
+- `ground()`: `accent: 'dots'` turns a few dots orange now and then; `frame: [width, height]` with the handle's `draw(t)` paints one exact frame, for films and stills.
+- `scripts/verify-film.mjs`: checks that every scene follows the film rules and that a frame drawn twice is identical.
 
 ## 1.0.0 (2026-12-17)
 

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mikelon video style"
+  short_description: "Purpose-first films built from fixed moves on one grid of dots"
+  default_prompt: "Use $mikelon-video-style with $mikelon-design-system to plan a promotional video for one of Miguel's projects."
+policy:
+  allow_implicit_invocation: true

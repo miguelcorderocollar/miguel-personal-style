@@ -430,21 +430,28 @@ export const grounds = {
  *   shade    what decides the size of a dot besides distance: 'light' (slopes facing you are larger, as on
  *            the forms), 'height' (crests are larger) or 'distance' (nothing else)
  *   solid    true hides dots behind a nearer wave. false lets the far side show through
- *   accent   'scan': one row of dots is orange and sweeps from the horizon toward you. 'none' for ink only
+ *   accent   'none' for ink only. 'dots': a few dots, here and there, turn orange for a moment.
+ *            'scan': one row of dots is orange and sweeps from the horizon toward you; keep it for when the row means something
  *   camera   eye height above the floor; `horizon` is where the horizon sits, 0 top to 1 bottom
  *   dot      dot size
+ *   frame    [width, height]: draw only when asked, at exactly this size. The handle gains draw(t), which paints the
+ *            frame for second t and nothing else. This is how a film or a still export uses the ground.
  * It is meant to be played with: set({…}) changes any of these while it runs, and set({preset}) jumps to a preset.
  */
 export function ground(canvas, options = {}) {
   const o = merge({...grounds.calm, ...grounds[options.preset], focal: 0.95, still: 2, animate: true}, options);
   const ctx = canvas.getContext('2d');
-  const moving = o.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const framed = Array.isArray(o.frame);
+  const moving = !framed && o.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w = 0, h = 0, dpr = 1, raf = 0, last = 0, tick = 0, stopped = false, visible = true, paused = false, heldAt = 0, start = performance.now();
   let ink = '#d3d3d3', accent = '#ff8561', grid = new Float32Array(0), skyline = new Float32Array(0), rowX = new Float32Array(0), rowY = new Float32Array(0);
   const orange = [];
 
   function colours() { const cs = getComputedStyle(canvas); ink = cs.getPropertyValue('--mcc-ink').trim() || ink; accent = cs.getPropertyValue('--mcc-accent').trim() || accent; }
-  function resize() { const r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr)); }
+  function resize() {
+    if (framed) { dpr = 1; [w, h] = o.frame; canvas.width = w; canvas.height = h; return; }
+    const r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr));
+  }
   function level(X, Z, t) {
     let sum = 0, power = 0;
     for (let k = 0; k < SWELLS.length; k++) {
@@ -494,6 +501,11 @@ export function ground(canvas, options = {}) {
           tone = 0.16 + 0.84 * clamp(((0.4 * hx + 0.55 + 0.72 * hz) / Math.hypot(hx, 1, hz) - 0.28) / 0.6) ** 1.15;
         }
         if (r === scanRow) { orange.push(sx, sy, Math.max(full * tone, full * 0.6)); continue; }
+        if (o.accent === 'dots') {
+          // Each dot keeps its own slow clock; now and then one of them is orange for a few seconds.
+          const beat = t / 5 + hash(k, r), turn = Math.floor(beat);
+          if (hash(k + turn * 13, r + turn * 7) < 0.006) { const glow = Math.sin(Math.PI * (beat - turn)); if (glow > 0.15) { orange.push(sx, sy, Math.max(full * tone, full * 0.55) * Math.min(1, glow * 1.6)); continue; } }
+        }
         const radius = full * tone;
         if (radius < 0.28) continue;
         ctx.moveTo(sx + radius, sy); ctx.arc(sx, sy, radius, 0, TAU);
@@ -513,12 +525,14 @@ export function ground(canvas, options = {}) {
   function frame(now) { if (stopped) return; raf = requestAnimationFrame(frame); if (!visible || paused || now - last < 33) return; last = now; if (++tick % 30 === 0) colours(); draw((now - start) / 1000); }
   const still = () => draw(o.still);
   const ro = new ResizeObserver(() => { resize(); if (!moving) still(); });
-  ro.observe(canvas);
   const io = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; });
-  io.observe(canvas);
-  colours(); resize();
+  if (!framed) { ro.observe(canvas); io.observe(canvas); }
+  if (!framed) colours();
+  resize();
   if (moving) raf = requestAnimationFrame(frame); else still();
   return {
+    /** Paints the frame for second t. With `frame` set this is the only thing that draws. */
+    draw(t = o.still) { draw(t); },
     stop() { stopped = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); },
     pause() { if (!paused) { paused = true; heldAt = performance.now(); } },
     play() { if (paused) { paused = false; start += performance.now() - heldAt; } },

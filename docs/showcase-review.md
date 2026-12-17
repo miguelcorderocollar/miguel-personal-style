@@ -1,6 +1,6 @@
 # Showcase review
 
-A critical pass over the live showcase (`skills/miguel-personal-style/assets/examples/design-system.html`, built to `public/`). This review was written on 8 November 2026, before any changes. It is based on full-page captures of every tab at 1440px, at 390px and in the white view. Each finding below is followed by the planned change. Anything left for Miguel to decide is listed at the end.
+A critical pass over the live showcase (`skills/mikelon-design-system/assets/examples/design-system.html`, built to `public/`). This review was written on 8 November 2026, before any changes. It is based on full-page captures of every tab at 1440px, at 390px and in the white view. Each finding below is followed by the planned change. Anything left for Miguel to decide is listed at the end.
 
 ## Overall verdict
 

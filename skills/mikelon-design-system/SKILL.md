@@ -1,9 +1,9 @@
 ---
-name: miguel-personal-style
-description: Apply Miguel Cordero Collar's personal visual identity to web interfaces, UI components, graphics, covers, slides and videos. Use when the user requests Miguel's personal style or work for his personal brand. Includes JetBrains Mono, orange accents, halftone imagery and pixel motion. Excludes unrelated client brands and private friend-to-friend films.
+name: mikelon-design-system
+description: Mikelon design system. Apply Miguel Cordero Collar's personal visual identity to web interfaces, UI components, graphics, covers, slides and videos. Use when the user requests the Mikelon design system, Miguel's personal style or work for his personal brand. Includes JetBrains Mono, orange accents, halftone imagery and pixel motion. Excludes unrelated client brands and private friend-to-friend films.
 ---
 
-# Miguel personal style
+# Mikelon design system
 
 Create artifacts using the identity from miguelcorderocollar.com. This folder is the complete skill bundle; resolve the paths below from this folder, wherever it is installed. No website checkout, proprietary font or other skill is required to use its assets.
 
@@ -38,6 +38,8 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 | Offline image treatment | `scripts/preprocess_shader.py`, requires Python and Pillow |
 | Display-size image filtering | `assets/image-rendering.js`, [before/after example](assets/examples/moire-filter.html) |
 | Still layouts and reference board | `assets/examples/preview.html`, `assets/examples/overview.html` |
+| Films and video: moves on the fixed grid, text roles, the pointer, the wordmark | `assets/film.js` and [the moves, live](assets/examples/video.html) (`assets/examples/video-scenes.js`); [references/usage.md](references/usage.md#make-a-film). Plan the film with the companion `mikelon-video-style` skill |
+| Wallpapers from the dot textures | `assets/examples/wallpaper.html` |
 | Forms, ground, textures, marks and motion rules, live | `assets/examples/design-system.html` (Graphics, In use and Motion tabs), drawn by `assets/dots.js` |
 | Preview capture | `scripts/capture-previews.mjs`, `scripts/capture-showcase.mjs`, requires Node.js, Playwright and Chromium |
 | Attribution and reference-only material | [references/source-record.md](references/source-record.md), `references/source-snapshot.json`, `assets/references/` |
