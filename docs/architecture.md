@@ -33,6 +33,12 @@ The rule of thumb: **style with classes, draw with the element, add behaviour wi
 - **Accessibility.** With `label`, it is an image with that name (set through `ElementInternals`, so the host's attributes are left alone). Without it, it is hidden from assistive tech.
 - **Cost.** Graphics stop drawing when off screen and cap at 30 frames a second. Reduced-motion preferences get a still frame.
 
+## Films
+
+`film.js` sits on top of `dots.js` and follows the same rule: the grid stays put and a dot only changes size. A film is plain data (cues for the grid, lines of type, clearings, layers), and `draw(ctx, film, T)` paints second `T` from nothing but `T`. That one property is what lets a page preview, a review page and a video render share the same code and show the same picture. `lint(film)` holds the rules a reviewer would otherwise repeat: reading time, text against grid changes, how often the orange line appears.
+
+The kit holds the moves and their code. The companion `miguel-video` skill holds the method (purpose, storyboard, music, sound, delivery), the lessons from earlier films, and a starter project that copies the kit files a render needs.
+
 ## Versioning
 
 Semantic versioning, recorded in `CHANGELOG.md` and tagged as `vX.Y.Z`. The public surface is what `package.json` exports: custom property and class names, the scripts' exports, the element's attributes and `tokens.json`. Renaming or removing any of these is a major version. A visual refinement under the same names is a minor or patch release, and a project picks it up by moving its pin.

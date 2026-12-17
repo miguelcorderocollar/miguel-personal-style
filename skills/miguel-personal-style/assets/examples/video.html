@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" class="mcc-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video moves · Miguel personal style</title>
+<meta name="description" content="The moves Miguel's films are built from, each playing live from the kit's film module.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../index.css">
+<style>
+  html{background:var(--mcc-paper);color:var(--mcc-ink)}
+  body{margin:0;font-family:var(--mcc-font,"JetBrains Mono",monospace);font-weight:500;font-size:14px;line-height:1.6}
+  main{max-width:1180px;margin:0 auto;padding:0 32px 128px}
+  a{color:inherit}
+  .cover{padding:72px 0 8px}
+  .cover h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;line-height:1.02;margin:20px 0 24px;letter-spacing:-.02em}
+  .cover p{font-size:16px;max-width:62ch;margin:0 0 12px}
+  .mcc-label b{color:var(--mcc-accent)}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:40px}
+  .rules div{padding:14px 0;border-top:1px solid var(--mcc-rule)}
+  .rules b{font-weight:800}
+  nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:40px}
+  nav.jump a{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--mcc-muted);border:1px solid var(--mcc-rule);padding:5px 9px}
+  nav.jump a:hover{color:var(--mcc-ink);border-color:var(--mcc-rule-strong)}
+  .move{padding-top:88px}
+  .move header{display:grid;grid-template-columns:72px 1fr;align-items:baseline;margin-bottom:16px}
+  .move .num{font-size:32px;font-weight:800;color:var(--mcc-rule-strong);line-height:1}
+  .move h2{font-size:24px;font-weight:800;margin:0 0 4px;line-height:1.15}
+  .move header p{margin:0;color:var(--mcc-muted);max-width:70ch}
+  .film{border:1px solid var(--mcc-rule);background:#000}
+  .film canvas{display:block;width:100%;aspect-ratio:16/9}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:16px 0 0}
+  .facts dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mcc-muted)}
+  .facts dd{margin:4px 0 0}
+  pre{margin:20px 0 0;padding:16px;border:1px solid var(--mcc-rule);overflow-x:auto;font:500 12px/1.6 "JetBrains Mono",monospace;color:var(--mcc-muted)}
+  .pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+  .pick .mcc-label{min-width:72px}
+  .pick button{font:600 12px "JetBrains Mono",monospace;color:var(--mcc-ink);background:#000;border:1px solid var(--mcc-rule-strong);padding:8px 14px;cursor:pointer}
+  .pick button[aria-pressed=true]{background:var(--mcc-ink);color:#000;border-color:var(--mcc-ink)}
+  .pick button:focus-visible,nav.jump a:focus-visible{outline:2px solid var(--mcc-accent);outline-offset:2px}
+  footer{margin-top:112px;padding-top:20px;border-top:1px solid var(--mcc-rule);color:var(--mcc-muted)}
+  @media (max-width:800px){.facts,.rules{grid-template-columns:1fr;gap:12px}main{padding:0 16px 96px}.move header{grid-template-columns:48px 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="mcc-label"><b>■</b> Miguel personal style · Video</div>
+  <h1>One grid.<br>It never moves.</h1>
+  <p>A film uses the same grid of dots as the rest of the kit: 160 × 90 of them at 1080p. Each dot only grows or shrinks where it stands. These are the moves a film is built from. Every one plays here from <code>film.js</code>, and a render draws exactly the same frames.</p>
+  <p><a href="design-system.html">Back to the design system</a> · <a href="wallpaper.html">Make a wallpaper from the cloud</a></p>
+  <div class="rules">
+    <div><b>One thing at a time.</b> A form that turns or changes carries no orange. The line crosses things that hold still.</div>
+    <div><b>Orange is rare.</b> The square, a scan now and then, one bar of a chart. Never text.</div>
+    <div><b>Out, change, settle, in.</b> Text never moves while the grid is changing, and it stays long enough to be read.</div>
+    <div><b>Black always.</b> White only shows inside a real screen that has developed.</div>
+  </div>
+  <nav class="jump" aria-label="Moves"><a href="#sting">Sting</a><a href="#morph">Morph</a><a href="#dusk">Dusk</a><a href="#highlight">Highlight</a><a href="#scan">Scan</a><a href="#words">Words in dots</a><a href="#room">Make room</a><a href="#type">Type</a><a href="#develop">Develop</a><a href="#compare">Compare</a><a href="#magnet">Magnet</a><a href="#count">Count</a><a href="#chart">Chart</a><a href="#terminal">Terminal</a><a href="#wall">Wall</a><a href="#ground">Ground</a></nav>
+</header>
+
+  <article class="move" id="sting">
+    <header><span class="num">01</span><div><h2>Sting</h2><p>Five seconds that open a film: the square, one scan, the name.</p></div></header>
+    <div class="film"><canvas data-film="sting" role="img" aria-label="Sting: Five seconds that open a film: the square, one scan, the name."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>The start of every film, or a channel intro on its own.</dd></div><div><dt>Rule</dt><dd>One scan only. The name appears as real type, in line with the square.</dd></div><div><dt>Budget</dt><dd>Once, at the start.</dd></div></dl>
+    <pre><code>const line = {t: 1.1, to: empty(), dur: 0.9, how: &#x27;scan&#x27;};
+const film = {dur: 7, cues: [{t: 0, to: empty()}, line],
+  over: (ctx, T) =&gt; wordmark(ctx, T, film, {text: &#x27;mikelon&#x27;, x, y: 622, size: 300, pop: 0.3, cue: line, out: 6.2})};</code></pre>
+  </article>
+  <article class="move" id="morph">
+    <header><span class="num">02</span><div><h2>Morph</h2><p>One form becomes another: the object itself changes shape while it turns once.</p></div></header>
+    <div class="film"><canvas data-film="morph" role="img" aria-label="Morph: One form becomes another: the object itself changes shape while it turns once."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>The big change between two forms.</dd></div><div><dt>Rule</dt><dd>No orange while it turns. One thing happens at a time.</dd></div><div><dt>Budget</dt><dd>A few per film, each on a beat.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: morph([{shape: &#x27;sphere&#x27;, t: 0}, {shape: &#x27;cube&#x27;, t: 2.4}, {shape: &#x27;ring&#x27;, t: 5.4}])}]</code></pre>
+  </article>
+  <article class="move" id="dusk">
+    <header><span class="num">03</span><div><h2>Dusk</h2><p>The light goes out on one form and comes up on the next. The highlight leaves last.</p></div></header>
+    <div class="film"><canvas data-film="dusk" role="img" aria-label="Dusk: The light goes out on one form and comes up on the next. The highlight leaves last."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>A calmer change between forms, or the end of a chapter.</dd></div><div><dt>Rule</dt><dd>The form changes at the dark moment, never in the light.</dd></div><div><dt>Budget</dt><dd>As often as morph, not next to it.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: dusk([{shape: &#x27;sphere&#x27;, t: 0}, {shape: &#x27;cube&#x27;, t: 3}, {shape: &#x27;ring&#x27;, t: 6}])}]</code></pre>
+  </article>
+  <article class="move" id="highlight">
+    <header><span class="num">04</span><div><h2>Highlight</h2><p>The orange slice crosses a form that holds still.</p></div></header>
+    <div class="film"><canvas data-film="highlight" role="img" aria-label="Highlight: The orange slice crosses a form that holds still."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Pointing at one form while a line of text explains it.</dd></div><div><dt>Rule</dt><dd>Only on a still form. A form that turns or changes carries no orange.</dd></div><div><dt>Budget</dt><dd>Rare. Orange means look here.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: shape(&#x27;cube&#x27;, {scan: true, at: [0.7, 0.5]})}]</code></pre>
+  </article>
+  <article class="move" id="scan">
+    <header><span class="num">05</span><div><h2>Scan</h2><p>One orange line crosses the frame and leaves the next scene behind it.</p></div></header>
+    <div class="film"><canvas data-film="scan" role="img" aria-label="Scan: One orange line crosses the frame and leaves the next scene behind it."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>A change of chapter, when the next scene is not made of the last one.</dd></div><div><dt>Rule</dt><dd>Never two in a row, and never while something else is orange.</dd></div><div><dt>Budget</dt><dd>About one every 20 seconds at most. lint() counts them.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: texture(&#x27;tide&#x27;)}, {t: 4.5, to: texture(&#x27;cloud&#x27;), dur: 1.1, how: &#x27;scan&#x27;}]</code></pre>
+  </article>
+  <article class="move" id="words">
+    <header><span class="num">06</span><div><h2>Words in dots</h2><p>One big word, set in the grid itself.</p></div></header>
+    <div class="film"><canvas data-film="words" role="img" aria-label="Words in dots: One big word, set in the grid itself."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>The one word a chapter is about.</dd></div><div><dt>Rule</dt><dd>Up to seven letters. Between two words use &#x27;clear&#x27;, so they never mix.</dd></div><div><dt>Budget</dt><dd>One word per chapter, never a sentence.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: texture(&#x27;cloud&#x27;)}, {t: 1.3, to: word(&#x27;dots&#x27;), dur: 1, how: &#x27;swell&#x27;},
+       {t: 4.1, to: word(&#x27;become&#x27;), dur: 1, how: &#x27;clear&#x27;}]</code></pre>
+  </article>
+  <article class="move" id="room">
+    <header><span class="num">07</span><div><h2>Make room</h2><p>A square clearing opens, then the line arrives. The line leaves, then the clearing closes.</p></div></header>
+    <div class="film"><canvas data-film="room" role="img" aria-label="Make room: A square clearing opens, then the line arrives. The line leaves, then the clearing closes."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Any real type over a texture or a wall.</dd></div><div><dt>Rule</dt><dd>Text never sits on dots, and never on a gradient.</dd></div><div><dt>Budget</dt><dd>Always. room() works the square out from the lines.</dd></div></dl>
+    <pre><code>const lines = [headline(&#x27;Dots make room.&#x27;, 132, 506, 2.1, 7.4), caption(&#x27;…&#x27;, 132, 556, 3.0, 7.4)];
+const film = {cues: [{t: 0, to: texture(&#x27;tide&#x27;)}], room: [room(lines)], text: lines};</code></pre>
+  </article>
+  <article class="move" id="type">
+    <header><span class="num">08</span><div><h2>Type</h2><p>Three ways in, one way out.</p></div></header>
+    <div class="film"><canvas data-film="type" role="img" aria-label="Type: Three ways in, one way out."></canvas></div>
+    <dl class="facts"><div><dt>Headline</dt><dd>Rises out of a mask in 0.6 s. Once per scene.</dd></div><div><dt>Punchline and caption</dt><dd>Word by word, 80 ms apart. Captions fade up.</dd></div><div><dt>Label</dt><dd>Decodes left to right. Everything leaves together in 0.25 s.</dd></div></dl>
+    <pre><code>text: [label(&#x27;02 / TYPE&#x27;, 120, 360, 0.5, 8.8), headline(&#x27;One family.&#x27;, 120, 480, 1.1, 8.8),
+       punch(&#x27;Three ways in. One way out.&#x27;, 120, 580, 2.3, 8.8), caption(&#x27;…&#x27;, 120, 650, 3.9, 8.8)]</code></pre>
+  </article>
+  <article class="move" id="develop">
+    <header><span class="num">09</span><div><h2>Develop</h2><p>A real screen arrives as dots, then the real pixels come through.</p></div></header>
+    <div class="film"><canvas data-film="develop" role="img" aria-label="Develop: A real screen arrives as dots, then the real pixels come through."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Your real work: a site, an app, a theme, a photo.</dd></div><div><dt>Rule</dt><dd>One screen at a time. Never a row of them one after another.</dd></div><div><dt>Budget</dt><dd>Each real screen once; after that it can act.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: empty()}, {t: 0.8, to: picture(img, rect), dur: 1.2, how: &#x27;swell&#x27;}],
+over: (ctx, T) =&gt; develop(ctx, img, rect, T, 3.8, 5.2, 9.2)</code></pre>
+  </article>
+  <article class="move" id="compare">
+    <header><span class="num">10</span><div><h2>Compare</h2><p>One orange line between two real screens. It stops halfway, then finishes.</p></div></header>
+    <div class="film"><canvas data-film="compare" role="img" aria-label="Compare: One orange line between two real screens. It stops halfway, then finishes."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Before and after, dark and light, one theme against another.</dd></div><div><dt>Rule</dt><dd>Both screens are real and the same size.</dd></div><div><dt>Budget</dt><dd>One comparison per film.</dd></div></dl>
+    <pre><code>over: (ctx, T) =&gt; reveal(ctx, after, rect, p(T), 1, before)</code></pre>
+  </article>
+  <article class="move" id="magnet">
+    <header><span class="num">11</span><div><h2>Magnet</h2><p>The pointer pushes the dots aside as it passes. A click sends one ring.</p></div></header>
+    <div class="film"><canvas data-film="magnet" role="img" aria-label="Magnet: The pointer pushes the dots aside as it passes. A click sends one ring."></canvas></div>
+    <div class="pick" data-state="magnet"><span class="mcc-label">Push</span><button type="button" data-value="soft">Soft</button><button type="button" data-value="strong">Strong</button><button type="button" data-value="wake">Wake</button></div><div class="pick" data-state="pointer"><span class="mcc-label">Pointer</span><button type="button" data-value="arrow">Arrow</button><button type="button" data-value="block">Block arrow</button><button type="button" data-value="square">White square</button></div><dl class="facts"><div><dt>Use it for</dt><dd>Any real action on screen: a press, a choice, a save.</dd></div><div><dt>Rule</dt><dd>A coarse grid (24 px): fewer, bigger dots. It is the one move where dots leave their place.</dd></div><div><dt>Budget</dt><dd>One ring per click, and one sound: the click.</dd></div></dl>
+    <pre><code>const m = magnet(track([[0, 380, 880], [2.6, 1344, 588]]), [{t: 3, x: 1344, y: 588}]);
+const film = {cell: 24, cues: [{t: 0, to: m}], warp: m.warp,
+  over: (ctx, T) =&gt; pointer(ctx, ...path(T), &#x27;arrow&#x27;)};</code></pre>
+  </article>
+  <article class="move" id="count">
+    <header><span class="num">12</span><div><h2>Count</h2><p>A number set in dots, counting up to its place.</p></div></header>
+    <div class="film"><canvas data-film="count" role="img" aria-label="Count: A number set in dots, counting up to its place."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>The one number a film is proud of.</dd></div><div><dt>Rule</dt><dd>Only a number the viewer has a reason to care about, with its unit beside it.</dd></div><div><dt>Budget</dt><dd>One or two per film.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: empty()}, {t: 0.5, to: count(14400, 1.0, 3.4, {size: 32}), dur: 0.5}]</code></pre>
+  </article>
+  <article class="move" id="chart">
+    <header><span class="num">13</span><div><h2>Chart</h2><p>Bars of dots that grow from a baseline. One is orange.</p></div></header>
+    <div class="film"><canvas data-film="chart" role="img" aria-label="Chart: Bars of dots that grow from a baseline. One is orange."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Showing where something stands: a rank, a trend, a climb.</dd></div><div><dt>Rule</dt><dd>The orange bar is the point of the chart. Labels are real type.</dd></div><div><dt>Budget</dt><dd>One chart, up to about ten bars.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: empty()}, {t: 0.6, to: bars([0.3, 0.42, 0.38, 0.58, 0.55, 0.78, 1], {t: 1, mark: 6}), dur: 0.2}]</code></pre>
+  </article>
+  <article class="move" id="terminal">
+    <header><span class="num">14</span><div><h2>Terminal</h2><p>A command typed out over a slow cloud of dots. The caret is the orange square.</p></div></header>
+    <div class="film"><canvas data-film="terminal" role="img" aria-label="Terminal: A command typed out over a slow cloud of dots. The caret is the orange square."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>Developer tools, releases, anything that starts with a command.</dd></div><div><dt>Rule</dt><dd>Real commands and real output only. The text here is a sample.</dd></div><div><dt>Budget</dt><dd>Three to five lines. Never on an end card.</dd></div></dl>
+    <pre><code>cues: [{t: 0, to: texture(&#x27;cloud&#x27;, {gain: 0.75, speed: 2.5})}], room: [windowRect],
+over: (ctx, T) =&gt; terminal(ctx, T, {rect, in: 0.5, out: 9.2, lines: [{t: 1.2, s: &#x27;$ npm run check&#x27;, type: 1.3}, …]})</code></pre>
+  </article>
+  <article class="move" id="wall">
+    <header><span class="num">15</span><div><h2>Wall</h2><p>The frame full of quiet characters, with one line in a clearing.</p></div></header>
+    <div class="film"><canvas data-film="wall" role="img" aria-label="Wall: The frame full of quiet characters, with one line in a clearing."></canvas></div>
+    <dl class="facts"><div><dt>Use it for</dt><dd>A statement or a quote.</dd></div><div><dt>Rule</dt><dd>The characters barely change. The line sits in the standard clearing.</dd></div><div><dt>Budget</dt><dd>Once per film.</dd></div></dl>
+    <pre><code>const said = [headline(&#x27;Constraints are beautiful.&#x27;, 960, 562, 2.6, 8.0, {align: &#x27;center&#x27;})];
+const film = {cues: [{t: 0, to: empty()}], under: wall(), room: [room(said)], text: said};</code></pre>
+  </article>
+  <article class="move" id="ground">
+    <header><span class="num">16</span><div><h2>Ground</h2><p>The place a film starts from and returns to. Here as the end card.</p></div></header>
+    <div class="film"><canvas data-film="ground" role="img" aria-label="Ground: The place a film starts from and returns to. Here as the end card."></canvas></div>
+    <div class="pick" data-state="ground"><span class="mcc-label">Orange</span><button type="button" data-value="none">None</button><button type="button" data-value="dots">A few dots</button></div><dl class="facts"><div><dt>Use it for</dt><dd>The opening, the end card, and quiet moments behind one line.</dd></div><div><dt>Rule</dt><dd>Ink only. A few orange dots now and then are fine; the orange row is for when the row means something.</dd></div><div><dt>Budget</dt><dd>Twice a film at most. It is the only thing with perspective.</dd></div></dl>
+    <pre><code>const film = {cues: [{t: 0, to: empty()}], under: ground({horizon: 0.5}),
+  over: (ctx, T) =&gt; wordmark(ctx, T, film, {text: &#x27;mikelon&#x27;, x, y: 320, size: 150, pop: 0.8, out: 12.8})};</code></pre>
+  </article>
+
+<footer>Each scene on this page is in <code>examples/video-scenes.js</code>. When to use which move, and how a whole film is planned, is in the miguel-video skill.</footer>
+</main>
+
+<script type="module">
+import {play, fonts, lint} from '../film.js';
+import {scenes, state} from './video-scenes.js';
+
+await fonts();
+const load = async name => { const image = new Image(); image.src = `${name}.png`; await image.decode(); return image; };
+const img = {system: await load('system'), dark: await load('dark'), light: await load('light')};
+const S = scenes(img), players = {};
+for (const canvas of document.querySelectorAll('canvas[data-film]')) players[canvas.dataset.film] = play(canvas, S[canvas.dataset.film]);
+for (const row of document.querySelectorAll('.pick')) for (const button of row.querySelectorAll('button')) {
+  const key = row.dataset.state;
+  button.setAttribute('aria-pressed', state[key] === button.dataset.value);
+  button.onclick = () => { state[key] = button.dataset.value; row.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', other === button)); };
+}
+window.__players = players; window.__state = state; window.__lint = Object.fromEntries(Object.entries(S).map(([key, film]) => [key, lint(film)])); window.__ready = true;
+</script>
+</body>
+</html>

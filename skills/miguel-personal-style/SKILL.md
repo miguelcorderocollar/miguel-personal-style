@@ -38,6 +38,8 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 | Offline image treatment | `scripts/preprocess_shader.py`, requires Python and Pillow |
 | Display-size image filtering | `assets/image-rendering.js`, [before/after example](assets/examples/moire-filter.html) |
 | Still layouts and reference board | `assets/examples/preview.html`, `assets/examples/overview.html` |
+| Films and video: moves on the fixed grid, text roles, the pointer, the wordmark | `assets/film.js` and [the moves, live](assets/examples/video.html) (`assets/examples/video-scenes.js`); [references/usage.md](references/usage.md#make-a-film). Plan the film with the companion `miguel-video` skill |
+| Wallpapers from the dot textures | `assets/examples/wallpaper.html` |
 | Forms, ground, textures, marks and motion rules, live | `assets/examples/design-system.html` (Graphics, In use and Motion tabs), drawn by `assets/dots.js` |
 | Preview capture | `scripts/capture-previews.mjs`, `scripts/capture-showcase.mjs`, requires Node.js, Playwright and Chromium |
 | Attribution and reference-only material | [references/source-record.md](references/source-record.md), `references/source-snapshot.json`, `assets/references/` |

@@ -89,7 +89,7 @@ The demo has a dependency-free static build for Vercel. Run `npm run build` to g
 
 ## Use with an agent
 
-The complete installable bundle is [`skills/miguel-personal-style/`](skills/miguel-personal-style/). Its `SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification), with focused references, runnable helpers and reusable assets. Copy that entire folder into your agent's skills location, or point the agent directly at its `SKILL.md`.
+The complete installable bundle is [`skills/miguel-personal-style/`](skills/miguel-personal-style/). A companion skill, [`skills/miguel-video/`](skills/miguel-video/SKILL.md), turns the identity into films: a method for planning them, the moves to build them from (`assets/film.js`), a starter project and the lessons from earlier films. Its `SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification), with focused references, runnable helpers and reusable assets. Copy that entire folder into your agent's skills location, or point the agent directly at its `SKILL.md`.
 
 The Skills CLI handles agent-specific locations. For Codex, its current defaults are `.agents/skills/` in a project and `~/.agents/skills/` globally. The Skills CLI discovers the nested bundle automatically; the rest of this repository is for people browsing and maintaining the kit.
 
@@ -140,6 +140,7 @@ Without a bundler, load the same files from a CDN at a fixed version:
 | `miguel-personal-style/element` | `<mcc-dots>`: every dot graphic as one tag. Works in plain HTML, React 19, Astro, Svelte and Vue |
 | `miguel-personal-style/dots` | The engine behind it, for drawing on your own canvas |
 | `miguel-personal-style/motion` | `createMotion()`: dialogs, popovers, toasts, undo, hold-to-confirm |
+| `miguel-personal-style/film` | Films on the same grid: a film is data, and every frame depends only on its time. [See the moves](skills/miguel-personal-style/assets/examples/video.html) |
 | `miguel-personal-style/tokens.json` | The same values as data, for canvas, video or native apps |
 
 Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/miguel-personal-style/assets/examples/component-starter.html) and the [element page](skills/miguel-personal-style/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.

@@ -29,6 +29,8 @@ jobs:
         run: npm run check
       - name: The dots element
         run: node skills/miguel-personal-style/scripts/verify-element.mjs
+      - name: Films
+        run: node skills/miguel-personal-style/scripts/verify-film.mjs
       - name: UI motion
         run: node skills/miguel-personal-style/scripts/verify-motion.mjs
       - name: Showcase layouts and reduced motion

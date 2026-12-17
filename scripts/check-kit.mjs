@@ -58,7 +58,7 @@ check('index.css imports', () => {
 
 // Declarations ↔ JavaScript.
 const exported = file => new Set([...read(file).matchAll(/^export (?:async )?(?:function|const|class|let) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
-for (const name of ['dots', 'dots-element', 'motion']) check(`${name}.d.ts`, () => {
+for (const name of ['dots', 'dots-element', 'motion', 'film']) check(`${name}.d.ts`, () => {
   const js = exported(`skills/miguel-personal-style/assets/${name}.js`);
   const dts = new Set([...read(`skills/miguel-personal-style/assets/${name}.d.ts`).matchAll(/^export (?:declare )?(?:function|const|class) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
   assert.deepEqual([...dts].sort(), [...js].sort());

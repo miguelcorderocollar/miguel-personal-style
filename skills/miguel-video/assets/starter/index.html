@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Film</title>
+<style>
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-Medium.ttf") format("truetype");font-weight:500}
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-SemiBold.ttf") format("truetype");font-weight:600}
+  @font-face{font-family:"JetBrains Mono";src:url("kit/fonts/JetBrainsMono-ExtraBold.ttf") format("truetype");font-weight:800}
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="film"></canvas>
+<script type="module">
+// The render page: the renderer calls window.seek(t) for every frame. Nothing here runs on a clock.
+import {expose, fonts} from './kit/film.js';
+import {film, FILM} from './film.js';
+window.FILM = FILM;
+window.__ready = (async () => { await fonts(); expose(document.getElementById('film'), await film()); })();
+</script>
+</body>
+</html>

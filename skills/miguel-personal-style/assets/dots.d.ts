@@ -18,6 +18,8 @@ export interface DotsHandle {
   refresh(): void;
   /** One frame as an SVG string with a transparent background. Not on the ground. */
   svg?(t?: number): string;
+  /** Ground only: paints the frame for second t. */
+  draw?(t?: number): void;
   /** Ground only: change settings while it runs. */
   set?(next: Partial<GroundOptions>): void;
 }
@@ -74,8 +76,10 @@ export interface MarkOptions extends CommonOptions { glyph?: Glyph; orange?: boo
 export interface GroundOptions {
   preset?: GroundPreset;
   step: number; dot: number; height: number; scale: number; speed: number; wander: number;
-  camera: number; horizon: number; shade: 'light' | 'height' | 'distance'; solid: boolean; accent: 'scan' | 'none';
+  camera: number; horizon: number; shade: 'light' | 'height' | 'distance'; solid: boolean; accent: 'scan' | 'dots' | 'none';
   animate?: boolean; still?: number;
+  /** Draw only when asked, at exactly this size; the handle's draw(t) paints second t. For films and still exports. */
+  frame?: [number, number];
 }
 
 export function create(canvas: HTMLCanvasElement, spec?: DotsSpec, scope?: Element): DotsHandle;
