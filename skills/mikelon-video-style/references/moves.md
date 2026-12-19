@@ -16,6 +16,10 @@ Two things are allowed to break the rule, and only these: the ground (it has per
 - **Orange is rare.** The square, a scan now and then, one bar of a chart, the caret of a terminal. Never text. If the orange line is on screen, nothing else is orange. Miguel: "you are overusing it in general."
 - **Out, change, settle, in.** Text leaves, the grid changes, the grid settles, new text arrives. Text never moves while the grid is changing.
 - **There is always time to read.** A headline needs about 2.5 s or more on screen, a caption 1.5 s or more. `lint(film)` checks every line.
+- **Never speed up to fit.** If the words, the reading time and the move do not fit the bar, cut a word or a line; do not make it faster. Nothing rushes in at the end of a scene to make a cut. Miguel: "that happens a lot with AI videos, people don't have enough time to read the text and the timing is not right."
+- **The moves are examples, not the film.** A film strung together from this list is "too close to the guidelines… surprise me". Invent set pieces for each film, inside the identity: black, ink, one orange, calm enough to follow.
+- **A thing that travels moves like a thing.** It waits until the words it belongs to have been read. The trip lasts as long as its distance asks (about 0.6 s for a short hop, up to 1.5 s across the frame). It starts and stops gently, on a shallow arc. A straight, fast, constant-speed jump reads as "automatic, not natural".
+- **A set piece happens once.** A pulse through the dots was welcome the first time and "too much" by the third. The same goes for anything striking: do not bring it back at the end.
 - **Text sits in a room.** A square clearing opens first, then the line arrives; the line leaves, then the clearing closes. Never text straight on dots, and never a gradient under it.
 - **Black always.** White only shows inside a real screen that has developed.
 - **Do not overdo a move.** One develop at a time, never a row of screens one after another. One scan, never two in a row.
