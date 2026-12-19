@@ -24,6 +24,7 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 - Keep square corners, thin rules, aligned rows and tabular numbers. Let the information determine the composition.
 - Use the fixed-grid monochrome photographic treatment from `assets/shader-recipe.json`. Procedural dot shapes in the showcase are graphic studies, not photographic shader outputs.
 - Use direct copy. Label demonstration numbers and sample headlines. Never invent a quotation or attribution.
+- Cut copy that adds nothing. Before keeping a kicker, tagline, section note, caption or footnote, ask what the reader loses without it. If the answer is nothing, remove it. See the copy rule in the style guide.
 
 ## Resources
 

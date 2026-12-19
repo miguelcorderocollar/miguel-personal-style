@@ -13,7 +13,19 @@ Constraints are beautiful. These eight ideas are Miguel's own words for why the 
 - **Black first, quiet motion.** Black paper is kinder to the eyes over long hours, with white kept for the occasional pause. Motion stays subtle: alive, never loud.
 - **Simple enough to travel.** Because it’s simple, it goes anywhere: this site, slides, covers, video and my Omarchy desktop theme. Same type, same dots, same orange.
 
-Keep: black paper first; orange marks one thing; one family in three weights; square corners and thin rules; honest content, with sample copy and illustrative data labelled. Leave out: glow, glass, neon and glitch; rounded cards and soft shadows; orange as a wash; a second typeface; motion on what people read.
+Keep: black paper first; orange marks one thing; one family in three weights; square corners and thin rules; honest content, with sample copy and illustrative data labelled. Leave out: copy that adds nothing (see Copy below); glow, glass, neon and glitch; rounded cards and soft shadows; orange as a wash; a second typeface; motion on what people read.
+
+## Copy
+
+Every line must add value. A page should be calm: one thing at a time, with the graphic or the component doing the talking.
+
+- Keep a line only if it is a rule, a specification, a use or a label the reader needs. "Illustrative values", "200ms / scale .95" and "Behind a title" stay.
+- Remove lines that describe what is already visible, introduce a section or sound nice without saying anything. Lines removed from the showcase for this reason: "A visual field guide", "A working kit for the things I make", "Personal identity · working edition", "Hard edges. A visible focus ring. An accent with a job.", "A dialog holds the focus and gives it back. A toast confirms and leaves.", and a closing quote with a signature.
+- Do not repeat. A point made once does not need a summary or a closing line. The Keep and Leave out list above is guidance for whoever builds, so it lives in this guide and not under the philosophy on the page.
+- Anything set large must mean something to Miguel. Ask him to choose it; do not write a tagline for him.
+- Do not credit the tooling on the page ("drawn by dots.js").
+- The philosophy text is Miguel's own and stays verbatim. This rule applies to everything around it.
+- When one screen holds many items, show one at a time from a list, as the Components and Graphics tabs do.
 
 ## Approved theme roles
 

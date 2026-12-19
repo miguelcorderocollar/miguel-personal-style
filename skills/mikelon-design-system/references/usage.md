@@ -31,7 +31,7 @@ The examples work offline after their dependencies are available. Serve this ski
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/assets/examples/design-system.html`. Use `#components`, `#assets` or `#motion` to open a particular tab. The smaller starting page is at `http://127.0.0.1:8000/assets/examples/component-starter.html`.
+Open `http://127.0.0.1:8000/assets/examples/design-system.html`. Use `#components`, `#assets` or `#motion` to open a particular tab. Components and Graphics show one entry at a time, chosen from the list on the left; `#components/loader` or `#assets/ground` opens an entry directly. The smaller starting page is at `http://127.0.0.1:8000/assets/examples/component-starter.html`.
 
 ## Reuse components
 

@@ -19,7 +19,7 @@ const share=`  <link rel="canonical" href="${site}/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${site}/">
   <meta property="og:title" content="Miguel Cordero Collar / Design system">
-  <meta property="og:description" content="Small details. Distinct character. Type, colour, components and everything drawn in dots.">
+  <meta property="og:description" content="Constraints are beautiful. Type, colour, components and everything drawn in dots.">
   <meta property="og:image" content="${site}/assets/examples/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">

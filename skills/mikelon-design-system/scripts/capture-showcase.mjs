@@ -43,9 +43,8 @@ try {
   fs.mkdirSync(output, {recursive:true});
   await page.screenshot({path:path.join(output, 'showcase.png')});
   await page.locator('#tab-components').click();
-  await page.locator('#pixel-loaders').scrollIntoViewIfNeeded();
-  // Keep the loader headings below the sticky tabs in the captured frame.
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('pixel-loaders').getBoundingClientRect().top + window.scrollY - 90));
+  // Components shows one entry at a time; open the loader.
+  await page.evaluate(() => selectTab('components/loader'));
   await page.screenshot({path:path.join(output, 'components-dark.png')});
   await page.locator('#theme-toggle').click();
   await page.screenshot({path:path.join(output, 'components-light.png')});

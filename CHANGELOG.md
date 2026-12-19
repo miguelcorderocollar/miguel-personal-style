@@ -2,6 +2,12 @@
 
 The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
 
+## Unreleased
+
+### Changed
+- **The showcase is calmer.** Components and Graphics list their items in a sidebar and show one at a time; `#components/loader` or `#assets/ground` opens an entry directly. The hero reads "Constraints are beautiful." and most notes, captions and footnotes are gone. No class, token or function changed.
+- The style guide has a Copy rule: every line must add value.
+
 ## 2.0.0 (2026-12-18)
 
 Films on the same grid as the graphics, and new names for the two skills.
