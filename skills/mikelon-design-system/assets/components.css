@@ -114,7 +114,8 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-thumb::after{content:"";position:absolute;right:var(--mcc-space-2);bottom:var(--mcc-space-2);box-sizing:border-box;width:28px;height:28px;border:1px solid var(--mcc-ink);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,var(--mcc-paper)}
 .mcc-thumb:hover{border-color:var(--mcc-ink)}.mcc-thumb:hover::after{color:#000;border-color:var(--mcc-accent);background-color:var(--mcc-accent)}
 .mcc-thumb:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
-.mcc-dialog--image{max-width:960px;max-height:90dvh;padding:0;overflow:auto}
+/* --mcc-image-ratio (width / height) lets a tall picture fit the screen without scrolling. */
+.mcc-dialog--image{width:min(100% - 40px,max(320px,68dvh*var(--mcc-image-ratio,3)));max-width:960px;max-height:90dvh;padding:0;overflow:auto}
 .mcc-dialog--image img{display:block;width:100%;height:auto;margin:0;border-bottom:1px solid var(--mcc-rule)}
 .mcc-dialog--image .mcc-dialog-close{position:absolute;top:var(--mcc-space-3);right:var(--mcc-space-3)}
 .mcc-dialog-details{padding:var(--mcc-space-5)}.mcc-dialog-details .mcc-dialog-title{margin:0 0 var(--mcc-space-2)}.mcc-dialog-details .mcc-dialog-text{max-width:64ch;margin:0}
