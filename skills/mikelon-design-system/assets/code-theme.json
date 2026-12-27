@@ -1,0 +1,14 @@
+{
+  "name": "mcc",
+  "type": "dark",
+  "colors": {
+    "editor.foreground": "var(--mcc-ink)",
+    "editor.background": "var(--mcc-surface)"
+  },
+  "settings": [
+    {"settings": {"foreground": "var(--mcc-ink)", "background": "var(--mcc-surface)"}},
+    {"scope": ["comment", "punctuation.definition.comment"], "settings": {"foreground": "var(--mcc-muted)"}},
+    {"scope": ["keyword", "storage", "entity.name.tag", "support.type.property-name.json"], "settings": {"fontStyle": "bold"}},
+    {"scope": ["keyword.operator", "punctuation"], "settings": {"fontStyle": ""}}
+  ]
+}
