@@ -5,7 +5,7 @@ The kit follows [semantic versioning](https://semver.org/). The public surface i
 ## 2.1.0 (2026-12-27)
 
 ### Added
-- `.mcc-code`: a code block with a title bar, a Copy button, sideways scrolling and one marked line. Highlighting uses grey and weight, so orange stays free for the mark.
+- `.mcc-code`: a code block with sideways scrolling, one marked line, and an optional title and Copy button. Highlighting uses grey and weight, so orange stays free for the mark.
 - `code-theme.json` (entry point `miguel-personal-style/code-theme.json`): the same highlighting as a Shiki theme, for sites that build their code blocks from Markdown. It follows the paper by itself.
 
 ### Changed

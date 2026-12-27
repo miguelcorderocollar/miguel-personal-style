@@ -126,6 +126,7 @@
     .entry-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mcc-space-5); padding-bottom: var(--mcc-space-4); margin-bottom: var(--mcc-space-7); border-bottom: 1px solid var(--mcc-ink); }
     .entry-head h2 { margin: 0; font-size: var(--mcc-size-h1); font-weight: 800; letter-spacing: var(--mcc-tracking-tight); line-height: var(--mcc-leading-tight); }
     .entry-body { max-width: 600px; }
+    .entry-body > .mcc-code + .mcc-code { margin-top: var(--mcc-space-5); }
     .entry-body--wide { max-width: 820px; }
     .kit-tag { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--mcc-space-1); font-size: var(--mcc-size-label); }
     .kit-tag code { padding: 1px var(--mcc-space-2); border: 1px solid var(--mcc-rule); font: inherit; white-space: nowrap; }
@@ -428,7 +429,10 @@
 <span class="mcc-code-comment">// one canvas, one shape</span>
 <span class="mcc-code-keyword">const</span> canvas = document.querySelector('canvas');
 <mark class="mcc-code-mark">canvas.dataset.mccDots = 'sphere';</mark>
-mount();</code></pre></figure></div></section>
+mount();</code></pre></figure>
+            <figure class="mcc-code"><pre tabindex="0" aria-label="Install command"><code id="code-command">npm install github:miguelcorderocollar/miguel-personal-style#v2.1.0</code></pre><button class="mcc-button mcc-button--outline mcc-button--small" id="copy-code-command" type="button">Copy</button></figure>
+            <figure class="mcc-code"><pre tabindex="0" aria-label="Accent tokens"><code><span class="mcc-code-comment">/* one accent for each paper */</span>
+--mcc-accent: #ff8561;</code></pre></figure></div></section>
           <section class="entry" data-entry="disclosure" data-group="Reading &amp; content" data-name="Disclosure" hidden><header class="entry-head"><h2>Disclosure</h2><span class="kit-tag"><code>.mcc-disclosure</code></span></header><div class="entry-body"><details class="mcc-disclosure"><summary>When should the orange appear?</summary><p>On the selected item, a chart point or a short annotation.</p></details><details class="mcc-disclosure"><summary>How are photos treated?</summary><p>As dots on the same fixed grid. Text and charts stay crisp.</p></details></div></section>
           <section class="entry" data-entry="rules" data-group="Reading &amp; content" data-name="Rules" hidden><header class="entry-head"><h2>Rules</h2><span class="kit-tag"><code>.mcc-rule</code></span></header><div class="entry-body"><div class="divider-demo"><div><hr class="mcc-rule mcc-rule--strong"><span>2px / structure</span></div><div><hr class="mcc-rule mcc-rule--thin"><span>1px / inside a component</span></div><div><hr class="mcc-rule mcc-rule--double"><span>Double / a major division</span></div></div></div></section>
           <section class="entry" id="pixel-loaders" data-entry="loader" data-group="Feedback &amp; waiting" data-name="Loader" hidden><header class="entry-head"><h2>Loader</h2><span class="kit-tag"><code>.mcc-loader</code></span></header><div class="entry-body"><div class="loader-stage"><span class="mcc-loader" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -631,6 +635,7 @@ mount();</code></pre></figure></div></section>
     $('#theme-toggle').addEventListener('click', () => setTheme(state.theme === 'light' ? 'dark' : 'light'));
     $('#copy-install').addEventListener('click', () => copy($('#install-command').textContent, 'Install command copied.', $('#copy-install-label')));
     $('#copy-code').addEventListener('click', () => copy($('#code-example').textContent, 'Code copied.', $('#copy-code')));
+    $('#copy-code-command').addEventListener('click', () => copy($('#code-command').textContent, 'Command copied.', $('#copy-code-command')));
     $('#copy-palette').addEventListener('click', () => copy(Object.entries(palette()).map(([name, value]) => `--mikelon-${name}: ${value};`).join('\n'), `${state.theme === 'light' ? 'Light' : 'Dark'} palette copied.`, $('#copy-palette-label')));
     $$('[data-weight]').forEach(button => button.addEventListener('click', () => { $$('[data-weight]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); $('#type-preview').style.fontWeight = button.dataset.weight; }));
     $('#specimen-input').addEventListener('input', event => { $('#type-preview').textContent = event.target.value || 'A curious eye.\nA point of view.'; $('#type-preview').style.whiteSpace = 'pre-line'; });

@@ -142,11 +142,12 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-command{display:flex;align-items:center;gap:var(--mcc-space-3);width:max-content;max-width:100%;margin-top:var(--mcc-space-6);padding:var(--mcc-space-1) var(--mcc-space-1) var(--mcc-space-1) var(--mcc-space-4);border:1px solid var(--mcc-rule-strong);font-size:var(--mcc-size-small)}
 .mcc-command::before{content:"$";color:var(--mcc-muted)}
 .mcc-command code{flex:1;min-width:0;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Code block: several lines to read or copy. Grey and weight do the highlighting; orange is kept for the one marked line. */
+/* Code block: several lines to read or copy. Grey and weight do the highlighting; orange is kept for the one marked line. The title and the Copy button are both optional; without a title the button sits beside the code. */
 .mcc-code{--mcc-code-pad:var(--mcc-space-5);margin:0;border:1px solid var(--mcc-rule);background:var(--mcc-surface);font-size:var(--mcc-size-small)}
 .mcc-code-head{display:flex;align-items:center;justify-content:space-between;gap:var(--mcc-space-3);min-height:40px;margin:0;padding:0 var(--mcc-space-1) 0 var(--mcc-code-pad);border-bottom:1px solid var(--mcc-rule);font-size:var(--mcc-size-label);line-height:var(--mcc-leading-small);color:var(--mcc-muted)}
 .mcc-code-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mcc-code-head .mcc-button{flex:none}.mcc-code-head .mcc-button[hidden]{display:none}
+.mcc-code .mcc-button{flex:none}.mcc-code .mcc-button[hidden]{display:none}
+.mcc-code:has(>.mcc-button){display:flex;align-items:start}.mcc-code>pre{flex:1;min-width:0}.mcc-code>.mcc-button{margin:10px 10px 10px var(--mcc-space-1)}
 .mcc-code pre{margin:0;padding-block:var(--mcc-space-4);overflow-x:auto;font:inherit;line-height:1.75;tab-size:2;color:var(--mcc-ink)}
 .mcc-code pre:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
 .mcc-code pre code{display:block;box-sizing:border-box;width:max-content;min-width:100%;padding:0 var(--mcc-code-pad);border:0;background:none;font:inherit}
