@@ -90,6 +90,7 @@ Films so far:
 - **Too many different sounds felt random.** 29 sounds and 40 cues "sounds like random… not tasteful". Example complaints: an unexplained sound at 3 s and multiple clicks around 9 s. *(design system promo)*
 - **The same swoop on every chapter felt repetitive.** Let the music's downbeats carry chapter changes. *(design system promo)*
 - **"Music should be low volume in background"** while effects add depth. *(design system promo)*
+- **Under a narrator, start the music about 25 dB below the voice.** At 13 dB below, Miguel asked for it "much lower". Bake the level into the file: iPhones ignore a page's volume setting. *(Chile, dos películas)*
 - **Sound on meaningful actions only:** selection, expansion, result, comparison, save. The opening whoosh peak aligns with the main movement, not the first easing frame. *(Omatinta)*
 - **Check for vocals and speech.** Miguel supplied songs with vocals starting at about 29–37 s, so trim before them and verify where they start. Wrong song links happen, so confirm the exact track. *(mpv, Omatinta)*
 - **Credit the music,** either as a small credit at the opening or in the description. *(Omatinta)*
@@ -132,3 +133,22 @@ Two review rounds on a live proposal page turned the films into a fixed set of m
 - **A wall of characters must be calm.** The first was "too random, maybe changing too much", and its line needed the standard clearing.
 - **Words in dots, develop, compare, count, chart, terminal and the ground were liked as first shown.** Start from them.
 
+## From the design system promo, second cut (Dec 2026)
+
+The remake went through five rounds as a playable animatic (one page, the whole film with its music). What Miguel said:
+
+- **The approved moves in a row are not a film.** The first storyboard used only the catalogue: "too close to the guidelines… the guidelines are just examples to get excited… I know you can do much more cool shit." What worked was one idea carried through: a single orange pixel as the character of the film.
+- **Surprise stays tasteful.** A deliberately ugly, many-coloured opening to set up a cut to black: "it looks horrible". Off-brand is not acceptable even as contrast. The replacement was static in dots, in ink.
+- **Too fast is the usual fault.** Three typed questions and static rushing in within five seconds: "too fast… we should always make sure that we are not speeding up unnecessarily". Fixed by cutting a question, not by typing faster.
+- **How the pixel moves took the most rounds.** Stepping along the grid like a caret: "very very straight, no curve". Eased on an arc but quick: "jumping too fast… too automatic, not in a natural way". See the rule in `moves.md`.
+- **No edge around the orange.** A black margin drawn round the pixel to keep it clear of dots read as "some black border". Leave the cells under it empty instead.
+- **Music bars with something hopping on them:** "too much movement, you cannot even focus on what is happening". He kept the idea of calm, slow cloud: "the blobs are nice", without a circular edge and without a pulse.
+- **Game of Life fits the theme** ("it's about the theme of constraint"), but the first, simple pattern was "a bit boring". An eight-way mirrored seed that keeps changing was the direction.
+- **Words go beside a graphic, not on it.** A black box behind words over dots "is blocking the content behind". Headlines over a screenshot that has its own text: "confusing".
+- **Real screens: in a container, or drawn.** Full-frame screenshots were "repetitive"; his Omarchy desktop "people don't get it". Small drawings of website, terminal, slides, extension and video inside one container, with the pixel as the orange in each: "makes sense… I like what you did".
+- **Only copy that earns its place.** Boxes around each letter and "every character the same width": "weird artifact… we don't want unnecessary copy". But naming the typeface under the type scene was wanted.
+- **"Orange" may be set in orange.** His suggestion for the line "Orange, simply." It is the one exception to orange never being text.
+- **A weak closing line is worse than none.** "Decide once. Ship every time." as the last words: "a shitty line. Either we come up with a better line or we just put the name."
+- **Check the margins of every frame.** He noticed a caret too close to the edge of the frame: "layout should always be reviewed".
+- **Serve review pages without caching.** After an update the browser kept an old script beside the new page and Play did nothing. Use a server that sends `Cache-Control: no-store`.
+- **A thumbnail is the line and one picture, with one orange thing in it.** The first drafts kept a header (logo, address, rule) and showed orange three times under a line that said "one": rejected as bad layout. Drop the header and let the line's full stop or the picture carry the only orange.
