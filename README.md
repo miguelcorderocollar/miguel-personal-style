@@ -45,7 +45,7 @@ The interactive showcase brings the identity into working examples. Switch theme
 | --- | --- |
 | Idea | The philosophy: eight short ideas, each with a live demonstration, then what to keep and what to leave out |
 | Basics | Local fonts, colour tokens shown by their share of a page, typography, and black and white treatments |
-| Components | Twenty-one working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote, a code block and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
+| Components | Twenty-two working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote, a code block, an image popup and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
 | Graphics | Everything drawn by one dot engine: six forms, the ground, six textures, four marks and a photograph on the grid, with markup to copy and SVG export |
 | In use | Four live layouts (cover, slide, notebook page, chapter opener) and the exported stills |
 | Motion | The four motion rules as live demonstrations, two editorial moves and two slow pieces |
@@ -112,7 +112,7 @@ The kit is a package with no runtime dependencies and no build step: CSS for eve
 Install from GitHub with npm, pnpm or yarn:
 
 ```bash
-npm install github:miguelcorderocollar/miguel-personal-style#v2.1.0
+npm install github:miguelcorderocollar/miguel-personal-style#v2.2.0
 ```
 
 ```js
@@ -132,8 +132,8 @@ import {createMotion} from 'miguel-personal-style/motion';   // optional
 Without a bundler, load the same files from a CDN at a fixed version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.1.0/skills/mikelon-design-system/assets/index.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.1.0/skills/mikelon-design-system/assets/dots-element.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.2.0/skills/mikelon-design-system/assets/index.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.2.0/skills/mikelon-design-system/assets/dots-element.js"></script>
 ```
 
 | Entry point | What it is |

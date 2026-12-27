@@ -106,6 +106,20 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-dialog::backdrop{background:#0008}
 .mcc-dialog-title{margin:var(--mcc-space-4) 0 var(--mcc-space-3);font-size:var(--mcc-size-h2);font-weight:800;letter-spacing:var(--mcc-tracking-tight);line-height:var(--mcc-leading-snug)}
 .mcc-dialog-text{margin:0 0 var(--mcc-space-5);font-size:var(--mcc-size-small);color:var(--mcc-muted)}
+.mcc-dialog-close{flex:none;box-sizing:border-box;width:32px;height:32px;padding:0;border:1px solid var(--mcc-rule-strong);color:var(--mcc-ink);cursor:pointer;background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) center/12px 12px no-repeat,linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) center/12px 12px no-repeat,var(--mcc-paper)}
+.mcc-dialog-close:hover{border-color:var(--mcc-ink)}.mcc-dialog-close:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
+/* Image popup: a small picture that opens a large one with its details. The picture is a link to the large file, so it works without a script. */
+.mcc-thumb{position:relative;display:block;box-sizing:border-box;overflow:hidden;border:1px solid var(--mcc-rule);background:var(--mcc-surface);color:var(--mcc-ink);cursor:zoom-in}
+.mcc-thumb img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
+.mcc-thumb::after{content:"";position:absolute;right:var(--mcc-space-2);bottom:var(--mcc-space-2);box-sizing:border-box;width:28px;height:28px;border:1px solid var(--mcc-ink);background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,var(--mcc-paper)}
+.mcc-thumb:hover{border-color:var(--mcc-ink)}.mcc-thumb:hover::after{color:#000;border-color:var(--mcc-accent);background-color:var(--mcc-accent)}
+.mcc-thumb:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
+.mcc-dialog--image{max-width:960px;max-height:90dvh;padding:0;overflow:auto}
+.mcc-dialog--image img{display:block;width:100%;height:auto;margin:0;border-bottom:1px solid var(--mcc-rule)}
+.mcc-dialog--image .mcc-dialog-close{position:absolute;top:var(--mcc-space-3);right:var(--mcc-space-3)}
+.mcc-dialog-details{padding:var(--mcc-space-5)}.mcc-dialog-details .mcc-dialog-title{margin:0 0 var(--mcc-space-2)}.mcc-dialog-details .mcc-dialog-text{max-width:64ch;margin:0}
+.mcc-facts{display:flex;flex-wrap:wrap;gap:var(--mcc-space-3) var(--mcc-space-6);margin:var(--mcc-space-4) 0 0;padding-top:var(--mcc-space-3);border-top:1px solid var(--mcc-rule);font-size:var(--mcc-size-small)}
+.mcc-facts dt{font-size:var(--mcc-size-label);color:var(--mcc-muted)}.mcc-facts dd{margin:0;font-weight:600}
 .mcc-popover{box-sizing:border-box;padding:var(--mcc-space-4);background:var(--mcc-paper);color:var(--mcc-ink);border:1px solid var(--mcc-rule-strong)}
 .mcc-popover-title{margin:0 0 var(--mcc-space-2);font-size:var(--mcc-size-lead);font-weight:800;letter-spacing:var(--mcc-tracking-snug)}
 .mcc-popover-text{margin:0 0 var(--mcc-space-4);font-size:var(--mcc-size-label);color:var(--mcc-muted)}
