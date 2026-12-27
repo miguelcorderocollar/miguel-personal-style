@@ -4,7 +4,7 @@ All shell examples here run from the skill folder, the directory containing `SKI
 
 ## Install in another project
 
-Install a fixed version from GitHub (`npm install github:miguelcorderocollar/miguel-personal-style#v2.1.0`), then import `miguel-personal-style/css` once and `miguel-personal-style/element` where graphics appear. Without a bundler, link the same files from `https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.0.0/skills/mikelon-design-system/assets/`. Put `mcc-style` on the `<body>` or the app's root, and `mcc-light` beside it only for a deliberate white page. Pin the version and read `CHANGELOG.md` before moving to a new one. A project that cannot install packages copies `assets/` as a unit.
+Install a fixed version from GitHub (`npm install github:miguelcorderocollar/miguel-personal-style#v2.2.0`), then import `miguel-personal-style/css` once and `miguel-personal-style/element` where graphics appear. Without a bundler, link the same files from `https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.0.0/skills/mikelon-design-system/assets/`. Put `mcc-style` on the `<body>` or the app's root, and `mcc-light` beside it only for a deliberate white page. Pin the version and read `CHANGELOG.md` before moving to a new one. A project that cannot install packages copies `assets/` as a unit.
 
 ## Choose a starting point
 
@@ -82,7 +82,8 @@ These classes come from `components.css`. Fill means "press me"; the orange bar 
 | Collection rows | `<div class="mcc-rows">` with `<a class="mcc-row">` holding `mcc-row-index`, `mcc-row-title`, `mcc-row-meta` and `mcc-row-arrow`. Mark the current row with `aria-current="true"` |
 | Kicker | `<p class="mcc-kicker">Label</p>` above a headline. The orange square is drawn for you |
 | Panels and cards | `mcc-panel` for one ruled box; `mcc-panel-grid` around several so they share rules. Inside: `mcc-panel-head` (title left, index right), `mcc-card-title` and `mcc-card-foot` |
-| Dialog | `<dialog class="mcc-dialog">` with `mcc-dialog-title` and `mcc-dialog-text`; open it with `showModal()` |
+| Dialog | `<dialog class="mcc-dialog">` with `mcc-dialog-title` and `mcc-dialog-text`; open it with `showModal()`. `<button class="mcc-dialog-close" aria-label="Close">` draws the cross |
+| Image popup | A small picture, `<a class="mcc-thumb" href="large.webp" aria-haspopup="dialog" aria-label="Open the image: Title"><img …></a>`, that opens `<dialog class="mcc-dialog mcc-dialog--image">` holding the large `<img>`, then `<div class="mcc-dialog-details">` with a title, a text and optional facts in `<dl class="mcc-facts"><div><dt>Size</dt><dd>35 mm</dd></div></dl>`, then `mcc-dialog-close`. Give the thumbnail a width, and set `--mcc-image-ratio` (width / height) on the dialog so a tall picture fits the screen. Open it with `bindDialog()` or `showModal()` and prevent the link; without a script the link opens the file |
 | Popover | `<div class="mcc-popover" popover>` with `mcc-popover-title` and `mcc-popover-text` |
 | Toast | `<div class="mcc-toast" role="status">`. It is inverted (ink background) with an orange bar and no shadow; an empty toast is hidden |
 | Disclosure | `<details class="mcc-disclosure"><summary>Question</summary><p>Answer</p></details>`. The plus and minus are drawn for you |

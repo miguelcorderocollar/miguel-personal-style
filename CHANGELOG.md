@@ -2,6 +2,12 @@
 
 The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
 
+## 2.2.0 (2026-12-27)
+
+### Added
+- Image popup: `.mcc-thumb`, a small picture that opens `.mcc-dialog--image` with the large picture, a title, a text and optional facts (`.mcc-facts`). It is a link, so it still works without a script.
+- `.mcc-dialog-close`: a square close button for any dialog.
+
 ## 2.1.0 (2026-12-27)
 
 ### Added

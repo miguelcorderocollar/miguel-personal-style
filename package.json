@@ -1,6 +1,6 @@
 {
   "name": "miguel-personal-style",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Miguel Cordero Collar's personal design system: tokens, CSS components, a motion helper and dot graphics, with no runtime dependencies.",
   "license": "SEE LICENSE IN README.md",
   "type": "module",
