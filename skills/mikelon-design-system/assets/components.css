@@ -142,6 +142,17 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-command{display:flex;align-items:center;gap:var(--mcc-space-3);width:max-content;max-width:100%;margin-top:var(--mcc-space-6);padding:var(--mcc-space-1) var(--mcc-space-1) var(--mcc-space-1) var(--mcc-space-4);border:1px solid var(--mcc-rule-strong);font-size:var(--mcc-size-small)}
 .mcc-command::before{content:"$";color:var(--mcc-muted)}
 .mcc-command code{flex:1;min-width:0;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Code block: several lines to read or copy. Grey and weight do the highlighting; orange is kept for the one marked line. */
+.mcc-code{--mcc-code-pad:var(--mcc-space-5);margin:0;border:1px solid var(--mcc-rule);background:var(--mcc-surface);font-size:var(--mcc-size-small)}
+.mcc-code-head{display:flex;align-items:center;justify-content:space-between;gap:var(--mcc-space-3);min-height:40px;margin:0;padding:0 var(--mcc-space-1) 0 var(--mcc-code-pad);border-bottom:1px solid var(--mcc-rule);font-size:var(--mcc-size-label);line-height:var(--mcc-leading-small);color:var(--mcc-muted)}
+.mcc-code-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcc-code-head .mcc-button{flex:none}.mcc-code-head .mcc-button[hidden]{display:none}
+.mcc-code pre{margin:0;padding-block:var(--mcc-space-4);overflow-x:auto;font:inherit;line-height:1.75;tab-size:2;color:var(--mcc-ink)}
+.mcc-code pre:focus-visible{outline:var(--mcc-focus);outline-offset:var(--mcc-focus-offset)}
+.mcc-code pre code{display:block;box-sizing:border-box;width:max-content;min-width:100%;padding:0 var(--mcc-code-pad);border:0;background:none;font:inherit}
+.mcc-code-comment{color:var(--mcc-muted)}.mcc-code-keyword{font-weight:800}
+.mcc-code-mark{display:inline-block;box-sizing:border-box;min-width:calc(100% + 2*var(--mcc-code-pad));margin-inline:calc(-1*var(--mcc-code-pad));padding-inline:var(--mcc-code-pad);background:none;box-shadow:inset 3px 0 0 var(--mcc-accent);color:inherit;font-weight:600}
+@media(max-width:480px){.mcc-code{--mcc-code-pad:var(--mcc-space-4)}}
 @media(max-width:900px){.mcc-hero{gap:var(--mcc-space-5)}.mcc-hero-art{padding-left:var(--mcc-space-5)}.mcc-hero-art canvas,.mcc-hero-art img{width:200px;height:200px}}
 @media(max-width:700px){.mcc-hero{grid-template-columns:minmax(0,1fr);padding-block:var(--mcc-space-6)}.mcc-hero-art{display:none}}
 @media(max-width:480px){.mcc-hero h1{font-size:var(--mcc-size-h1)}}

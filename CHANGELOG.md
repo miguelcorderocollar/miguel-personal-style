@@ -2,7 +2,11 @@
 
 The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
 
-## Unreleased
+## 2.1.0 (2026-12-27)
+
+### Added
+- `.mcc-code`: a code block with a title bar, a Copy button, sideways scrolling and one marked line. Highlighting uses grey and weight, so orange stays free for the mark.
+- `code-theme.json` (entry point `miguel-personal-style/code-theme.json`): the same highlighting as a Shiki theme, for sites that build their code blocks from Markdown. It follows the paper by itself.
 
 ### Changed
 - **The showcase is calmer.** Components and Graphics list their items in a sidebar and show one at a time; `#components/loader` or `#assets/ground` opens an entry directly. The hero reads "Constraints are beautiful." and most notes, captions and footnotes are gone. No class, token or function changed.

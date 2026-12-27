@@ -1,6 +1,6 @@
 {
   "name": "miguel-personal-style",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Miguel Cordero Collar's personal design system: tokens, CSS components, a motion helper and dot graphics, with no runtime dependencies.",
   "license": "SEE LICENSE IN README.md",
   "type": "module",
@@ -35,6 +35,7 @@
       "default": "./skills/mikelon-design-system/assets/motion.js"
     },
     "./tokens.json": "./skills/mikelon-design-system/assets/tokens.json",
+    "./code-theme.json": "./skills/mikelon-design-system/assets/code-theme.json",
     "./mark.svg": "./skills/mikelon-design-system/assets/mark.svg",
     "./fonts/*": "./skills/mikelon-design-system/assets/fonts/*",
     "./package.json": "./package.json"
@@ -51,6 +52,7 @@
     "skills/mikelon-design-system/assets/*.js",
     "skills/mikelon-design-system/assets/*.d.ts",
     "skills/mikelon-design-system/assets/tokens.json",
+    "skills/mikelon-design-system/assets/code-theme.json",
     "skills/mikelon-design-system/assets/mark.svg",
     "skills/mikelon-design-system/assets/fonts/"
   ],
