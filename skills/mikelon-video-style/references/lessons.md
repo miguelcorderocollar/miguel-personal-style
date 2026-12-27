@@ -90,6 +90,7 @@ Films so far:
 - **Too many different sounds felt random.** 29 sounds and 40 cues "sounds like random… not tasteful". Example complaints: an unexplained sound at 3 s and multiple clicks around 9 s. *(design system promo)*
 - **The same swoop on every chapter felt repetitive.** Let the music's downbeats carry chapter changes. *(design system promo)*
 - **"Music should be low volume in background"** while effects add depth. *(design system promo)*
+- **Under a narrator, start the music about 25 dB below the voice.** At 13 dB below, Miguel asked for it "much lower". Bake the level into the file: iPhones ignore a page's volume setting. *(Chile, dos películas)*
 - **Sound on meaningful actions only:** selection, expansion, result, comparison, save. The opening whoosh peak aligns with the main movement, not the first easing frame. *(Omatinta)*
 - **Check for vocals and speech.** Miguel supplied songs with vocals starting at about 29–37 s, so trim before them and verify where they start. Wrong song links happen, so confirm the exact track. *(mpv, Omatinta)*
 - **Credit the music,** either as a small credit at the opening or in the description. *(Omatinta)*
@@ -150,4 +151,4 @@ The remake went through five rounds as a playable animatic (one page, the whole 
 - **A weak closing line is worse than none.** "Decide once. Ship every time." as the last words: "a shitty line. Either we come up with a better line or we just put the name."
 - **Check the margins of every frame.** He noticed a caret too close to the edge of the frame: "layout should always be reviewed".
 - **Serve review pages without caching.** After an update the browser kept an old script beside the new page and Play did nothing. Use a server that sends `Cache-Control: no-store`.
-
+- **A thumbnail is the line and one picture, with one orange thing in it.** The first drafts kept a header (logo, address, rule) and showed orange three times under a line that said "one": rejected as bad layout. Drop the header and let the line's full stop or the picture carry the only orange.
