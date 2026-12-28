@@ -1,6 +1,6 @@
 {
   "name": "miguel-personal-style",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Miguel Cordero Collar's personal design system: tokens, CSS components, a motion helper and dot graphics, with no runtime dependencies.",
   "license": "SEE LICENSE IN README.md",
   "type": "module",
@@ -26,6 +26,10 @@
       "types": "./skills/mikelon-design-system/assets/dots-element.d.ts",
       "default": "./skills/mikelon-design-system/assets/dots-element.js"
     },
+    "./player": {
+      "types": "./skills/mikelon-design-system/assets/player-element.d.ts",
+      "default": "./skills/mikelon-design-system/assets/player-element.js"
+    },
     "./film": {
       "types": "./skills/mikelon-design-system/assets/film.d.ts",
       "default": "./skills/mikelon-design-system/assets/film.js"
@@ -42,7 +46,8 @@
   },
   "sideEffects": [
     "*.css",
-    "./skills/mikelon-design-system/assets/dots-element.js"
+    "./skills/mikelon-design-system/assets/dots-element.js",
+    "./skills/mikelon-design-system/assets/player-element.js"
   ],
   "customElements": "custom-elements.json",
   "files": [
@@ -62,7 +67,7 @@
   "scripts": {
     "build": "node scripts/build-demo.mjs",
     "check": "node scripts/check-kit.mjs",
-    "test": "npm run check && node skills/mikelon-design-system/scripts/verify-element.mjs && node skills/mikelon-design-system/scripts/verify-film.mjs && node skills/mikelon-design-system/scripts/verify-motion.mjs && node skills/mikelon-design-system/scripts/capture-showcase.mjs --output work/ci-capture"
+    "test": "npm run check && node skills/mikelon-design-system/scripts/verify-element.mjs && node skills/mikelon-design-system/scripts/verify-player.mjs && node skills/mikelon-design-system/scripts/verify-film.mjs && node skills/mikelon-design-system/scripts/verify-motion.mjs && node skills/mikelon-design-system/scripts/capture-showcase.mjs --output work/ci-capture"
   },
   "devDependencies": {
     "playwright": "^1.62.1"

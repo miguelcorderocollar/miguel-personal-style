@@ -255,6 +255,108 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "skills/mikelon-design-system/assets/player-element.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MccPlayer",
+          "tagName": "mcc-player",
+          "customElement": true,
+          "description": "A simple music player: play, title, time and the track's loudness in dots as the seek bar. Styled by components.css.",
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Any audio URL the browser can stream. Without it the controls are off."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title."
+            },
+            {
+              "name": "by",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line under the title, such as the artist."
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Length in seconds. Without it the length is read from the file."
+            },
+            {
+              "name": "levels",
+              "type": {
+                "text": "string"
+              },
+              "description": "Loudness from 0 to 1, evenly spaced and separated by spaces. About 120 values."
+            },
+            {
+              "name": "note",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line below the player, shown until something plays."
+            },
+            {
+              "name": "lanes-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Always show one row per lane, without the button."
+            },
+            {
+              "name": "lanes-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the button that shows the lanes. Songs by default."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "lanes",
+              "type": {
+                "text": "PlayerLane[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "notes",
+              "type": {
+                "text": "PlayerNote[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "currentTime",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "play"
+            },
+            {
+              "kind": "method",
+              "name": "pause"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

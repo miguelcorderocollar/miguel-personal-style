@@ -430,10 +430,11 @@
 <span class="mcc-code-keyword">const</span> canvas = document.querySelector('canvas');
 <mark class="mcc-code-mark">canvas.dataset.mccDots = 'sphere';</mark>
 mount();</code></pre></figure>
-            <figure class="mcc-code"><pre tabindex="0" aria-label="Install command"><code id="code-command">npm install github:miguelcorderocollar/miguel-personal-style#v2.2.0</code></pre><button class="mcc-button mcc-button--outline mcc-button--small" id="copy-code-command" type="button">Copy</button></figure>
+            <figure class="mcc-code"><pre tabindex="0" aria-label="Install command"><code id="code-command">npm install github:miguelcorderocollar/miguel-personal-style#v2.3.0</code></pre><button class="mcc-button mcc-button--outline mcc-button--small" id="copy-code-command" type="button">Copy</button></figure>
             <figure class="mcc-code"><pre tabindex="0" aria-label="Accent tokens"><code><span class="mcc-code-comment">/* one accent for each paper */</span>
 --mcc-accent: #ff8561;</code></pre></figure></div></section>
           <section class="entry" data-entry="image" data-group="Reading &amp; content" data-name="Image popup" hidden><header class="entry-head"><h2>Image popup</h2><span class="kit-tag"><code>.mcc-thumb</code><code>.mcc-dialog--image</code></span></header><div class="entry-body"><a class="mcc-thumb" id="open-image" href="../references/site-mountains-halftone.png" aria-haspopup="dialog" aria-label="Open the image: Mountains" style="width:220px;aspect-ratio:1"><img src="../references/site-mountains-halftone.png" alt="Mountains drawn in dots."></a></div></section>
+          <section class="entry" data-entry="player" data-group="Reading &amp; content" data-name="Music player" hidden><header class="entry-head"><h2>Music player</h2><span class="kit-tag"><code>&lt;mcc-player&gt;</code></span></header><div class="entry-body"><mcc-player id="player-demo" name="Sample loop" by="Four notes, made in the browser"></mcc-player></div></section>
           <section class="entry" data-entry="disclosure" data-group="Reading &amp; content" data-name="Disclosure" hidden><header class="entry-head"><h2>Disclosure</h2><span class="kit-tag"><code>.mcc-disclosure</code></span></header><div class="entry-body"><details class="mcc-disclosure"><summary>When should the orange appear?</summary><p>On the selected item, a chart point or a short annotation.</p></details><details class="mcc-disclosure"><summary>How are photos treated?</summary><p>As dots on the same fixed grid. Text and charts stay crisp.</p></details></div></section>
           <section class="entry" data-entry="rules" data-group="Reading &amp; content" data-name="Rules" hidden><header class="entry-head"><h2>Rules</h2><span class="kit-tag"><code>.mcc-rule</code></span></header><div class="entry-body"><div class="divider-demo"><div><hr class="mcc-rule mcc-rule--strong"><span>2px / structure</span></div><div><hr class="mcc-rule mcc-rule--thin"><span>1px / inside a component</span></div><div><hr class="mcc-rule mcc-rule--double"><span>Double / a major division</span></div></div></div></section>
           <section class="entry" id="pixel-loaders" data-entry="loader" data-group="Feedback &amp; waiting" data-name="Loader" hidden><header class="entry-head"><h2>Loader</h2><span class="kit-tag"><code>.mcc-loader</code></span></header><div class="entry-body"><div class="loader-stage"><span class="mcc-loader" role="img" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -749,6 +750,21 @@ mount();</code></pre></figure>
     window.__ready = Promise.all([500, 600, 800].map(weight => document.fonts.load(`${weight} 16px "JetBrains Mono"`))).then(() => Promise.all([document.fonts.ready,uiReady])).then(() => true);
   </script>
   <script type="module">
+    // The sample track: eight seconds of plucked notes, so the player needs no file.
+    import('../player-element.js').then(() => {
+      const rate = 11025, seconds = 8, notes = [220, 277.18, 329.63, 440], samples = new Int16Array(rate * seconds), levels = Array(96).fill(0);
+      samples.forEach((_, i) => {
+        const t = i / rate, beat = Math.floor(t * 4), value = Math.sin(2 * Math.PI * notes[beat % 4] * t) * Math.exp(-7 * (t % .25)) * (.25 + .75 * Math.sin(Math.PI * t / seconds));
+        samples[i] = value * 16000;
+        const bin = Math.floor(i / samples.length * 96); levels[bin] = Math.max(levels[bin], Math.abs(value));
+      });
+      const head = new DataView(new ArrayBuffer(44)), text = (at, word) => [...word].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0)));
+      text(0, 'RIFF'); head.setUint32(4, 36 + samples.byteLength, true); text(8, 'WAVEfmt '); head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
+      head.setUint32(24, rate, true); head.setUint32(28, rate * 2, true); head.setUint16(32, 2, true); head.setUint16(34, 16, true); text(36, 'data'); head.setUint32(40, samples.byteLength, true);
+      const player = $('#player-demo');
+      player.setAttribute('duration', seconds); player.setAttribute('levels', levels.map(level => level.toFixed(2)).join(' '));
+      player.setAttribute('src', URL.createObjectURL(new Blob([head, samples], {type: 'audio/wav'})));
+    });
     // Every graphic on this page is drawn by dots.js. A tab's graphics start the first time the tab is shown.
     import {mount, form, picture, grounds} from '../dots.js';
     const SLIDERS = [['step', 'Spacing', 0.14, 0.34, 0.01], ['dot', 'Dot size', 0.5, 1.6, 0.05], ['height', 'Wave height', 0.1, 1, 0.05], ['scale', 'Choppiness', 0.5, 2, 0.05], ['speed', 'Speed', 0, 2.5, 0.05], ['wander', 'Randomness', 0, 1.5, 0.05], ['camera', 'Eye height', 1, 3, 0.05], ['horizon', 'Horizon', 0.15, 0.6, 0.01]];

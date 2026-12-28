@@ -29,6 +29,8 @@ jobs:
         run: npm run check
       - name: The dots element
         run: node skills/mikelon-design-system/scripts/verify-element.mjs
+      - name: The music player
+        run: node skills/mikelon-design-system/scripts/verify-player.mjs
       - name: Films
         run: node skills/mikelon-design-system/scripts/verify-film.mjs
       - name: UI motion

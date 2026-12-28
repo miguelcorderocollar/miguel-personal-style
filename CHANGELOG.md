@@ -1,6 +1,11 @@
 # Changelog
 
-The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` element and its attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
+The kit follows [semantic versioning](https://semver.org/). The public surface is what `package.json` exports: the `--mcc-*` custom properties and `mcc-*` classes, the `dots.js`, `dots-element.js`, `player-element.js`, `motion.js` and `film.js` exports, the `<mcc-dots>` and `<mcc-player>` elements and their attributes, and `tokens.json`. A rename or removal there is a major version. Visual refinements that keep names and markup working are minor or patch releases.
+
+## 2.3.0 (2026-12-28)
+
+### Added
+- `<mcc-player>` (`player-element.js`, entry point `miguel-personal-style/player`): a simple music player with the track's loudness in dots as the seek bar. Optional extras: one row per song inside the track, and a line that says what is happening now.
 
 ## 2.2.0 (2026-12-27)
 

@@ -45,7 +45,7 @@ The interactive showcase brings the identity into working examples. Switch theme
 | --- | --- |
 | Idea | The philosophy: eight short ideas, each with a live demonstration, then what to keep and what to leave out |
 | Basics | Local fonts, colour tokens shown by their share of a page, typography, and black and white treatments |
-| Components | Twenty-two working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote, a code block, an image popup and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
+| Components | Twenty-three working parts in five groups: actions and input, browse and data (including a sortable table), reading and content (including a pull quote, a code block, an image popup, a music player and rules), feedback and waiting, and context and safeguards (popover, side panel, undo, hold to confirm). Each is tagged with the class or function that ships |
 | Graphics | Everything drawn by one dot engine: six forms, the ground, six textures, four marks and a photograph on the grid, with markup to copy and SVG export |
 | In use | Four live layouts (cover, slide, notebook page, chapter opener) and the exported stills |
 | Motion | The four motion rules as live demonstrations, two editorial moves and two slow pieces |
@@ -112,7 +112,7 @@ The kit is a package with no runtime dependencies and no build step: CSS for eve
 Install from GitHub with npm, pnpm or yarn:
 
 ```bash
-npm install github:miguelcorderocollar/miguel-personal-style#v2.2.0
+npm install github:miguelcorderocollar/miguel-personal-style#v2.3.0
 ```
 
 ```js
@@ -132,21 +132,22 @@ import {createMotion} from 'miguel-personal-style/motion';   // optional
 Without a bundler, load the same files from a CDN at a fixed version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.2.0/skills/mikelon-design-system/assets/index.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.2.0/skills/mikelon-design-system/assets/dots-element.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.3.0/skills/mikelon-design-system/assets/index.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/miguelcorderocollar/miguel-personal-style@v2.3.0/skills/mikelon-design-system/assets/dots-element.js"></script>
 ```
 
 | Entry point | What it is |
 | --- | --- |
 | `miguel-personal-style/css` | Everything to style a page: `tokens.css` (custom properties, fonts, type roles), `components.css` and `motion.css`. Each is also its own entry point |
 | `miguel-personal-style/element` | `<mcc-dots>`: every dot graphic as one tag. Works in plain HTML, React 19, Astro, Svelte and Vue |
+| `miguel-personal-style/player` | `<mcc-player>`: a simple music player with its seek bar drawn in dots |
 | `miguel-personal-style/dots` | The engine behind it, for drawing on your own canvas |
 | `miguel-personal-style/motion` | `createMotion()`: dialogs, popovers, toasts, undo, hold-to-confirm |
 | `miguel-personal-style/film` | Films on the same grid: a film is data, and every frame depends only on its time. [See the moves](skills/mikelon-design-system/assets/examples/video.html) |
 | `miguel-personal-style/code-theme.json` | A Shiki theme that highlights code with grey and weight, on both papers |
 | `miguel-personal-style/tokens.json` | The same values as data, for canvas, video or native apps |
 
-Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/mikelon-design-system/assets/examples/component-starter.html) and the [element page](skills/mikelon-design-system/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.
+Types ship for every script, and `custom-elements.json` describes `<mcc-dots>` and `<mcc-player>` for editors. Copying the skill's `assets/` folder still works when a project cannot install packages. The [component starter](skills/mikelon-design-system/assets/examples/component-starter.html) and the [element page](skills/mikelon-design-system/assets/examples/element.html) are small pages to adapt. [docs/architecture.md](docs/architecture.md) explains how the pieces fit and why.
 
 ## Folder map
 
@@ -157,7 +158,7 @@ docs/                             Architecture, motion decisions and deployment
 scripts/build-demo.mjs            Static demo build for Vercel
 scripts/check-kit.mjs             Tokens, entry points, types and changelog stay in step
 package.json                      Entry points for projects that install the kit
-custom-elements.json              Editor description of <mcc-dots>
+custom-elements.json              Editor description of <mcc-dots> and <mcc-player>
 CHANGELOG.md                      What changed in each version
 .github/workflows/check.yml       Runs every check on pull requests and main
 vercel.json                       Build command and public output directory
