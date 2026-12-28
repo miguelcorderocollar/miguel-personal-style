@@ -35,6 +35,7 @@ Create artifacts using the identity from miguelcorderocollar.com. This folder is
 | Native UI transitions and interaction rules | `assets/motion.css`, `assets/motion.js`, [references/ui-motion.md](references/ui-motion.md) |
 | Installing the kit in another project | `package.json` entry points (`miguel-personal-style/css`, `/element`, `/motion`, `/dots`, `/tokens.json`), [references/usage.md](references/usage.md#install-in-another-project) |
 | Dot graphics: six solid forms, textures, marks, live pictures and the wave ground | `<mcc-dots>` from `assets/dots-element.js` in pages and apps, [example](assets/examples/element.html); the engine `assets/dots.js`, the rules in [references/style-guide.md](references/style-guide.md#dot-graphics), usage in [references/usage.md](references/usage.md#draw-with-dots) |
+| Music player with its seek bar in dots | `<mcc-player>` from `assets/player-element.js`; markup in [references/usage.md](references/usage.md#components) |
 | WebGL image treatment | `assets/halftone.js`, `assets/shader-recipe.json` |
 | Offline image treatment | `scripts/preprocess_shader.py`, requires Python and Pillow |
 | Display-size image filtering | `assets/image-rendering.js`, [before/after example](assets/examples/moire-filter.html) |

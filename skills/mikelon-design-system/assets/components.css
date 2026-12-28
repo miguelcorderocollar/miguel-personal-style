@@ -168,6 +168,29 @@ textarea.mcc-input{resize:vertical;min-height:80px}
 .mcc-code pre code{display:block;box-sizing:border-box;width:max-content;min-width:100%;padding:0 var(--mcc-code-pad);border:0;background:none;font:inherit}
 .mcc-code-comment{color:var(--mcc-muted)}.mcc-code-keyword{font-weight:800}
 .mcc-code-mark{display:inline-block;box-sizing:border-box;min-width:calc(100% + 2*var(--mcc-code-pad));margin-inline:calc(-1*var(--mcc-code-pad));padding-inline:var(--mcc-code-pad);background:none;box-shadow:inset 3px 0 0 var(--mcc-accent);color:inherit;font-weight:600}
+/* Music player: <mcc-player> from player-element.js writes this markup. */
+mcc-player{display:block;--mcc-player-position:0}
+mcc-player:not(:defined){min-height:140px}mcc-player:not(:defined)>*{display:none}
+.mcc-player-box{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--mcc-space-4);align-items:center;padding:var(--mcc-space-4);border:1px solid var(--mcc-rule)}
+.mcc-player-play{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:var(--mcc-ink);color:var(--mcc-paper);cursor:pointer}
+.mcc-player-play:disabled{background:var(--mcc-rule);cursor:not-allowed}
+.mcc-player-play span{width:14px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[data-playing] .mcc-player-play span{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.mcc-player-title,.mcc-player-time,.mcc-player-note{margin:0;font-size:var(--mcc-size-small);line-height:var(--mcc-leading-small);color:var(--mcc-muted)}
+.mcc-player-title{display:grid}.mcc-player-title strong{font-size:var(--mcc-size-lead);font-weight:800;letter-spacing:var(--mcc-tracking-snug);color:var(--mcc-ink)}
+.mcc-player-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--mcc-space-1) var(--mcc-space-4)}
+.mcc-player-time{white-space:nowrap}
+.mcc-player-track{position:relative;grid-column:1/-1;min-height:42px}
+.mcc-player-rows>div>div,.mcc-player-rows>div:not(.mcc-player-lane){position:relative}
+.mcc-player-lane+.mcc-player-lane{margin-top:var(--mcc-space-1)}
+.mcc-player-lane span{display:block;width:max-content;font-size:var(--mcc-size-small);line-height:1.6;color:var(--mcc-muted)}
+.mcc-player-dots{display:block;width:100%;height:auto;color:var(--mcc-rule-strong)}
+.mcc-player-played{position:absolute;inset:0;color:var(--mcc-accent);clip-path:inset(0 calc(100% - var(--mcc-player-position)*100%) 0 0)}
+.mcc-player-track input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.mcc-player-track input:disabled{cursor:default}
+.mcc-player-track:has(input:focus-visible){outline:var(--mcc-focus);outline-offset:var(--mcc-space-1)}
+.mcc-player-note{margin-top:var(--mcc-space-3);min-height:calc(2em*var(--mcc-leading-small))}
+@media(max-width:480px){.mcc-player-box{gap:var(--mcc-space-3);padding:var(--mcc-space-3)}.mcc-player-side{display:grid;justify-items:end}}
 @media(max-width:480px){.mcc-code{--mcc-code-pad:var(--mcc-space-4)}}
 @media(max-width:900px){.mcc-hero{gap:var(--mcc-space-5)}.mcc-hero-art{padding-left:var(--mcc-space-5)}.mcc-hero-art canvas,.mcc-hero-art img{width:200px;height:200px}}
 @media(max-width:700px){.mcc-hero{grid-template-columns:minmax(0,1fr);padding-block:var(--mcc-space-6)}.mcc-hero-art{display:none}}

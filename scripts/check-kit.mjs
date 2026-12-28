@@ -3,7 +3,7 @@
 // - tokens.json and the CSS variables agree (colours for both themes, type sizes, spacing)
 // - every entry point in package.json exists, and the published file list covers it
 // - the .d.ts files declare exactly what the JavaScript exports
-// - custom-elements.json lists exactly the attributes <mcc-dots> observes
+// - custom-elements.json lists exactly the attributes <mcc-dots> and <mcc-player> observe
 // - the package version has a CHANGELOG entry
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,7 +58,7 @@ check('index.css imports', () => {
 
 // Declarations ↔ JavaScript.
 const exported = file => new Set([...read(file).matchAll(/^export (?:async )?(?:function|const|class|let) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
-for (const name of ['dots', 'dots-element', 'motion', 'film']) check(`${name}.d.ts`, () => {
+for (const name of ['dots', 'dots-element', 'player-element', 'motion', 'film']) check(`${name}.d.ts`, () => {
   const js = exported(`skills/mikelon-design-system/assets/${name}.js`);
   const dts = new Set([...read(`skills/mikelon-design-system/assets/${name}.d.ts`).matchAll(/^export (?:declare )?(?:function|const|class) ([A-Za-z_$][\w$]*)/gm)].map(match => match[1]));
   assert.deepEqual([...dts].sort(), [...js].sort());
@@ -72,6 +72,10 @@ check('custom-elements.json', () => {
   const source = read('skills/mikelon-design-system/assets/dots-element.js');
   const spec = JSON.parse(source.match(/const SPEC = (\[[^\]]+\])/s)[1].replace(/'/g, '"'));
   assert.deepEqual(declaration.attributes.map(attribute => attribute.name).sort(), [...spec, 'label'].sort());
+  const player = manifest.modules.flatMap(module => module.declarations).find(item => item.tagName === 'mcc-player');
+  assert(player, 'mcc-player is not declared');
+  const observed = JSON.parse(read('skills/mikelon-design-system/assets/player-element.js').match(/observedAttributes = (\[[^\]]+\])/)[1].replace(/'/g, '"'));
+  assert.deepEqual(player.attributes.map(attribute => attribute.name).sort(), observed.sort());
 });
 
 // Version ↔ changelog.
